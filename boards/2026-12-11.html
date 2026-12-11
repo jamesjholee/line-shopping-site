@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NBA Props - 2026-12-11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3F0; --sheet:#FFFFFF; --sheet-2:#F6F7F5; --rule:#DFE2E0; --rule-2:#C4C9C6;
+  --ink:#16191D; --ink-2:#434A53; --ink-3:#5F6670;
+  --bar-under:#C9CED2; --bar-over:#16191D;
+  --cobalt:#1E4FD6; --cobalt-ink:#FFFFFF; --cobalt-wash:rgba(30,79,214,.10);
+  --gain:#0B7650; --gain-wash:rgba(11,118,80,.10); --loss:#B02A35;
+  --num:"Barlow Condensed",system-ui,sans-serif; --text:"Public Sans",system-ui,sans-serif;
+  --r:8px; --r-sm:5px;
+  --press:90ms; --settle:320ms; --ease:cubic-bezier(.2,.8,.25,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1114; --sheet:#171A1F; --sheet-2:#1D2127; --rule:#2A2F36; --rule-2:#3A414A;
+  --ink:#ECEEF0; --ink-2:#B9BEC5; --ink-3:#9AA1AB;
+  --bar-under:#424953; --bar-over:#ECEEF0;
+  --cobalt:#8FA9FF; --cobalt-ink:#0F1114; --cobalt-wash:rgba(143,169,255,.14);
+  --gain:#4CCB97; --gain-wash:rgba(76,203,151,.13); --loss:#F2808A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1114; --sheet:#171A1F; --sheet-2:#1D2127; --rule:#2A2F36; --rule-2:#3A414A;
+  --ink:#ECEEF0; --ink-2:#B9BEC5; --ink-3:#9AA1AB;
+  --bar-under:#424953; --bar-over:#ECEEF0;
+  --cobalt:#8FA9FF; --cobalt-ink:#0F1114; --cobalt-wash:rgba(143,169,255,.14);
+  --gain:#4CCB97; --gain-wash:rgba(76,203,151,.13); --loss:#F2808A; color-scheme:dark}
+@media (prefers-reduced-motion: reduce){:root{--press:0ms;--settle:0ms}}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--rule-2) transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--cobalt-wash);color:var(--ink)}
+button,input{font:inherit;color:inherit;caret-color:var(--cobalt)}
+input[type=checkbox]{accent-color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--press) ease-out,background var(--press) ease-out,border-color var(--press) ease-out,color var(--press) ease-out}
+.btn:active{transform:scale(.97)}
+
+/* ---------- top bar (desktop holds every control) ---------- */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 82%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--rule)}
+@media (prefers-reduced-transparency: reduce){.top,.tools{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.top-in{max-width:1220px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
+.mark{font-family:var(--num);font-weight:700;font-size:22px;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.mark b{color:var(--cobalt)}
+.date{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.stale{border:1px solid #c0392b;background:rgba(192,57,43,.08);color:inherit;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.stale b{color:#c0392b}
+.asof{font-size:12px;opacity:.7;margin:0 0 10px}
+.moved{font-size:11px;font-weight:600;color:#b9770e;background:rgba(185,119,14,.12);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.tag{font-size:12px;font-weight:600;color:var(--cobalt);background:var(--cobalt-wash);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.sp{flex:1}
+.tools{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--rule-2);border-radius:var(--r);background:var(--sheet);padding:2px;gap:2px}
+.seg .btn{padding:6px 11px;border-radius:var(--r-sm);font-family:var(--num);font-weight:600;font-size:15px;letter-spacing:.03em;color:var(--ink-2);text-transform:uppercase;text-align:center}
+.seg .btn:hover{color:var(--ink)}
+.seg .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg.small .btn{font-family:var(--text);text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;padding:5px 10px}
+.toggle{border:1px solid var(--rule-2);background:var(--sheet);border-radius:var(--r);padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.toggle:hover{color:var(--ink)}
+.toggle[aria-pressed="true"]{background:var(--gain);border-color:var(--gain);color:var(--sheet)}
+.seg .short{display:none}
+.sortwrap{display:flex;align-items:center;gap:6px}.sortwrap .lbl{font-size:12.5px;color:var(--ink-2)}
+.seg .btn{white-space:nowrap}
+
+/* ---------- games strip ---------- */
+.strip{max-width:1220px;margin:0 auto;padding:14px 20px 2px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--rule-2);background:var(--sheet);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.chip:hover{color:var(--ink);border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip .n{font-size:16px;font-weight:600;letter-spacing:.02em}
+
+main{max-width:1220px;margin:0 auto;padding:6px 20px 96px}
+details.how{margin:10px 0 0;color:var(--ink-2);font-size:13px;max-width:72ch}
+details.how summary{cursor:pointer;color:var(--ink);font-weight:600;padding:6px 0}
+details.how ul{padding-left:18px;margin:4px 0 8px}
+details.how li{margin:4px 0}
+
+.game{margin-top:30px}
+.ghead{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.ghead h2{margin:0;font-family:var(--num);font-weight:700;font-size:32px;letter-spacing:-.005em;text-transform:uppercase;line-height:1}
+.ghead h2 span{color:var(--ink-3);font-weight:500}
+.ghead .gtime{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-left:auto;text-align:right;line-height:1.35}
+.ghead .gtime b{color:var(--ink-2);font-weight:600}
+.team{margin-top:18px}
+.thead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.thead h3{margin:0;font-family:var(--num);font-weight:700;font-size:21px;letter-spacing:.02em}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:6px 0 18px}
+.best:empty{display:none}
+.bcard{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-md,10px);padding:12px 14px}
+.bcard h3{margin:0 0 6px;font:700 15px/1.2 var(--num);letter-spacing:.03em;text-transform:uppercase}
+.bcard .sub{font-size:12.5px;color:var(--ink-3);margin:-2px 0 6px}
+.bcard ol{margin:0;padding:0;list-style:none}
+.bcard li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--rule)}
+.bcard li:first-child{border-top:0}
+.bcard li button{all:unset;cursor:pointer;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bcard li button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.bcard li .meta{font-size:12.5px;color:var(--ink-3)}
+.bcard li .v{font-family:var(--num);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.bcard li .v.pos{color:var(--gain)}
+.whatif{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.whatif .lbl{font-size:13px;color:var(--ink-2)}
+.whatif .chip{padding:4px 11px;font-size:13px}
+.whatif .chip[aria-pressed="true"]{background:var(--cobalt);color:var(--cobalt-ink);border-color:var(--cobalt);box-shadow:none}
+.already{font-size:13px;color:var(--ink-2)}
+.scen-note{font-size:13px;color:var(--cobalt);font-weight:600;margin:2px 0 6px}
+.mu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;font-size:12.5px;color:var(--ink-2)}
+.mu .lbl{font-weight:600;color:var(--ink)}
+.mu .p{border:1px solid var(--rule);border-radius:999px;padding:2px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mu .p b{font-family:var(--num);font-weight:700;font-size:13.5px;margin-left:3px}
+.mu .p.good{background:var(--gain-wash);border-color:transparent;color:var(--gain)}
+.mu .p.bad{background:var(--loss-wash,rgba(176,42,53,.09));border-color:transparent;color:var(--loss)}
+.mu .key{color:var(--ink-3);font-size:12px}
+.qst{font-size:13px;color:var(--ink-2)}
+.qst b{color:var(--ink);font-weight:600}
+
+/* ---------- player rows ---------- */
+.rows{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(140px,1.1fr) 72px minmax(250px,2fr) 116px 200px 118px;gap:14px;align-items:center;padding:11px 16px;border-top:1px solid var(--rule);background:var(--sheet)}
+.row:first-child{border-top:0}
+.row.hidden{display:none}
+.colhead{padding:8px 16px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--sheet-2)}
+.colhead .r{text-align:right}
+.who{min-width:0}
+.who .name{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;width:100%}
+.who .name .chev{display:none}
+.who .meta{font-size:12.5px;color:var(--ink-2);display:flex;gap:8px;flex-wrap:wrap}
+.d{font-size:12.5px;font-weight:700}.d.up{color:var(--gain)}.d.dn{color:var(--loss)}
+.proj{text-align:right}
+.proj .big{font-size:29px;font-weight:600;line-height:1;letter-spacing:-.01em}
+.proj .sub{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.proj .sub b{color:var(--cobalt);font-family:var(--num);font-size:14px;font-weight:600}
+/* ladder: line + our fair over odds; % in tooltip/aria */
+.ladder{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cell{text-align:center;border-radius:var(--r-sm);padding:5px 0 4px;background:var(--sheet-2);border:1px solid transparent}
+.cell:hover{border-color:var(--rule-2)}
+.cell .l{display:block;font-family:var(--num);font-weight:600;font-size:16px;line-height:1.1}
+.cell .o{display:block;font-family:var(--num);font-weight:500;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cell.fair .l{color:var(--cobalt)}
+.cell.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* last 10 */
+.log{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bars{position:relative;height:34px;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;align-items:end}
+.bar{background:var(--bar-under);border-radius:2px 2px 0 0;min-height:2px}
+.bar.over{background:var(--bar-over)}
+.lineat{position:absolute;left:0;right:0;border-top:1.5px dashed var(--cobalt);pointer-events:none;transition:bottom var(--settle) var(--ease)}
+.log .cap{font-size:12px;color:var(--ink-2);white-space:nowrap}
+/* price box */
+.price{display:grid;grid-template-columns:56px 1fr 1fr;gap:5px;align-items:end}
+.price label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2)}
+.price input{width:100%;min-width:0;background:var(--sheet);border:1px solid var(--rule-2);border-radius:var(--r-sm);padding:5px 6px;font-family:var(--num);font-size:16px;font-weight:600;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.price input::placeholder{color:var(--ink-3);font-family:var(--text);font-weight:400;font-size:13px;opacity:1}
+.price input:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-wash)}
+.price .fairline{grid-column:1/-1;font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* edge: the money moment, fixed size so the row never jumps */
+.edge{text-align:right;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+.edge .v{font-family:var(--num);font-size:24px;font-weight:700;line-height:1;letter-spacing:-.01em}
+.edge .s{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.edge.pos .v{color:var(--gain)}
+.edge.pos{background:linear-gradient(90deg,transparent,var(--gain-wash));border-radius:var(--r-sm);padding:4px 8px;margin:-4px -8px}
+.edge.neg .v{color:var(--ink-2);font-size:18px}
+.edge.idle .v{color:var(--ink-3);font-size:14px;font-family:var(--text);font-weight:500}
+.edge.warn .v{color:var(--loss);font-size:14px;font-family:var(--text);font-weight:600}
+.res{font-weight:700}.res.hit{color:var(--gain)}.res.miss{color:var(--loss)}
+.empty{padding:22px 16px;color:var(--ink-2);background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);margin-top:24px}
+.empty .btn{margin-top:10px;display:inline-block;border:1px solid var(--ink);border-radius:var(--r);padding:8px 14px;font-weight:600;color:var(--ink)}
+footer{max-width:1220px;margin:0 auto;padding:0 20px 40px;color:var(--ink-2);font-size:12.5px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fade-in{animation:fadein var(--settle) var(--ease)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:980px){
+  .top-in{height:52px;padding:0 16px}
+  .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper)}
+  .top-in{overflow:hidden;gap:10px}.top-in .sp{display:none}
+  .tag{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tools .sortwrap{justify-content:flex-start}
+  .strip,main,footer{padding-left:16px;padding-right:16px}
+  /* controls move to a thumb-reach toolbar */
+  .tools{position:fixed;left:0;right:0;bottom:0;z-index:11;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+    border-top:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:8px}
+  .tools .toggle{justify-self:end}
+  .tools .seg.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr)}
+  .seg .full{display:none}.seg .short{display:inline}
+  .seg .btn,.toggle{min-height:44px;display:flex;align-items:center;justify-content:center}
+  .chip{min-height:44px;display:inline-flex;align-items:center}
+  main{padding-bottom:170px}
+  .colhead{display:none}
+  .colhead+.row{border-top:0}
+  .row{grid-template-columns:1fr auto auto;grid-template-areas:"who proj edge";gap:4px 14px;padding:12px 14px}
+  .row .ladder,.row .log,.row .price{display:none}
+  .row.open{grid-template-areas:"who proj edge" "ladder ladder ladder" "price price price" "log log log";row-gap:12px}
+  .row.open .ladder,.row.open .price{display:grid}.row.open .log{display:flex}
+  .who{grid-area:who}.proj{grid-area:proj}.edge{grid-area:edge;min-width:76px}.ladder{grid-area:ladder}.log{grid-area:log}.price{grid-area:price}
+  .who .name{cursor:pointer;min-height:24px}
+  .who .name .chev{display:inline-block;width:8px;height:8px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);margin-left:8px;transition:transform var(--settle) var(--ease)}
+  .row.open .who .name .chev{transform:rotate(225deg) translate(-2px,-1px)}
+  .cell{min-height:44px}
+  .price{grid-template-columns:64px 1fr 1fr}
+  .price input{min-height:44px}
+}
+@media (max-width:980px) and (min-width:641px){.date{display:inline}}
+@media (max-width:420px){.ghead h2{font-size:28px}.edge .v{font-size:21px}}
+/* ---------- game sim sheet ---------- */
+.ghead .simbtn{margin-left:auto;align-self:center;border:1px solid var(--ink);border-radius:var(--r);padding:7px 13px;font-weight:600;font-size:13px;color:var(--ink);background:var(--sheet)}
+.ghead .simbtn:hover{background:var(--ink);color:var(--paper)}
+html.sim-open{overflow:hidden}
+.sim-scrim{position:fixed;inset:0;z-index:40;background:rgba(10,12,15,.42);opacity:0;pointer-events:none;transition:opacity var(--settle) var(--ease)}
+.sim-scrim.on{opacity:1;pointer-events:auto}
+.sim-sheet{position:fixed;left:50%;bottom:0;z-index:41;width:min(1240px,100vw);height:min(94dvh,980px);transform:translate(-50%,104%);
+  background:var(--paper);border-radius:16px 16px 0 0;box-shadow:0 -18px 50px rgba(10,12,15,.22);display:flex;flex-direction:column;
+  transition:transform 420ms cubic-bezier(.2,.9,.25,1);outline:none;overflow:hidden}
+.sim-sheet.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.sim-sheet{transition:opacity 200ms ease;opacity:0;transform:translate(-50%,0)}.sim-sheet.on{opacity:1}.sim-sheet:not(.on){pointer-events:none}}
+.sim-head{display:flex;align-items:flex-start;gap:16px;padding:16px 20px 10px;border-bottom:1px solid var(--rule)}
+.sim-head h2{margin:0;font-family:var(--num);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.005em;line-height:1.05}
+.sim-sub{font-size:13px;color:var(--ink-2);margin-top:3px;max-width:70ch}
+.sim-close{margin-left:auto;border:1px solid var(--rule-2);border-radius:var(--r);padding:7px 13px;font-weight:600;font-size:13px;background:var(--sheet)}
+.sim-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:0}
+.sim-stage{padding:14px 20px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:auto}
+.sim-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:52px}
+.sim-score .t{display:flex;align-items:baseline;gap:10px}.sim-score .t.home{justify-content:flex-end}
+.sim-score .ab{font-family:var(--num);font-weight:600;font-size:18px;color:var(--ink-2);letter-spacing:.04em}
+.sim-score .pts{font-family:var(--num);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.01em}
+.sim-score .t.home .pts{color:var(--cobalt)}
+.sim-score .clk{font-family:var(--num);font-weight:600;font-size:18px;color:var(--ink-2);text-align:center;white-space:nowrap;padding:4px 10px;border:1px solid var(--rule-2);border-radius:var(--r-sm)}
+.sim-skel{grid-column:1/-1;color:var(--ink-2);font-size:13px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.sim-court-wrap{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:8px}
+.sim-court{display:block;width:100%;height:auto;border-radius:4px}
+.sim-ctls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sim-ctl{border:1px solid var(--rule-2);border-radius:var(--r);padding:7px 13px;font-weight:600;font-size:13px;background:var(--sheet);color:var(--ink)}
+.sim-ctl.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);min-width:78px;text-align:center}
+.sim-kind{font-size:12.5px;color:var(--ink-2)}
+.sim-worm{position:relative;height:96px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);cursor:ew-resize;touch-action:none;overflow:hidden}
+.sim-worm svg{width:100%;height:100%;display:block}
+.sim-worm .wh{fill:var(--cobalt-wash)}.sim-worm .wa{fill:transparent}
+.sim-worm .wq{stroke:var(--rule);stroke-width:1}.sim-worm .wz{stroke:var(--rule-2);stroke-width:1}
+.sim-worm .wl{fill:none;stroke:var(--ink);stroke-width:1.6}
+.sim-worm .wp{stroke:var(--cobalt);stroke-width:2}
+.sim-worm .wlab{position:absolute;left:8px;top:4px;bottom:4px;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;color:var(--ink-2);pointer-events:none}
+.sim-side{border-left:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;background:var(--sheet)}
+.sim-tabs{margin:12px 14px 8px;align-self:flex-start}
+.sim-panel{flex:1;min-height:0;overflow:auto;padding:0 14px 16px}
+.sim-feed{list-style:none;margin:0;padding:0}
+.sim-feed li{display:grid;grid-template-columns:74px 38px 1fr auto;gap:8px;padding:7px 2px;border-top:1px solid var(--rule);font-size:13px;align-items:baseline}
+.sim-feed li:first-child{border-top:0}
+.sim-feed li:first-child:not(.empty-li){animation:feedin var(--settle) var(--ease)}
+@keyframes feedin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sim-feed .c{color:var(--ink-2);font-size:13.5px;white-space:nowrap}.sim-feed .tm{font-weight:700;font-size:12px;color:var(--ink-2)}
+.sim-feed li.scored .d{font-weight:600}.sim-feed li.home .tm{color:var(--cobalt)}
+.sim-feed .s{font-family:var(--num);font-weight:600;font-size:14.5px}
+.sim-feed .empty-li{display:block;color:var(--ink-2)}
+.sim-tbl{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:13px}
+.sim-tbl caption{text-align:left;font-family:var(--num);font-weight:700;font-size:18px;padding:6px 0}
+.sim-tbl th{font-size:11.5px;font-weight:600;color:var(--ink-2);text-align:right;padding:4px 6px;border-bottom:1px solid var(--rule-2)}
+.sim-tbl th:first-child,.sim-tbl td:first-child{text-align:left}
+.sim-tbl td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--rule)}
+.sim-tbl td.n{font-family:var(--num);font-size:15px;font-variant-numeric:tabular-nums}
+.sim-tbl td.dim{color:var(--ink-2)}.sim-tbl td.strong{font-weight:700}
+.sum-head{display:grid;grid-template-columns:1fr;gap:8px;margin:4px 0 8px}
+.sum-head>div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:6px 0}
+.sum-head .k{color:var(--ink-2);font-size:13px}.sum-head .v{font-family:var(--num);font-weight:600;font-size:17px}
+.sim-side .note{font-size:12.5px;color:var(--ink-2);margin:4px 0 8px;max-width:60ch}
+@media (max-width:980px){
+  .sim-sheet{height:100dvh;border-radius:0}
+  .sim-grid{grid-template-columns:1fr;overflow:auto}
+  .sim-stage{overflow:visible;padding:12px 14px}
+  .sim-side{border-left:0;border-top:1px solid var(--rule);min-height:60vh}
+  .sim-score .pts{font-size:36px}
+  .sim-ctl,.sim-close,.ghead .simbtn{min-height:44px}
+  .sim-ctls .sp{display:none}
+}
+.sim-court-wrap{position:relative}
+.sim-3d{display:block;width:100%;border-radius:6px;touch-action:pan-y}
+.sim-court[hidden]{display:none}
+.sim-play{position:absolute;left:18px;top:16px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--sheet) 86%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--rule);color:var(--ink);pointer-events:none;transition:opacity var(--settle) var(--ease)}
+.sim-play:empty{opacity:0}
+.sim-play.home{color:var(--cobalt)}
+.pl-add{display:grid;grid-template-columns:1.6fr 1fr .9fr .8fr auto;gap:6px;margin:6px 0 10px}
+.pl-add select,.pl-add input,.sum-head input{background:var(--sheet);border:1px solid var(--rule-2);border-radius:6px;padding:7px 8px;font:inherit;font-size:13px;color:var(--ink);min-width:0}
+.sum-head input{width:90px;text-align:right;font-family:var(--num);font-size:16px;font-weight:600}
+.pl-ev{font-family:var(--num);font-size:22px;font-weight:700;margin:6px 0}.pl-ev.pos{color:var(--gain)}.pl-ev.neg{color:var(--ink-2)}
+@media (max-width:980px){.pl-add{grid-template-columns:1fr 1fr}.pl-add select,.pl-add input{min-height:44px}}
+
+</style></head><body><style>
+.ls-nav{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;padding:9px 18px;background:var(--ink);color:var(--paper);
+ font:600 13.5px/1.3 var(--text)}
+.ls-nav b{font:700 15px/1 var(--num);letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+.ls-nav a{color:var(--paper);text-decoration:none;opacity:.75}
+.ls-nav a:hover,.ls-nav a.on{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.ls-nav .ls-t{margin-left:auto;opacity:.7;font-weight:500;font-variant-numeric:tabular-nums}
+.ls-disc{display:block;margin-top:8px;color:var(--ink-3);font-size:12.5px;line-height:1.5}
+.page{max-width:1100px;margin:0 auto;padding:22px 18px 40px}
+.page h1{font:700 34px/1 var(--num);text-transform:uppercase;letter-spacing:.01em;margin:8px 0 6px}
+.page .muted{color:var(--ink-3)}
+.page table{border-collapse:collapse;width:100%;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.page th,.page td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right}
+.page th:first-child,.page td:first-child{text-align:left}
+.page th{font-size:12.5px;color:var(--ink-2);font-weight:600;background:var(--sheet-2)}
+.page a{color:var(--cobalt)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.kpi{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;min-width:150px}
+.kpi .v{font:700 28px/1.1 var(--num)}.kpi .l{font-size:12.5px;color:var(--ink-3)}
+</style><nav class="ls-nav"><b>Line Shopping</b><a href="../index.html" class="">Tonight</a><a href="../archive.html" class="">Archive</a><a href="../results.html" class="">Results</a><span class="ls-t">Updated Dec 11, 6:43 PM ET</span></nav>
+<header class="top"><div class="top-in">
+  <div class="mark">NBA <b>Props</b></div>
+  <span class="date">2026-12-11</span>
+  <span class="sp"></span>
+  <div class="tools" id="tools">
+    <div class="seg stats" id="stats" role="group" aria-label="Stat"></div>
+    <div class="sortwrap"><span class="lbl">Sort</span><div class="seg small" id="sort" role="group" aria-label="Sort players"></div></div>
+    <button class="btn toggle" id="onlyedge" type="button" aria-pressed="false">Plus-EV only</button>
+  </div>
+</div></header>
+<nav class="strip" id="strip" aria-label="Games"></nav>
+<main>
+<details class="how"><summary>How to read this</summary><ul>
+<li>The big number is our projection if he plays; the blue number under it is our fair line, a coin flip.</li>
+<li>The ladder shows each line with our fair odds for the over. Tap a line, then type the book's over and under odds.</li>
+<li>Edge is expected profit per $1 at the book's price. Green means our odds beat theirs.</li>
+<li>The bars are his last 10 games against the line you picked. Dark bars cleared it.</li>
+<li>"What if" re-projects the team with that player out. Green and red show the change.</li>
+<li>Minutes drive everything. If his minutes look wrong (back from injury, new role), trust your read.</li>
+</ul></details>
+<div id="fresh"></div>
+<section id="best" class="best" aria-label="Best spots"></section>
+<div id="games"></div>
+</main>
+<footer><span>Model trained on 2016-17 to 2026-27 seasons. Probabilities are calibrated on a held-out season. Edges are estimates; bet small.</span>
+<div class="seg small" id="theme" role="group" aria-label="Theme"></div><span class="ls-disc">Research tool, not betting advice. Projections and fair odds are model estimates and can be wrong. 21+. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</span></footer>
+<div class="vh" id="live" aria-live="polite"></div>
+<script>
+const SLATE={"date":"2026-12-11","labels":{"min":"Minutes","pts":"Points","reb":"Rebounds","ast":"Assists","fg3m":"3PM","pra":"PRA"},"games":[{"game_id":"0062600001","pace":98.6,"home":"BOS","away":"SAS","teams":{"SAS":{"abbr":"SAS","out":["Keldon Johnson","Luke Kornet","Tobias Harris"],"questionable":["Victor Wembanyama","Dylan Harper"],"scenarios":{"base":{"1630577":{"min":29.2,"stats":{"pts":{"proj":9.9,"fair_line":9.5,"p_over":0.488,"fair_over":105,"fair_under":-105,"ladder":[[0.5,0.9921],[1.5,0.9715],[2.5,0.937],[3.5,0.8896],[4.5,0.8317],[5.5,0.7665],[6.5,0.6969],[7.5,0.6258],[8.5,0.5555],[9.5,0.4878],[10.5,0.4242],[11.5,0.3655],[12.5,0.3123],[13.5,0.2647],[14.5,0.2228],[15.5,0.1863],[16.5,0.1548],[17.5,0.1279],[18.5,0.1051],[19.5,0.086],[20.5,0.07],[21.5,0.0568],[22.5,0.0459]],"l10":12.2},"reb":{"proj":4.5,"fair_line":4.5,"p_over":0.469,"fair_over":113,"fair_under":-113,"ladder":[[0.5,0.9792],[1.5,0.9109],[2.5,0.7894],[3.5,0.6326],[4.5,0.4695],[5.5,0.3248],[6.5,0.2112],[7.5,0.1302],[8.5,0.0767],[9.5,0.0435],[10.5,0.0238]],"l10":5.1},"ast":{"proj":1.6,"fair_line":1.5,"p_over":0.449,"fair_over":123,"fair_under":-123,"ladder":[[0.5,0.7538],[1.5,0.4487],[2.5,0.2251],[3.5,0.0995],[4.5,0.0399]],"l10":2.1},"fg3m":{"proj":2.4,"fair_line":2.5,"p_over":0.402,"fair_over":149,"fair_under":-149,"ladder":[[0.5,0.8704],[1.5,0.638],[2.5,0.4023],[3.5,0.2244],[4.5,0.1133],[5.5,0.0527],[6.5,0.0229]],"l10":2.8},"pra":{"proj":16.4,"fair_line":15.5,"p_over":0.521,"fair_over":-109,"fair_under":109,"ladder":[[0.5,0.9995],[1.5,0.9977],[2.5,0.9932],[3.5,0.9848],[4.5,0.9715],[5.5,0.9525],[6.5,0.9275],[7.5,0.8967],[8.5,0.8603],[9.5,0.8191],[10.5,0.7738],[11.5,0.7255],[12.5,0.6752],[13.5,0.6238],[14.5,0.5722],[15.5,0.5213],[16.5,0.4718],[17.5,0.4242],[18.5,0.3792],[19.5,0.3369],[20.5,0.2977],[21.5,0.2617],[22.5,0.2288],[23.5,0.1991],[24.5,0.1725],[25.5,0.1488],[26.5,0.1278],[27.5,0.1094],[28.5,0.0932],[29.5,0.0792],[30.5,0.067],[31.5,0.0566],[32.5,0.0476],[33.5,0.0399],[34.5,0.0334],[35.5,0.0279],[36.5,0.0232],[37.5,0.0193]],"l10":19.4}},"prof":{"fga":0.3255,"fta":0.0503},"name":"Julian Champagnie","usg_rank":6,"sim":{"pts":{"mean":9.8,"q":[3.0,6.0,9.0,13.0,17.0],"ladder":[[0.5,0.9711],[1.5,0.9681],[2.5,0.9362],[3.5,0.8777],[4.5,0.8481],[5.5,0.7761],[6.5,0.6997],[7.5,0.6439],[8.5,0.5558],[9.5,0.4808],[10.5,0.42],[11.5,0.3468],[12.5,0.2858],[13.5,0.2341],[14.5,0.1849],[15.5,0.1452],[16.5,0.1121],[17.5,0.0847],[18.5,0.0644],[19.5,0.0477],[20.5,0.0347],[21.5,0.0247],[22.5,0.0179],[23.5,0.0119],[24.5,0.0086]]},"reb":{"mean":5.12,"q":[2.0,3.0,5.0,7.0,8.0],"ladder":[[0.5,0.991],[1.5,0.9527],[2.5,0.87],[3.5,0.7358],[4.5,0.5759],[5.5,0.4065],[6.5,0.2654],[7.5,0.1579],[8.5,0.0868],[9.5,0.0446],[10.5,0.0213],[11.5,0.0095]]},"ast":{"mean":1.6,"q":[0.0,1.0,1.0,2.0,3.0],"ladder":[[0.5,0.7933],[1.5,0.4747],[2.5,0.2185],[3.5,0.0803],[4.5,0.0242],[5.5,0.0053]]},"fg3m":{"mean":2.3,"q":[0.0,1.0,2.0,3.0,4.0],"ladder":[[0.5,0.8911],[1.5,0.6612],[2.5,0.404],[3.5,0.2072],[4.5,0.0896],[5.5,0.0323],[6.5,0.0106],[7.5,0.0027]]},"pra":{"mean":16.52,"q":[9.0,12.0,16.0,21.0,25.0],"ladder":[[0.5,0.9997],[1.5,0.9985],[2.5,0.9961],[3.5,0.9923],[4.5,0.9852],[5.5,0.9739],[6.5,0.9592],[7.5,0.9373],[8.5,0.908],[9.5,0.8716],[10.5,0.8279],[11.5,0.7777],[12.5,0.7233],[13.5,0.6653],[14.5,0.6008],[15.5,0.5374],[16.5,0.4783],[17.5,0.4169],[18.5,0.3585],[19.5,0.3026],[20.5,0.2518],[21.5,0.2096],[22.5,0.1698],[23.5,0.1364],[24.5,0.1087],[25.5,0.0835],[26.5,0.0649],[27.5,0.0495],[28.5,0.0377],[29.5,0.0279],[30.5,0.02],[31.5,0.0149],[32.5,0.0112],[33.5,0.0073]]},"min":{"mean":27.53,"q":[21.778399428652985,24.58814959473093,27.67195611677989,30.672076852842693,33.40262387642676],"ladder":[]}}},"1641705":{"min":33.9,"stats":{"pts":{"proj":28.7,"fair_line":28.5,"p_over":0.5,"fair_over":-100,"fair_under":100,"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,0.9999],[4.5,0.9996],[5.5,0.9992],[6.5,0.9983],[7.5,0.9967],[8.5,0.9943],[9.5,0.9906],[10.5,0.9854],[11.5,0.9784],[12.5,0.9691],[13.5,0.9574],[14.5,0.943],[15.5,0.9258],[16.5,0.9056],[17.5,0.8826],[18.5,0.8567],[19.5,0.8282],[20.5,0.7972],[21.5,0.764],[22.5,0.729],[23.5,0.6925],[24.5,0.6548],[25.5,0.6164],[26.5,0.5776],[27.5,0.5388],[28.5,0.5004],[29.5,0.4627],[30.5,0.4259],[31.5,0.3904],[32.5,0.3563],[33.5,0.3238],[34.5,0.2931],[35.5,0.2642],[36.5,0.2372],[37.5,0.2122],[38.5,0.1891],[39.5,0.1679],[40.5,0.1486],[41.5,0.131],[42.5,0.1151],[43.5,0.1009],[44.5,0.0881],[45.5,0.0767],[46.5,0.0666],[47.5,0.0576],[48.5,0.0497],[49.5,0.0428],[50.5,0.0368],[51.5,0.0315],[52.5,0.0269],[53.5,0.0229],[54.5,0.0195],[55.5,0.0165],[56.5,0.014],[57.5,0.0118],[58.5,0.01],[59.5,0.0084],[60.5,0.0071],[61.5,0.0059],[62.5,0.0049],[63.5,0.0041],[64.5,0.0034]],"l10":35.1},"reb":{"proj":12.1,"fair_line":11.5,"p_over":0.548,"fair_over":-121,"fair_under":121,"ladder":[[0.5,1.0],[1.5,0.9997],[2.5,0.9983],[3.5,0.994],[4.5,0.984],[5.5,0.9645],[6.5,0.9317],[7.5,0.883],[8.5,0.8175],[9.5,0.737],[10.5,0.6454],[11.5,0.5483],[12.5,0.4515],[13.5,0.3606],[14.5,0.2795],[15.5,0.2105],[16.5,0.1543],[17.5,0.1102],[18.5,0.0768],[19.5,0.0523],[20.5,0.0349],[21.5,0.0228],[22.5,0.0146],[23.5,0.0092],[24.5,0.0057],[25.5,0.0035],[26.5,0.0021],[27.5,0.0012]],"l10":13.0},"ast":{"proj":3.3,"fair_line":3.5,"p_over":0.402,"fair_over":148,"fair_under":-148,"ladder":[[0.5,0.9428],[1.5,0.7983],[2.5,0.5996],[3.5,0.4024],[4.5,0.2445],[5.5,0.1362],[6.5,0.0703],[7.5,0.034],[8.5,0.0156]],"l10":3.0},"fg3m":{"proj":2.0,"fair_line":1.5,"p_over":0.568,"fair_over":-131,"fair_under":131,"ladder":[[0.5,0.8313],[1.5,0.5679],[2.5,0.3311],[3.5,0.1706],[4.5,0.0797],[5.5,0.0345]],"l10":2.8},"pra":{"proj":44.8,"fair_line":44.5,"p_over":0.507,"fair_over":-103,"fair_under":103,"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,1.0],[4.5,1.0],[5.5,1.0],[6.5,1.0],[7.5,1.0],[8.5,0.9999],[9.5,0.9999],[10.5,0.9998],[11.5,0.9996],[12.5,0.9994],[13.5,0.9989],[14.5,0.9983],[15.5,0.9974],[16.5,0.9962],[17.5,0.9944],[18.5,0.9922],[19.5,0.9892],[20.5,0.9854],[21.5,0.9807],[22.5,0.9749],[23.5,0.9679],[24.5,0.9596],[25.5,0.9499],[26.5,0.9388],[27.5,0.926],[28.5,0.9116],[29.5,0.8956],[30.5,0.878],[31.5,0.8587],[32.5,0.8379],[33.5,0.8156],[34.5,0.7918],[35.5,0.7667],[36.5,0.7405],[37.5,0.7132],[38.5,0.6851],[39.5,0.6562],[40.5,0.6268],[41.5,0.597],[42.5,0.5671],[43.5,0.537],[44.5,0.5072],[45.5,0.4776],[46.5,0.4485],[47.5,0.42],[48.5,0.3922],[49.5,0.3652],[50.5,0.3391],[51.5,0.314],[52.5,0.29],[53.5,0.2671],[54.5,0.2454],[55.5,0.2248],[56.5,0.2055],[57.5,0.1873],[58.5,0.1704],[59.5,0.1546],[60.5,0.1399],[61.5,0.1263],[62.5,0.1138],[63.5,0.1023],[64.5,0.0917],[65.5,0.0821],[66.5,0.0733],[67.5,0.0653],[68.5,0.0581],[69.5,0.0516],[70.5,0.0457],[71.5,0.0404],[72.5,0.0357],[73.5,0.0314],[74.5,0.0276],[75.5,0.0243],[76.5,0.0213],[77.5,0.0186],[78.5,0.0162],[79.5,0.0142],[80.5,0.0123],[81.5,0.0107],[82.5,0.0093],[83.5,0.0081],[84.5,0.007],[85.5,0.006],[86.5,0.0052],[87.5,0.0045],[88.5,0.0039],[89.5,0.0033],[90.5,0.0029],[91.5,0.0024],[92.5,0.0021],[93.5,0.0018],[94.5,0.0015],[95.5,0.0013],[96.5,0.0011],[97.5,0.001],[98.5,0.0008],[99.5,0.0007]],"l10":51.1}},"prof":{"fga":0.7067,"fta":0.2405},"name":"Victor Wembanyama","usg_rank":1,"sim":{"pts":{"mean":28.74,"q":[18.0,23.0,28.0,34.0,40.0],"ladder":[[0.5,0.9999],[1.5,0.9999],[2.5,0.9997],[3.5,0.9995],[4.5,0.999],[5.5,0.9986],[6.5,0.9976],[7.5,0.9961],[8.5,0.9937],[9.5,0.991],[10.5,0.9869],[11.5,0.9818],[12.5,0.9748],[13.5,0.9665],[14.5,0.9564],[15.5,0.9439],[16.5,0.9277],[17.5,0.9096],[18.5,0.8861],[19.5,0.8599],[20.5,0.8288],[21.5,0.7951],[22.5,0.7573],[23.5,0.7186],[24.5,0.6787],[25.5,0.6339],[26.5,0.5879],[27.5,0.5415],[28.5,0.4975],[29.5,0.454],[30.5,0.4076],[31.5,0.3654],[32.5,0.3222],[33.5,0.2847],[34.5,0.2477],[35.5,0.2141],[36.5,0.1838],[37.5,0.1567],[38.5,0.1319],[39.5,0.1117],[40.5,0.0916],[41.5,0.0748],[42.5,0.0619],[43.5,0.0494],[44.5,0.0389],[45.5,0.0307],[46.5,0.0242],[47.5,0.0187],[48.5,0.0147],[49.5,0.0112],[50.5,0.0086]]},"reb":{"mean":13.63,"q":[9.0,11.0,13.0,16.0,19.0],"ladder":[[0.5,1.0],[1.5,0.9999],[2.5,0.999],[3.5,0.9966],[4.5,0.9928],[5.5,0.9847],[6.5,0.9698],[7.5,0.9462],[8.5,0.9075],[9.5,0.8541],[10.5,0.7823],[11.5,0.6985],[12.5,0.5988],[13.5,0.4971],[14.5,0.3972],[15.5,0.3064],[16.5,0.2298],[17.5,0.1653],[18.5,0.1132],[19.5,0.0742],[20.5,0.0461],[21.5,0.0288],[22.5,0.0171],[23.5,0.0101],[24.5,0.0056]]},"ast":{"mean":3.29,"q":[1.0,2.0,3.0,4.0,6.0],"ladder":[[0.5,0.9601],[1.5,0.8361],[2.5,0.6359],[3.5,0.4173],[4.5,0.2354],[5.5,0.1166],[6.5,0.0534],[7.5,0.0224],[8.5,0.0079]]},"fg3m":{"mean":2.05,"q":[0.0,1.0,2.0,3.0,4.0],"ladder":[[0.5,0.8689],[1.5,0.6058],[2.5,0.3408],[3.5,0.1567],[4.5,0.0561],[5.5,0.0177],[6.5,0.0053]]},"pra":{"mean":45.66,"q":[32.0,39.0,46.0,53.0,59.0],"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,1.0],[4.5,1.0],[5.5,0.9999],[6.5,0.9999],[7.5,0.9997],[8.5,0.9996],[9.5,0.9995],[10.5,0.9993],[11.5,0.9987],[12.5,0.9982],[13.5,0.9978],[14.5,0.997],[15.5,0.996],[16.5,0.9949],[17.5,0.9932],[18.5,0.992],[19.5,0.9909],[20.5,0.9893],[21.5,0.9873],[22.5,0.9842],[23.5,0.981],[24.5,0.9764],[25.5,0.9717],[26.5,0.967],[27.5,0.96],[28.5,0.9515],[29.5,0.9417],[30.5,0.93],[31.5,0.9144],[32.5,0.8994],[33.5,0.8806],[34.5,0.8603],[35.5,0.8367],[36.5,0.8104],[37.5,0.7836],[38.5,0.7539],[39.5,0.7226],[40.5,0.6888],[41.5,0.6545],[42.5,0.6175],[43.5,0.5807],[44.5,0.5432],[45.5,0.5049],[46.5,0.4654],[47.5,0.4274],[48.5,0.3915],[49.5,0.3537],[50.5,0.3192],[51.5,0.2859],[52.5,0.2546],[53.5,0.2259],[54.5,0.1973],[55.5,0.1717],[56.5,0.1497],[57.5,0.1271],[58.5,0.1092],[59.5,0.0934],[60.5,0.0786],[61.5,0.0637],[62.5,0.0539],[63.5,0.0455],[64.5,0.0371],[65.5,0.0305],[66.5,0.0254],[67.5,0.0214],[68.5,0.0169],[69.5,0.0137],[70.5,0.0109],[71.5,0.0083]]},"min":{"mean":32.0,"q":[25.619847680795765,28.71308224331265,32.25045256680347,35.55418524137655,38.42833428212717],"ladder":[]}}},"1642844":{"min":27.5,"stats":{"pts":{"proj":14.8,"fair_line":14.5,"p_over":0.492,"fair_over":103,"fair_under":-103,"ladder":[[0.5,0.9992],[1.5,0.9963],[2.5,0.9895],[3.5,0.9773],[4.5,0.9586],[5.5,0.9328],[6.5,0.8999],[7.5,0.8605],[8.5,0.8155],[9.5,0.7658],[10.5,0.7129],[11.5,0.6579],[12.5,0.602],[13.5,0.5464],[14.5,0.4921],[15.5,0.4399],[16.5,0.3904],[17.5,0.3441],[18.5,0.3014],[19.5,0.2622],[20.5,0.2269],[21.5,0.1952],[22.5,0.167],[23.5,0.1422],[24.5,0.1205],[25.5,0.1016],[26.5,0.0854],[27.5,0.0714],[28.5,0.0595],[29.5,0.0494],[30.5,0.0409],[31.5,0.0337],[32.5,0.0278],[33.5,0.0228]],"l10":19.7},"reb":{"proj":4.0,"fair_line":3.5,"p_over":0.547,"fair_over":-121,"fair_under":121,"ladder":[[0.5,0.9674],[1.5,0.8729],[2.5,0.7222],[3.5,0.5469],[4.5,0.3816],[5.5,0.2479],[6.5,0.1516],[7.5,0.0881],[8.5,0.049],[9.5,0.0263]],"l10":4.4},"ast":{"proj":3.5,"fair_line":3.5,"p_over":0.445,"fair_over":125,"fair_under":-125,"ladder":[[0.5,0.9527],[1.5,0.8254],[2.5,0.6397],[3.5,0.4449],[4.5,0.2806],[5.5,0.1624],[6.5,0.0872],[7.5,0.0438],[8.5,0.0208]],"l10":4.1},"fg3m":{"proj":1.2,"fair_line":0.5,"p_over":0.643,"fair_over":-180,"fair_under":180,"ladder":[[0.5,0.6427],[1.5,0.3199],[2.5,0.1358],[3.5,0.0518],[4.5,0.0182]],"l10":1.0},"pra":{"proj":23.7,"fair_line":23.5,"p_over":0.494,"fair_over":102,"fair_under":-102,"ladder":[[0.5,1.0],[1.5,0.9999],[2.5,0.9996],[3.5,0.9988],[4.5,0.9973],[5.5,0.9945],[6.5,0.99],[7.5,0.9834],[8.5,0.974],[9.5,0.9617],[10.5,0.946],[11.5,0.9267],[12.5,0.9039],[13.5,0.8775],[14.5,0.8477],[15.5,0.8149],[16.5,0.7794],[17.5,0.7415],[18.5,0.7019],[19.5,0.661],[20.5,0.6192],[21.5,0.5771],[22.5,0.5352],[23.5,0.4939],[24.5,0.4536],[25.5,0.4146],[26.5,0.3771],[27.5,0.3415],[28.5,0.3079],[29.5,0.2765],[30.5,0.2472],[31.5,0.2201],[32.5,0.1953],[33.5,0.1725],[34.5,0.1519],[35.5,0.1333],[36.5,0.1166],[37.5,0.1016],[38.5,0.0883],[39.5,0.0765],[40.5,0.0661],[41.5,0.0569],[42.5,0.0489],[43.5,0.0419],[44.5,0.0358],[45.5,0.0306],[46.5,0.026],[47.5,0.0221],[48.5,0.0187],[49.5,0.0158],[50.5,0.0133],[51.5,0.0112],[52.5,0.0094],[53.5,0.0079]],"l10":28.2}},"prof":{"fga":0.5089,"fta":0.1068},"name":"Dylan Harper","usg_rank":3,"sim":{"pts":{"mean":14.77,"q":[7.0,10.0,14.0,19.0,24.0],"ladder":[[0.5,0.9967],[1.5,0.9963],[2.5,0.9852],[3.5,0.98],[4.5,0.9593],[5.5,0.944],[6.5,0.909],[7.5,0.8812],[8.5,0.8301],[9.5,0.7843],[10.5,0.7233],[11.5,0.6656],[12.5,0.6027],[13.5,0.5407],[14.5,0.4755],[15.5,0.4166],[16.5,0.361],[17.5,0.3082],[18.5,0.2617],[19.5,0.22],[20.5,0.183],[21.5,0.1515],[22.5,0.1256],[23.5,0.1016],[24.5,0.0821],[25.5,0.0655],[26.5,0.0512],[27.5,0.0404],[28.5,0.0305],[29.5,0.0241],[30.5,0.0181],[31.5,0.0135],[32.5,0.0106],[33.5,0.0078]]},"reb":{"mean":4.51,"q":[2.0,3.0,4.0,6.0,7.0],"ladder":[[0.5,0.9841],[1.5,0.9261],[2.5,0.8076],[3.5,0.6481],[4.5,0.4664],[5.5,0.3085],[6.5,0.1809],[7.5,0.0975],[8.5,0.0496],[9.5,0.0231],[10.5,0.0103],[11.5,0.0041]]},"ast":{"mean":3.45,"q":[1.0,2.0,3.0,5.0,6.0],"ladder":[[0.5,0.9647],[1.5,0.8519],[2.5,0.6663],[3.5,0.453],[4.5,0.2679],[5.5,0.1393],[6.5,0.0628],[7.5,0.0266],[8.5,0.0092]]},"fg3m":{"mean":1.16,"q":[0.0,0.0,1.0,2.0,3.0],"ladder":[[0.5,0.6788],[1.5,0.3194],[2.5,0.1193],[3.5,0.0344],[4.5,0.0086]]},"pra":{"mean":22.72,"q":[13.0,17.0,22.0,27.0,33.0],"ladder":[[0.5,0.9999],[1.5,0.9996],[2.5,0.9989],[3.5,0.9982],[4.5,0.9971],[5.5,0.9948],[6.5,0.9921],[7.5,0.9882],[8.5,0.981],[9.5,0.9718],[10.5,0.9598],[11.5,0.9446],[12.5,0.9242],[13.5,0.9],[14.5,0.8691],[15.5,0.8329],[16.5,0.7915],[17.5,0.7452],[18.5,0.6976],[19.5,0.646],[20.5,0.5906],[21.5,0.5371],[22.5,0.485],[23.5,0.4268],[24.5,0.376],[25.5,0.3308],[26.5,0.2869],[27.5,0.246],[28.5,0.2108],[29.5,0.1792],[30.5,0.1525],[31.5,0.1275],[32.5,0.107],[33.5,0.0887],[34.5,0.0711],[35.5,0.0587],[36.5,0.0464],[37.5,0.0377],[38.5,0.03],[39.5,0.0235],[40.5,0.0186],[41.5,0.0147],[42.5,0.0117],[43.5,0.0088]]},"min":{"mean":29.34,"q":[22.87799512272862,25.55654191299959,28.776735437850984,32.86998920180183,37.48785564207119],"ladder":[]}}},"1628368":{"min":30.4,"stats":{"pts":{"proj":11.8,"fair_line":11.5,"p_over":0.486,"fair_over":106,"fair_under":-106,"ladder":[[0.5,0.9968],[1.5,0.987],[2.5,0.968],[3.5,0.9388],[4.5,0.8997],[5.5,0.8519],[6.5,0.7971],[7.5,0.7372],[8.5,0.6744],[9.5,0.6106],[10.5,0.5474],[11.5,0.4861],[12.5,0.4279],[13.5,0.3736],[14.5,0.3237],[15.5,0.2784],[16.5,0.2378],[17.5,0.2018],[18.5,0.1703],[19.5,0.1429],[20.5,0.1193],[21.5,0.0991],[22.5,0.0819],[23.5,0.0675],[24.5,0.0553],[25.5,0.0452],[26.5,0.0368]],"l10":11.0},"reb":{"proj":4.1,"fair_line":3.5,"p_over":0.557,"fair_over":-126,"fair_under":126,"ladder":[[0.5,0.969],[1.5,0.8778],[2.5,0.7305],[3.5,0.5569],[4.5,0.3915],[5.5,0.2562],[6.5,0.1578],[7.5,0.0923],[8.5,0.0517],[9.5,0.0279]],"l10":3.7},"ast":{"proj":5.5,"fair_line":5.5,"p_over":0.452,"fair_over":121,"fair_under":-121,"ladder":[[0.5,0.9915],[1.5,0.9559],[2.5,0.877],[3.5,0.7544],[4.5,0.6047],[5.5,0.4516],[6.5,0.3151],[7.5,0.2064],[8.5,0.1274],[9.5,0.0746],[10.5,0.0415],[11.5,0.0221],[12.5,0.0113],[13.5,0.0055]],"l10":5.3},"fg3m":{"proj":1.0,"fair_line":0.5,"p_over":0.598,"fair_over":-149,"fair_under":149,"ladder":[[0.5,0.5984],[1.5,0.2766],[2.5,0.1097],[3.5,0.0393],[4.5,0.0131]],"l10":0.6},"pra":{"proj":20.2,"fair_line":19.5,"p_over":0.511,"fair_over":-104,"fair_under":104,"ladder":[[0.5,0.9999],[1.5,0.9995],[2.5,0.9983],[3.5,0.9958],[4.5,0.9912],[5.5,0.9837],[6.5,0.9728],[7.5,0.9579],[8.5,0.9387],[9.5,0.9149],[10.5,0.8868],[11.5,0.8545],[12.5,0.8185],[13.5,0.7792],[14.5,0.7372],[15.5,0.6933],[16.5,0.648],[17.5,0.6021],[18.5,0.5562],[19.5,0.5108],[20.5,0.4666],[21.5,0.4238],[22.5,0.383],[23.5,0.3443],[24.5,0.308],[25.5,0.2742],[26.5,0.243],[27.5,0.2144],[28.5,0.1884],[29.5,0.1649],[30.5,0.1437],[31.5,0.1248],[32.5,0.108],[33.5,0.0931],[34.5,0.0801],[35.5,0.0686],[36.5,0.0586],[37.5,0.0499],[38.5,0.0424],[39.5,0.0359],[40.5,0.0304],[41.5,0.0256],[42.5,0.0215],[43.5,0.0181],[44.5,0.0151],[45.5,0.0127]],"l10":20.0}},"prof":{"fga":0.302,"fta":0.1174},"name":"De'Aaron Fox","usg_rank":4,"sim":{"pts":{"mean":11.78,"q":[5.0,8.0,11.0,15.0,19.0],"ladder":[[0.5,0.9935],[1.5,0.9912],[2.5,0.9715],[3.5,0.9581],[4.5,0.9199],[5.5,0.8881],[6.5,0.8318],[7.5,0.7793],[8.5,0.7083],[9.5,0.6404],[10.5,0.5643],[11.5,0.4926],[12.5,0.4208],[13.5,0.3533],[14.5,0.2897],[15.5,0.2319],[16.5,0.185],[17.5,0.1461],[18.5,0.1115],[19.5,0.0848],[20.5,0.0629],[21.5,0.0456],[22.5,0.0334],[23.5,0.0249],[24.5,0.0175],[25.5,0.0126],[26.5,0.0086]]},"reb":{"mean":4.52,"q":[2.0,3.0,4.0,6.0,7.0],"ladder":[[0.5,0.9863],[1.5,0.9325],[2.5,0.8151],[3.5,0.6522],[4.5,0.4717],[5.5,0.3078],[6.5,0.1817],[7.5,0.0939],[8.5,0.0464],[9.5,0.0209],[10.5,0.0086]]},"ast":{"mean":5.4,"q":[2.0,4.0,5.0,7.0,8.0],"ladder":[[0.5,0.9935],[1.5,0.966],[2.5,0.8992],[3.5,0.7844],[4.5,0.6299],[5.5,0.4551],[6.5,0.3007],[7.5,0.1802],[8.5,0.0979],[9.5,0.0515],[10.5,0.0238],[11.5,0.0106],[12.5,0.0046]]},"fg3m":{"mean":1.03,"q":[0.0,0.0,1.0,2.0,2.0],"ladder":[[0.5,0.6411],[1.5,0.2767],[2.5,0.0895],[3.5,0.0217],[4.5,0.0043]]},"pra":{"mean":21.71,"q":[13.0,17.0,21.0,26.0,30.0],"ladder":[[0.5,1.0],[1.5,0.9998],[2.5,0.9993],[3.5,0.9986],[4.5,0.9978],[5.5,0.9957],[6.5,0.9932],[7.5,0.9889],[8.5,0.9827],[9.5,0.9743],[10.5,0.9625],[11.5,0.947],[12.5,0.9257],[13.5,0.8976],[14.5,0.8637],[15.5,0.8236],[16.5,0.7802],[17.5,0.7303],[18.5,0.674],[19.5,0.6139],[20.5,0.5527],[21.5,0.4905],[22.5,0.4315],[23.5,0.3745],[24.5,0.3241],[25.5,0.2745],[26.5,0.2333],[27.5,0.1916],[28.5,0.1561],[29.5,0.1251],[30.5,0.0993],[31.5,0.0783],[32.5,0.059],[33.5,0.0453],[34.5,0.0335],[35.5,0.0248],[36.5,0.0187],[37.5,0.0131],[38.5,0.0097]]},"min":{"mean":28.68,"q":[22.771450761343328,25.678230560874354,28.862420362974458,31.98153523176006,34.62417363863348],"ladder":[]}}},"1642264":{"min":33.9,"stats":{"pts":{"proj":17.4,"fair_line":16.5,"p_over":0.523,"fair_over":-110,"fair_under":110,"ladder":[[0.5,0.9998],[1.5,0.9988],[2.5,0.9961],[3.5,0.9907],[4.5,0.9814],[5.5,0.9675],[6.5,0.9483],[7.5,0.9234],[8.5,0.893],[9.5,0.8573],[10.5,0.8169],[11.5,0.7725],[12.5,0.7251],[13.5,0.6756],[14.5,0.6249],[15.5,0.5739],[16.5,0.5233],[17.5,0.474],[18.5,0.4265],[19.5,0.3814],[20.5,0.3389],[21.5,0.2994],[22.5,0.2631],[23.5,0.2299],[24.5,0.1998],[25.5,0.1728],[26.5,0.1488],[27.5,0.1275],[28.5,0.1088],[29.5,0.0925],[30.5,0.0783],[31.5,0.066],[32.5,0.0555],[33.5,0.0465],[34.5,0.0388],[35.5,0.0323],[36.5,0.0268],[37.5,0.0222],[38.5,0.0183],[39.5,0.0151]],"l10":20.2},"reb":{"proj":5.6,"fair_line":5.5,"p_over":0.49,"fair_over":104,"fair_under":-104,"ladder":[[0.5,0.9918],[1.5,0.9584],[2.5,0.8861],[3.5,0.7742],[4.5,0.6354],[5.5,0.4897],[6.5,0.3556],[7.5,0.2444],[8.5,0.1601],[9.5,0.1004],[10.5,0.0606],[11.5,0.0354],[12.5,0.0201],[13.5,0.0111]],"l10":5.7},"ast":{"proj":6.6,"fair_line":6.5,"p_over":0.475,"fair_over":110,"fair_under":-110,"ladder":[[0.5,0.9969],[1.5,0.981],[2.5,0.9388],[3.5,0.8609],[4.5,0.7488],[5.5,0.6145],[6.5,0.4753],[7.5,0.347],[8.5,0.2396],[9.5,0.1571],[10.5,0.098],[11.5,0.0585],[12.5,0.0334],[13.5,0.0184],[14.5,0.0097],[15.5,0.005]],"l10":7.9},"fg3m":{"proj":2.5,"fair_line":2.5,"p_over":0.431,"fair_over":132,"fair_under":-132,"ladder":[[0.5,0.8837],[1.5,0.6641],[2.5,0.431],[3.5,0.2476],[4.5,0.1288],[5.5,0.0617],[6.5,0.0276]],"l10":3.2},"pra":{"proj":30.0,"fair_line":29.5,"p_over":0.507,"fair_over":-103,"fair_under":103,"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,0.9999],[4.5,0.9997],[5.5,0.9993],[6.5,0.9985],[7.5,0.9972],[8.5,0.9951],[9.5,0.992],[10.5,0.9875],[11.5,0.9814],[12.5,0.9735],[13.5,0.9633],[14.5,0.9508],[15.5,0.9358],[16.5,0.9181],[17.5,0.8978],[18.5,0.8748],[19.5,0.8493],[20.5,0.8214],[21.5,0.7913],[22.5,0.7593],[23.5,0.7256],[24.5,0.6905],[25.5,0.6545],[26.5,0.6178],[27.5,0.5807],[28.5,0.5437],[29.5,0.5069],[30.5,0.4707],[31.5,0.4354],[32.5,0.4011],[33.5,0.3682],[34.5,0.3366],[35.5,0.3066],[36.5,0.2783],[37.5,0.2517],[38.5,0.2268],[39.5,0.2038],[40.5,0.1824],[41.5,0.1628],[42.5,0.1448],[43.5,0.1285],[44.5,0.1136],[45.5,0.1002],[46.5,0.0881],[47.5,0.0773],[48.5,0.0676],[49.5,0.059],[50.5,0.0513],[51.5,0.0446],[52.5,0.0386],[53.5,0.0334],[54.5,0.0288],[55.5,0.0248],[56.5,0.0213],[57.5,0.0183],[58.5,0.0156],[59.5,0.0133],[60.5,0.0114],[61.5,0.0097],[62.5,0.0082],[63.5,0.007],[64.5,0.0059],[65.5,0.005],[66.5,0.0042]],"l10":33.8}},"prof":{"fga":0.4384,"fta":0.1381},"name":"Stephon Castle","usg_rank":2,"sim":{"pts":{"mean":17.37,"q":[9.0,13.0,17.0,22.0,26.0],"ladder":[[0.5,0.9987],[1.5,0.998],[2.5,0.9937],[3.5,0.9893],[4.5,0.9808],[5.5,0.9693],[6.5,0.9553],[7.5,0.9345],[8.5,0.9081],[9.5,0.8764],[10.5,0.8424],[11.5,0.8015],[12.5,0.7529],[13.5,0.7019],[14.5,0.6481],[15.5,0.5897],[16.5,0.5313],[17.5,0.4693],[18.5,0.4122],[19.5,0.3574],[20.5,0.3099],[21.5,0.2617],[22.5,0.2173],[23.5,0.1807],[24.5,0.1487],[25.5,0.1201],[26.5,0.0948],[27.5,0.0761],[28.5,0.0595],[29.5,0.0478],[30.5,0.0361],[31.5,0.027],[32.5,0.0209],[33.5,0.0156],[34.5,0.0108],[35.5,0.008]]},"reb":{"mean":6.34,"q":[3.0,4.0,6.0,8.0,10.0],"ladder":[[0.5,0.9963],[1.5,0.9813],[2.5,0.9393],[3.5,0.8605],[4.5,0.7425],[5.5,0.5988],[6.5,0.4495],[7.5,0.3162],[8.5,0.2009],[9.5,0.1221],[10.5,0.0701],[11.5,0.036],[12.5,0.0174],[13.5,0.0078]]},"ast":{"mean":6.59,"q":[3.0,5.0,6.0,8.0,10.0],"ladder":[[0.5,0.9985],[1.5,0.9877],[2.5,0.9573],[3.5,0.895],[4.5,0.7848],[5.5,0.6407],[6.5,0.4854],[7.5,0.3375],[8.5,0.2195],[9.5,0.132],[10.5,0.0752],[11.5,0.0395],[12.5,0.0187],[13.5,0.0086]]},"fg3m":{"mean":2.47,"q":[1.0,1.0,2.0,3.0,5.0],"ladder":[[0.5,0.9103],[1.5,0.7023],[2.5,0.4526],[3.5,0.2372],[4.5,0.1069],[5.5,0.0435],[6.5,0.0149],[7.5,0.0043]]},"pra":{"mean":30.3,"q":[20.0,25.0,30.0,36.0,41.0],"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,0.9998],[4.5,0.9996],[5.5,0.9988],[6.5,0.9982],[7.5,0.9975],[8.5,0.9962],[9.5,0.994],[10.5,0.9919],[11.5,0.9892],[12.5,0.9858],[13.5,0.9809],[14.5,0.9751],[15.5,0.9676],[16.5,0.9567],[17.5,0.9453],[18.5,0.9304],[19.5,0.9101],[20.5,0.8876],[21.5,0.8591],[22.5,0.8277],[23.5,0.7951],[24.5,0.7559],[25.5,0.715],[26.5,0.6713],[27.5,0.624],[28.5,0.5752],[29.5,0.5262],[30.5,0.4777],[31.5,0.4288],[32.5,0.3836],[33.5,0.3416],[34.5,0.3008],[35.5,0.2591],[36.5,0.2238],[37.5,0.1923],[38.5,0.1639],[39.5,0.1363],[40.5,0.1116],[41.5,0.0909],[42.5,0.0724],[43.5,0.0569],[44.5,0.0442],[45.5,0.0356],[46.5,0.0283],[47.5,0.0229],[48.5,0.0177],[49.5,0.0135],[50.5,0.0104],[51.5,0.008]]},"min":{"mean":31.96,"q":[25.572133872392683,28.74622733755323,32.282256306456176,35.53583300347069,38.343305340309854],"ladder":[]}}},"1642868":{"min":17.7,"stats":{"pts":{"proj":4.6,"fair_line":3.5,"p_over":0.54,"fair_over":-117,"fair_under":117,"ladder":[[0.5,0.9012],[1.5,0.7784],[2.5,0.6547],[3.5,0.5401],[4.5,0.4391],[5.5,0.3527],[6.5,0.2806],[7.5,0.2213],[8.5,0.1734],[9.5,0.1351],[10.5,0.1047],[11.5,0.0808]],"l10":4.2},"reb":{"proj":2.7,"fair_line":2.5,"p_over":0.492,"fair_over":103,"fair_under":-103,"ladder":[[0.5,0.9032],[1.5,0.7108],[2.5,0.4925],[3.5,0.3071],[4.5,0.1763],[5.5,0.0949],[6.5,0.0486]],"l10":3.7},"ast":{"proj":1.1,"fair_line":0.5,"p_over":0.619,"fair_over":-163,"fair_under":163,"ladder":[[0.5,0.6194],[1.5,0.2936],[2.5,0.1179],[3.5,0.0423],[4.5,0.014]],"l10":1.0},"fg3m":{"proj":1.2,"fair_line":0.5,"p_over":0.649,"fair_over":-185,"fair_under":185,"ladder":[[0.5,0.6486],[1.5,0.326],[2.5,0.1397],[3.5,0.0537],[4.5,0.0191]],"l10":1.1},"pra":{"proj":8.5,"fair_line":7.5,"p_over":0.525,"fair_over":-111,"fair_under":111,"ladder":[[0.5,0.9827],[1.5,0.9459],[2.5,0.8923],[3.5,0.8264],[4.5,0.753],[5.5,0.6762],[6.5,0.5994],[7.5,0.5252],[8.5,0.4553],[9.5,0.391],[10.5,0.333],[11.5,0.2813],[12.5,0.2361],[13.5,0.1968],[14.5,0.1632],[15.5,0.1346],[16.5,0.1105],[17.5,0.0903],[18.5,0.0735],[19.5,0.0596]],"l10":8.9}},"prof":{"fga":0.2191,"fta":0.0225},"name":"Carter Bryant","usg_rank":8,"sim":{"pts":{"mean":4.57,"q":[0.0,2.0,4.0,6.0,9.0],"ladder":[[0.5,0.8089],[1.5,0.7962],[2.5,0.7064],[3.5,0.505],[4.5,0.4684],[5.5,0.3654],[6.5,0.2449],[7.5,0.2087],[8.5,0.1489],[9.5,0.0962],[10.5,0.076],[11.5,0.0512],[12.5,0.0321],[13.5,0.0233],[14.5,0.0154],[15.5,0.0098]]},"reb":{"mean":3.09,"q":[1.0,2.0,3.0,4.0,6.0],"ladder":[[0.5,0.9442],[1.5,0.7983],[2.5,0.5851],[3.5,0.3739],[4.5,0.2089],[5.5,0.1044],[6.5,0.0478],[7.5,0.0199],[8.5,0.0076]]},"ast":{"mean":1.11,"q":[0.0,0.0,1.0,2.0,3.0],"ladder":[[0.5,0.6605],[1.5,0.3061],[2.5,0.1049],[3.5,0.0295],[4.5,0.0063]]},"fg3m":{"mean":1.15,"q":[0.0,0.0,1.0,2.0,3.0],"ladder":[[0.5,0.6694],[1.5,0.3141],[2.5,0.1154],[3.5,0.035],[4.5,0.01],[5.5,0.0019]]},"pra":{"mean":8.78,"q":[3.0,6.0,8.0,12.0,15.0],"ladder":[[0.5,0.9939],[1.5,0.9767],[2.5,0.9434],[3.5,0.8929],[4.5,0.8258],[5.5,0.7507],[6.5,0.664],[7.5,0.5706],[8.5,0.4797],[9.5,0.3945],[10.5,0.317],[11.5,0.2509],[12.5,0.1918],[13.5,0.1462],[14.5,0.1091],[15.5,0.0806],[16.5,0.0588],[17.5,0.0411],[18.5,0.0283],[19.5,0.02],[20.5,0.0138],[21.5,0.0091]]},"min":{"mean":18.97,"q":[13.987675319483715,16.155431184477436,18.645131158432662,21.526437077971323,24.794772042874747],"ladder":[]}}},"1630170":{"min":31.5,"stats":{"pts":{"proj":11.3,"fair_line":10.5,"p_over":0.515,"fair_over":-106,"fair_under":106,"ladder":[[0.5,0.9959],[1.5,0.9838],[2.5,0.9614],[3.5,0.9279],[4.5,0.8841],[5.5,0.8317],[6.5,0.7728],[7.5,0.7095],[8.5,0.6442],[9.5,0.5788],[10.5,0.5148],[11.5,0.4537],[12.5,0.3963],[13.5,0.3434],[14.5,0.2953],[15.5,0.2521],[16.5,0.2138],[17.5,0.1802],[18.5,0.151],[19.5,0.1258],[20.5,0.1043],[21.5,0.0861],[22.5,0.0708],[23.5,0.0579],[24.5,0.0472],[25.5,0.0384]],"l10":12.9},"reb":{"proj":3.8,"fair_line":3.5,"p_over":0.515,"fair_over":-106,"fair_under":106,"ladder":[[0.5,0.962],[1.5,0.8566],[2.5,0.6953],[3.5,0.5149],[4.5,0.3508],[5.5,0.2226],[6.5,0.133],[7.5,0.0756],[8.5,0.0412],[9.5,0.0217]],"l10":3.6},"ast":{"proj":3.1,"fair_line":2.5,"p_over":0.578,"fair_over":-137,"fair_under":137,"ladder":[[0.5,0.9368],[1.5,0.7827],[2.5,0.5776],[3.5,0.3801],[4.5,0.2261],[5.5,0.1233],[6.5,0.0624],[7.5,0.0296]],"l10":3.4},"fg3m":{"proj":1.9,"fair_line":1.5,"p_over":0.53,"fair_over":-113,"fair_under":113,"ladder":[[0.5,0.8078],[1.5,0.5297],[2.5,0.2956],[3.5,0.1458],[4.5,0.0653],[5.5,0.0271]],"l10":2.4},"pra":{"proj":18.3,"fair_line":17.5,"p_over":0.514,"fair_over":-106,"fair_under":106,"ladder":[[0.5,0.9998],[1.5,0.9989],[2.5,0.9966],[3.5,0.9918],[4.5,0.9838],[5.5,0.9716],[6.5,0.9546],[7.5,0.9326],[8.5,0.9054],[9.5,0.8733],[10.5,0.8367],[11.5,0.7962],[12.5,0.7525],[13.5,0.7064],[14.5,0.6587],[15.5,0.6102],[16.5,0.5616],[17.5,0.5137],[18.5,0.467],[19.5,0.4221],[20.5,0.3794],[21.5,0.3391],[22.5,0.3015],[23.5,0.2668],[24.5,0.2349],[25.5,0.2058],[26.5,0.1796],[27.5,0.1561],[28.5,0.1351],[29.5,0.1164],[30.5,0.1],[31.5,0.0856],[32.5,0.073],[33.5,0.0621],[34.5,0.0527],[35.5,0.0445],[36.5,0.0376],[37.5,0.0316],[38.5,0.0265],[39.5,0.0222],[40.5,0.0185],[41.5,0.0154]],"l10":19.9}},"prof":{"fga":0.3282,"fta":0.0526},"name":"Devin Vassell","usg_rank":5,"sim":{"pts":{"mean":11.31,"q":[5.0,7.0,11.0,15.0,19.0],"ladder":[[0.5,0.9888],[1.5,0.9869],[2.5,0.9598],[3.5,0.9387],[4.5,0.9032],[5.5,0.853],[6.5,0.8007],[7.5,0.7374],[8.5,0.6684],[9.5,0.5975],[10.5,0.5258],[11.5,0.455],[12.5,0.3874],[13.5,0.3241],[14.5,0.2665],[15.5,0.2144],[16.5,0.171],[17.5,0.1363],[18.5,0.1037],[19.5,0.079],[20.5,0.0591],[21.5,0.0444],[22.5,0.0318],[23.5,0.0227],[24.5,0.0162],[25.5,0.0114],[26.5,0.0078]]},"reb":{"mean":4.25,"q":[2.0,3.0,4.0,6.0,7.0],"ladder":[[0.5,0.9821],[1.5,0.914],[2.5,0.7839],[3.5,0.6032],[4.5,0.4192],[5.5,0.2598],[6.5,0.1467],[7.5,0.0756],[8.5,0.0383],[9.5,0.0168],[10.5,0.0063]]},"ast":{"mean":3.1,"q":[1.0,2.0,3.0,4.0,5.0],"ladder":[[0.5,0.9496],[1.5,0.8105],[2.5,0.5969],[3.5,0.3783],[4.5,0.2039],[5.5,0.0988],[6.5,0.0422],[7.5,0.0159],[8.5,0.0055]]},"fg3m":{"mean":1.88,"q":[0.0,1.0,2.0,3.0,4.0],"ladder":[[0.5,0.8429],[1.5,0.5553],[2.5,0.2888],[3.5,0.127],[4.5,0.0452],[5.5,0.0131],[6.5,0.0029]]},"pra":{"mean":18.66,"q":[11.0,14.0,18.0,23.0,27.0],"ladder":[[0.5,0.9998],[1.5,0.9992],[2.5,0.9977],[3.5,0.9954],[4.5,0.9922],[5.5,0.9873],[6.5,0.9805],[7.5,0.9697],[8.5,0.9513],[9.5,0.9306],[10.5,0.9056],[11.5,0.8715],[12.5,0.8293],[13.5,0.7819],[14.5,0.7262],[15.5,0.6714],[16.5,0.6112],[17.5,0.5481],[18.5,0.487],[19.5,0.426],[20.5,0.3671],[21.5,0.3127],[22.5,0.2649],[23.5,0.2208],[24.5,0.18],[25.5,0.1479],[26.5,0.119],[27.5,0.0935],[28.5,0.0746],[29.5,0.0573],[30.5,0.0437],[31.5,0.0318],[32.5,0.0232],[33.5,0.0174],[34.5,0.0129],[35.5,0.0097]]},"min":{"mean":29.69,"q":[23.748821733116877,26.63178931800812,29.845888207939765,33.028089143892004,35.77556797541748],"ladder":[]}}}}},"scenario_names":{"1642844":"Dylan Harper","1641705":"Victor Wembanyama","1642264":"Stephon Castle"},"matchup":{"opp":"BOS","games":24,"n":30,"drtg":{"v":105.3,"rank":29},"pace":{"v":98.1,"rank":28},"pts":{"v":102.7,"rank":30},"reb":{"v":43.0,"rank":20},"oreb":{"v":12.4,"rank":9},"ast":{"v":24.7,"rank":24},"fg3m":{"v":13.3,"rank":17}}},"BOS":{"abbr":"BOS","out":[],"questionable":[],"scenarios":{"base":{"1628369":{"min":32.8,"stats":{"pts":{"proj":22.5,"fair_line":22.5,"p_over":0.486,"fair_over":106,"fair_under":-106,"ladder":[[0.5,1.0],[1.5,0.9999],[2.5,0.9995],[3.5,0.9986],[4.5,0.9966],[5.5,0.9933],[6.5,0.9878],[7.5,0.9798],[8.5,0.9687],[9.5,0.954],[10.5,0.9354],[11.5,0.9129],[12.5,0.8865],[13.5,0.8563],[14.5,0.8225],[15.5,0.7857],[16.5,0.7462],[17.5,0.7047],[18.5,0.6616],[19.5,0.6177],[20.5,0.5734],[21.5,0.5293],[22.5,0.486],[23.5,0.4437],[24.5,0.4031],[25.5,0.3642],[26.5,0.3274],[27.5,0.293],[28.5,0.2609],[29.5,0.2312],[30.5,0.204],[31.5,0.1793],[32.5,0.1568],[33.5,0.1367],[34.5,0.1186],[35.5,0.1026],[36.5,0.0884],[37.5,0.0759],[38.5,0.065],[39.5,0.0555],[40.5,0.0472],[41.5,0.04],[42.5,0.0339],[43.5,0.0286],[44.5,0.024],[45.5,0.0202],[46.5,0.0169],[47.5,0.0141],[48.5,0.0117],[49.5,0.0098],[50.5,0.0081]],"l10":25.8},"reb":{"proj":7.8,"fair_line":7.5,"p_over":0.519,"fair_over":-108,"fair_under":108,"ladder":[[0.5,0.9987],[1.5,0.9914],[2.5,0.97],[3.5,0.926],[4.5,0.8547],[5.5,0.7574],[6.5,0.6418],[7.5,0.5193],[8.5,0.4014],[9.5,0.2971],[10.5,0.2111],[11.5,0.1445],[12.5,0.0956],[13.5,0.0613],[14.5,0.0382],[15.5,0.0232],[16.5,0.0137],[17.5,0.008],[18.5,0.0045]],"l10":8.6},"ast":{"proj":6.4,"fair_line":6.5,"p_over":0.45,"fair_over":122,"fair_under":-122,"ladder":[[0.5,0.9963],[1.5,0.9782],[2.5,0.9314],[3.5,0.8472],[4.5,0.7289],[5.5,0.5905],[6.5,0.4502],[7.5,0.3236],[8.5,0.2199],[9.5,0.1418],[10.5,0.087],[11.5,0.051],[12.5,0.0287],[13.5,0.0155],[14.5,0.0081],[15.5,0.0041]],"l10":5.9},"fg3m":{"proj":2.7,"fair_line":2.5,"p_over":0.483,"fair_over":107,"fair_under":-107,"ladder":[[0.5,0.905],[1.5,0.7088],[2.5,0.4831],[3.5,0.2922],[4.5,0.16],[5.5,0.0805],[6.5,0.0378]],"l10":3.1},"pra":{"proj":36.3,"fair_line":36.5,"p_over":0.486,"fair_over":106,"fair_under":-106,"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,1.0],[4.5,1.0],[5.5,0.9999],[6.5,0.9998],[7.5,0.9996],[8.5,0.9992],[9.5,0.9986],[10.5,0.9976],[11.5,0.9961],[12.5,0.994],[13.5,0.991],[14.5,0.9869],[15.5,0.9817],[16.5,0.9751],[17.5,0.9668],[18.5,0.9568],[19.5,0.9449],[20.5,0.9309],[21.5,0.9149],[22.5,0.8968],[23.5,0.8766],[24.5,0.8543],[25.5,0.8301],[26.5,0.804],[27.5,0.7762],[28.5,0.7469],[29.5,0.7164],[30.5,0.6847],[31.5,0.6522],[32.5,0.6191],[33.5,0.5857],[34.5,0.5521],[35.5,0.5187],[36.5,0.4857],[37.5,0.4532],[38.5,0.4214],[39.5,0.3906],[40.5,0.3608],[41.5,0.3323],[42.5,0.3049],[43.5,0.279],[44.5,0.2545],[45.5,0.2314],[46.5,0.2098],[47.5,0.1896],[48.5,0.1709],[49.5,0.1536],[50.5,0.1377],[51.5,0.1231],[52.5,0.1098],[53.5,0.0976],[54.5,0.0866],[55.5,0.0767],[56.5,0.0677],[57.5,0.0597],[58.5,0.0524],[59.5,0.046],[60.5,0.0403],[61.5,0.0352],[62.5,0.0307],[63.5,0.0267],[64.5,0.0232],[65.5,0.0201],[66.5,0.0174],[67.5,0.015],[68.5,0.0129],[69.5,0.0111],[70.5,0.0096],[71.5,0.0082],[72.5,0.007],[73.5,0.006],[74.5,0.0051],[75.5,0.0044],[76.5,0.0037],[77.5,0.0032],[78.5,0.0027],[79.5,0.0023],[80.5,0.0019]],"l10":40.3}},"prof":{"fga":0.5635,"fta":0.1851},"name":"Jayson Tatum","usg_rank":1,"sim":{"pts":{"mean":22.49,"q":[13.0,17.0,22.0,28.0,33.0],"ladder":[[0.5,0.9998],[1.5,0.9996],[2.5,0.9986],[3.5,0.9979],[4.5,0.9954],[5.5,0.9928],[6.5,0.9879],[7.5,0.9821],[8.5,0.9741],[9.5,0.9638],[10.5,0.9497],[11.5,0.9322],[12.5,0.9111],[13.5,0.8835],[14.5,0.8534],[15.5,0.8173],[16.5,0.7756],[17.5,0.7316],[18.5,0.6838],[19.5,0.6355],[20.5,0.5837],[21.5,0.5328],[22.5,0.4821],[23.5,0.4291],[24.5,0.3766],[25.5,0.3314],[26.5,0.2897],[27.5,0.2505],[28.5,0.2129],[29.5,0.1784],[30.5,0.15],[31.5,0.1237],[32.5,0.1037],[33.5,0.0842],[34.5,0.0675],[35.5,0.0539],[36.5,0.0428],[37.5,0.0329],[38.5,0.025],[39.5,0.0193],[40.5,0.0143],[41.5,0.0107],[42.5,0.0076]]},"reb":{"mean":8.13,"q":[4.0,6.0,8.0,10.0,12.0],"ladder":[[0.5,0.999],[1.5,0.9948],[2.5,0.9817],[3.5,0.9517],[4.5,0.8955],[5.5,0.8058],[6.5,0.6886],[7.5,0.5636],[8.5,0.4312],[9.5,0.3135],[10.5,0.2094],[11.5,0.1316],[12.5,0.0773],[13.5,0.0446],[14.5,0.0226],[15.5,0.0118],[16.5,0.0058]]},"ast":{"mean":5.97,"q":[3.0,4.0,6.0,8.0,9.0],"ladder":[[0.5,0.997],[1.5,0.9807],[2.5,0.9356],[3.5,0.8451],[4.5,0.7116],[5.5,0.5484],[6.5,0.3921],[7.5,0.2508],[8.5,0.1476],[9.5,0.0828],[10.5,0.0415],[11.5,0.019],[12.5,0.008]]},"fg3m":{"mean":2.72,"q":[1.0,1.0,3.0,4.0,5.0],"ladder":[[0.5,0.9313],[1.5,0.7469],[2.5,0.5085],[3.5,0.2914],[4.5,0.1431],[5.5,0.0607],[6.5,0.0236],[7.5,0.008]]},"pra":{"mean":36.58,"q":[25.0,30.0,36.0,43.0,48.0],"ladder":[[0.5,1.0],[1.5,1.0],[2.5,1.0],[3.5,1.0],[4.5,0.9999],[5.5,0.9998],[6.5,0.9995],[7.5,0.9991],[8.5,0.9986],[9.5,0.9979],[10.5,0.9971],[11.5,0.996],[12.5,0.9947],[13.5,0.993],[14.5,0.991],[15.5,0.9891],[16.5,0.9856],[17.5,0.982],[18.5,0.9777],[19.5,0.9721],[20.5,0.9654],[21.5,0.957],[22.5,0.9474],[23.5,0.9327],[24.5,0.9151],[25.5,0.8949],[26.5,0.8717],[27.5,0.8441],[28.5,0.8135],[29.5,0.7815],[30.5,0.7473],[31.5,0.7076],[32.5,0.6681],[33.5,0.6266],[34.5,0.5842],[35.5,0.5384],[36.5,0.4934],[37.5,0.4513],[38.5,0.4072],[39.5,0.3679],[40.5,0.328],[41.5,0.2883],[42.5,0.2528],[43.5,0.2199],[44.5,0.1898],[45.5,0.1606],[46.5,0.1368],[47.5,0.1162],[48.5,0.0982],[49.5,0.0819],[50.5,0.0672],[51.5,0.055],[52.5,0.044],[53.5,0.036],[54.5,0.029],[55.5,0.0226],[56.5,0.0176],[57.5,0.0138],[58.5,0.0104],[59.5,0.0075]]},"min":{"mean":31.2,"q":[24.911609125124482,28.005451395105336,31.45350386700982,34.722290113211685,37.45960418356842],"ladder":[]}}},"1629011":{"min":17.7,"stats":{"pts":{"proj":5.1,"fair_line":4.5,"p_over":0.492,"fair_over":103,"fair_under":-103,"ladder":[[0.5,0.9229],[1.5,0.8169],[2.5,0.7032],[3.5,0.5928],[4.5,0.4917],[5.5,0.4024],[6.5,0.3257],[7.5,0.2612],[8.5,0.2078],[9.5,0.1641],[10.5,0.1289],[11.5,0.1007],[12.5,0.0783]],"l10":4.4},"reb":{"proj":6.6,"fair_line":6.5,"p_over":0.482,"fair_over":107,"fair_under":-107,"ladder":[[0.5,0.9962],[1.5,0.9784],[2.5,0.9341],[3.5,0.8559],[4.5,0.7463],[5.5,0.6166],[6.5,0.4824],[7.5,0.3581],[8.5,0.2532],[9.5,0.1712],[10.5,0.1113],[11.5,0.0698],[12.5,0.0424],[13.5,0.025],[14.5,0.0143],[15.5,0.008]],"l10":6.4},"ast":{"proj":0.7,"fair_line":0.5,"p_over":0.444,"fair_over":125,"fair_under":-125,"ladder":[[0.5,0.4438],[1.5,0.1538],[2.5,0.0468],[3.5,0.0132],[4.5,0.0035]],"l10":0.9},"fg3m":{"proj":0.0,"fair_line":0.5,"p_over":0.009,"fair_over":10980,"fair_under":-10980,"ladder":[[0.5,0.009],[1.5,0.0011],[2.5,0.0002],[3.5,0.0],[4.5,0.0]],"l10":0.0},"pra":{"proj":12.4,"fair_line":11.5,"p_over":0.517,"fair_over":-107,"fair_under":107,"ladder":[[0.5,0.9971],[1.5,0.9881],[2.5,0.9708],[3.5,0.9441],[4.5,0.9083],[5.5,0.8643],[6.5,0.8134],[7.5,0.7575],[8.5,0.6984],[9.5,0.6376],[10.5,0.5769],[11.5,0.5174],[12.5,0.4603],[13.5,0.4064],[14.5,0.3562],[15.5,0.3102],[16.5,0.2683],[17.5,0.2308],[18.5,0.1974],[19.5,0.168],[20.5,0.1422],[21.5,0.1199],[22.5,0.1007],[23.5,0.0842],[24.5,0.0701],[25.5,0.0582],[26.5,0.0482],[27.5,0.0397],[28.5,0.0327]],"l10":11.7}},"prof":{"fga":0.1477,"fta":0.108},"name":"Mitchell Robinson","usg_rank":11,"sim":{"pts":{"mean":5.08,"q":[1.0,2.0,4.0,7.0,10.0],"ladder":[[0.5,0.9195],[1.5,0.8944],[2.5,0.733],[3.5,0.677],[4.5,0.4961],[5.5,0.4297],[6.5,0.2848],[7.5,0.228],[8.5,0.1406],[9.5,0.1053],[10.5,0.0626],[11.5,0.0436],[12.5,0.0259],[13.5,0.0163],[14.5,0.0094]]},"reb":{"mean":6.79,"q":[3.0,5.0,7.0,9.0,11.0],"ladder":[[0.5,0.9964],[1.5,0.9844],[2.5,0.9493],[3.5,0.8814],[4.5,0.7767],[5.5,0.6512],[6.5,0.5119],[7.5,0.3789],[8.5,0.2608],[9.5,0.1694],[10.5,0.1029],[11.5,0.0608],[12.5,0.0343],[13.5,0.0188],[14.5,0.0097]]},"ast":{"mean":0.6,"q":[0.0,0.0,0.0,1.0,2.0],"ladder":[[0.5,0.4479],[1.5,0.1265],[2.5,0.0249],[3.5,0.0042],[4.5,0.0007]]},"fg3m":{"mean":0.06,"q":[0.0,0.0,0.0,0.0,0.0],"ladder":[[0.5,0.0558],[1.5,0.0015],[2.5,0.0],[3.5,0.0],[4.5,0.0]]},"pra":{"mean":12.48,"q":[7.0,9.0,12.0,15.0,19.0],"ladder":[[0.5,0.9992],[1.5,0.9972],[2.5,0.9928],[3.5,0.9823],[4.5,0.965],[5.5,0.9401],[6.5,0.9033],[7.5,0.8526],[8.5,0.7908],[9.5,0.7211],[10.5,0.6391],[11.5,0.5564],[12.5,0.4703],[13.5,0.3875],[14.5,0.3132],[15.5,0.2483],[16.5,0.1928],[17.5,0.1448],[18.5,0.1085],[19.5,0.0813],[20.5,0.0585],[21.5,0.0423],[22.5,0.0289],[23.5,0.0202],[24.5,0.0146],[25.5,0.0098]]},"min":{"mean":18.58,"q":[14.02388868164786,16.179240897851543,18.509519258758857,20.994861711428044,23.400301029576852],"ladder":[]}}},"1628401":{"min":26.1,"stats":{"pts":{"proj":10.5,"fair_line":9.5,"p_over":0.531,"fair_over":-113,"fair_under":113,"ladder":[[0.5,0.9942],[1.5,0.9781],[2.5,0.9497],[3.5,0.9092],[4.5,0.8582],[5.5,0.7989],[6.5,0.7342],[7.5,0.6665],[8.5,0.5981],[9.5,0.531],[10.5,0.4668],[11.5,0.4066],[12.5,0.3511],[13.5,0.3007],[14.5,0.2557],[15.5,0.2159],[16.5,0.1811],[17.5,0.1511],[18.5,0.1253],[19.5,0.1034],[20.5,0.0849],[21.5,0.0695],[22.5,0.0566],[23.5,0.0459],[24.5,0.0371]],"l10":12.6},"reb":{"proj":3.0,"fair_line":2.5,"p_over":0.554,"fair_over":-124,"fair_under":124,"ladder":[[0.5,0.9249],[1.5,0.7596],[2.5,0.5541],[3.5,0.3645],[4.5,0.2204],[5.5,0.1245],[6.5,0.0667],[7.5,0.0342]],"l10":3.4},"ast":{"proj":4.6,"fair_line":4.5,"p_over":0.47,"fair_over":113,"fair_under":-113,"ladder":[[0.5,0.9821],[1.5,0.9187],[2.5,0.7989],[3.5,0.6392],[4.5,0.4704],[5.5,0.3198],[6.5,0.2023],[7.5,0.1197],[8.5,0.0668],[9.5,0.0353],[10.5,0.0178],[11.5,0.0086]],"l10":5.0},"fg3m":{"proj":1.8,"fair_line":1.5,"p_over":0.514,"fair_over":-106,"fair_under":106,"ladder":[[0.5,0.7977],[1.5,0.5142],[2.5,0.2818],[3.5,0.1366],[4.5,0.0602],[5.5,0.0246]],"l10":1.9},"pra":{"proj":17.4,"fair_line":16.5,"p_over":0.52,"fair_over":-108,"fair_under":108,"ladder":[[0.5,0.9997],[1.5,0.9985],[2.5,0.9953],[3.5,0.9891],[4.5,0.9788],[5.5,0.9638],[6.5,0.9434],[7.5,0.9175],[8.5,0.8862],[9.5,0.8499],[10.5,0.8093],[11.5,0.7651],[12.5,0.7181],[13.5,0.6693],[14.5,0.6196],[15.5,0.5696],[16.5,0.5203],[17.5,0.4723],[18.5,0.4261],[19.5,0.3821],[20.5,0.3408],[21.5,0.3023],[22.5,0.2667],[23.5,0.2342],[24.5,0.2047],[25.5,0.1781],[26.5,0.1543],[27.5,0.1331],[28.5,0.1144],[29.5,0.0979],[30.5,0.0836],[31.5,0.0711],[32.5,0.0602],[33.5,0.0509],[34.5,0.0429],[35.5,0.036],[36.5,0.0302],[37.5,0.0253],[38.5,0.0211],[39.5,0.0175]],"l10":21.0}},"prof":{"fga":0.3883,"fta":0.0615},"name":"Derrick White","usg_rank":4,"sim":{"pts":{"mean":10.47,"q":[4.0,7.0,10.0,14.0,18.0],"ladder":[[0.5,0.9837],[1.5,0.982],[2.5,0.9501],[3.5,0.9206],[4.5,0.8817],[5.5,0.8194],[6.5,0.7613],[7.5,0.6891],[8.5,0.6132],[9.5,0.5406],[10.5,0.4622],[11.5,0.3915],[12.5,0.323],[13.5,0.2621],[14.5,0.2122],[15.5,0.1683],[16.5,0.1303],[17.5,0.1004],[18.5,0.0771],[19.5,0.0588],[20.5,0.0419],[21.5,0.0302],[22.5,0.0215],[23.5,0.0154],[24.5,0.0109],[25.5,0.0073]]},"reb":{"mean":3.16,"q":[1.0,2.0,3.0,4.0,6.0],"ladder":[[0.5,0.9506],[1.5,0.8094],[2.5,0.6042],[3.5,0.3915],[4.5,0.2199],[5.5,0.1079],[6.5,0.0489],[7.5,0.02],[8.5,0.0075]]},"ast":{"mean":4.33,"q":[2.0,3.0,4.0,6.0,7.0],"ladder":[[0.5,0.9851],[1.5,0.9246],[2.5,0.7988],[3.5,0.6251],[4.5,0.4375],[5.5,0.2761],[6.5,0.1519],[7.5,0.075],[8.5,0.0343],[9.5,0.0144],[10.5,0.0055]]},"fg3m":{"mean":1.81,"q":[0.0,1.0,2.0,3.0,4.0],"ladder":[[0.5,0.8324],[1.5,0.5354],[2.5,0.2714],[3.5,0.1135],[4.5,0.0385],[5.5,0.0123],[6.5,0.0034]]},"pra":{"mean":17.96,"q":[10.0,14.0,18.0,22.0,26.0],"ladder":[[0.5,0.9997],[1.5,0.999],[2.5,0.9976],[3.5,0.9952],[4.5,0.9915],[5.5,0.9861],[6.5,0.9776],[7.5,0.9637],[8.5,0.946],[9.5,0.9208],[10.5,0.8899],[11.5,0.8509],[12.5,0.8045],[13.5,0.7542],[14.5,0.6966],[15.5,0.6358],[16.5,0.5746],[17.5,0.5083],[18.5,0.4417],[19.5,0.3806],[20.5,0.3236],[21.5,0.2721],[22.5,0.2248],[23.5,0.1841],[24.5,0.1476],[25.5,0.1184],[26.5,0.0935],[27.5,0.0711],[28.5,0.0547],[29.5,0.0406],[30.5,0.0322],[31.5,0.0254],[32.5,0.019],[33.5,0.0135],[34.5,0.0096]]},"min":{"mean":24.72,"q":[19.36976044310157,22.009553043399038,24.911745548510922,27.703532031385684,30.134246716641716],"ladder":[]}}},"1630202":{"min":25.3,"stats":{"pts":{"proj":12.5,"fair_line":12.5,"p_over":0.473,"fair_over":111,"fair_under":-111,"ladder":[[0.5,0.9978],[1.5,0.9904],[2.5,0.9756],[3.5,0.9518],[4.5,0.9188],[5.5,0.8773],[6.5,0.8283],[7.5,0.7735],[8.5,0.7148],[9.5,0.6538],[10.5,0.5923],[11.5,0.5316],[12.5,0.4729],[13.5,0.4172],[14.5,0.3652],[15.5,0.3174],[16.5,0.2738],[17.5,0.2347],[18.5,0.2],[19.5,0.1694],[20.5,0.1427],[21.5,0.1196],[22.5,0.0998],[23.5,0.0829],[24.5,0.0685],[25.5,0.0565],[26.5,0.0463],[27.5,0.0379],[28.5,0.0309]],"l10":13.8},"reb":{"proj":2.6,"fair_line":2.5,"p_over":0.474,"fair_over":111,"fair_under":-111,"ladder":[[0.5,0.8961],[1.5,0.6957],[2.5,0.4745],[3.5,0.2912],[4.5,0.1647],[5.5,0.0874],[6.5,0.0441]],"l10":2.4},"ast":{"proj":4.4,"fair_line":4.5,"p_over":0.44,"fair_over":127,"fair_under":-127,"ladder":[[0.5,0.979],[1.5,0.9076],[2.5,0.7778],[3.5,0.6107],[4.5,0.4399],[5.5,0.2924],[6.5,0.1806],[7.5,0.1044],[8.5,0.0568],[9.5,0.0293],[10.5,0.0144]],"l10":4.6},"fg3m":{"proj":2.1,"fair_line":1.5,"p_over":0.59,"fair_over":-144,"fair_under":144,"ladder":[[0.5,0.8444],[1.5,0.5904],[2.5,0.3531],[3.5,0.1867],[4.5,0.0894],[5.5,0.0396]],"l10":2.2},"pra":{"proj":18.9,"fair_line":18.5,"p_over":0.495,"fair_over":102,"fair_under":-102,"ladder":[[0.5,0.9999],[1.5,0.9992],[2.5,0.9973],[3.5,0.9934],[4.5,0.9866],[5.5,0.9761],[6.5,0.9612],[7.5,0.9417],[8.5,0.9172],[9.5,0.8879],[10.5,0.854],[11.5,0.8161],[12.5,0.7748],[13.5,0.7307],[14.5,0.6846],[15.5,0.6374],[16.5,0.5896],[17.5,0.5421],[18.5,0.4954],[19.5,0.4501],[20.5,0.4067],[21.5,0.3654],[22.5,0.3266],[23.5,0.2904],[24.5,0.257],[25.5,0.2264],[26.5,0.1985],[27.5,0.1733],[28.5,0.1507],[29.5,0.1306],[30.5,0.1127],[31.5,0.0969],[32.5,0.083],[33.5,0.0709],[34.5,0.0604],[35.5,0.0513],[36.5,0.0434],[37.5,0.0367],[38.5,0.0309],[39.5,0.0259],[40.5,0.0217],[41.5,0.0182],[42.5,0.0152]],"l10":20.8}},"prof":{"fga":0.4219,"fta":0.0332},"name":"Payton Pritchard","usg_rank":3,"sim":{"pts":{"mean":12.29,"q":[5.0,8.0,12.0,16.0,20.0],"ladder":[[0.5,0.991],[1.5,0.9898],[2.5,0.9698],[3.5,0.9533],[4.5,0.9242],[5.5,0.8822],[6.5,0.84],[7.5,0.7819],[8.5,0.7228],[9.5,0.6587],[10.5,0.5884],[11.5,0.5222],[12.5,0.457],[13.5,0.3912],[14.5,0.329],[15.5,0.2746],[16.5,0.2256],[17.5,0.1819],[18.5,0.1432],[19.5,0.112],[20.5,0.088],[21.5,0.0678],[22.5,0.052],[23.5,0.0389],[24.5,0.0301],[25.5,0.0219],[26.5,0.0154],[27.5,0.0109],[28.5,0.0075]]},"reb":{"mean":2.69,"q":[1.0,1.0,2.0,4.0,5.0],"ladder":[[0.5,0.9245],[1.5,0.7386],[2.5,0.4981],[3.5,0.2868],[4.5,0.1425],[5.5,0.0639],[6.5,0.0251],[7.5,0.009]]},"ast":{"mean":4.08,"q":[2.0,3.0,4.0,5.0,7.0],"ladder":[[0.5,0.9798],[1.5,0.9041],[2.5,0.7679],[3.5,0.5828],[4.5,0.3885],[5.5,0.2329],[6.5,0.1231],[7.5,0.0583],[8.5,0.0267],[9.5,0.0109],[10.5,0.0039]]},"fg3m":{"mean":2.06,"q":[0.0,1.0,2.0,3.0,4.0],"ladder":[[0.5,0.8656],[1.5,0.6046],[2.5,0.3419],[3.5,0.1583],[4.5,0.0636],[5.5,0.0212],[6.5,0.006]]},"pra":{"mean":19.06,"q":[11.0,14.0,19.0,23.0,28.0],"ladder":[[0.5,0.9999],[1.5,0.9996],[2.5,0.9984],[3.5,0.9964],[4.5,0.9932],[5.5,0.988],[6.5,0.9812],[7.5,0.9694],[8.5,0.9538],[9.5,0.9319],[10.5,0.9074],[11.5,0.873],[12.5,0.8326],[13.5,0.7906],[14.5,0.7419],[15.5,0.6871],[16.5,0.6321],[17.5,0.5732],[18.5,0.5131],[19.5,0.4538],[20.5,0.3922],[21.5,0.3379],[22.5,0.2883],[23.5,0.2439],[24.5,0.2031],[25.5,0.1664],[26.5,0.1346],[27.5,0.1066],[28.5,0.0859],[29.5,0.0683],[30.5,0.0539],[31.5,0.0418],[32.5,0.0318],[33.5,0.0238],[34.5,0.0181],[35.5,0.0132],[36.5,0.0098]]},"min":{"mean":24.02,"q":[18.72019398823541,21.30753913802844,24.145597864758578,26.960996397943788,29.41212938915417],"ladder":[]}}},"202331":{"min":27.8,"stats":{"pts":{"proj":15.6,"fair_line":15.5,"p_over":0.483,"fair_over":107,"fair_under":-107,"ladder":[[0.5,0.9995],[1.5,0.9974],[2.5,0.9922],[3.5,0.9827],[4.5,0.9675],[5.5,0.9461],[6.5,0.918],[7.5,0.8835],[8.5,0.8432],[9.5,0.798],[10.5,0.7488],[11.5,0.6967],[12.5,0.6431],[13.5,0.5888],[14.5,0.535],[15.5,0.4825],[16.5,0.4321],[17.5,0.3843],[18.5,0.3395],[19.5,0.298],[20.5,0.2601],[21.5,0.2257],[22.5,0.1947],[23.5,0.1672],[24.5,0.1428],[25.5,0.1214],[26.5,0.1028],[27.5,0.0867],[28.5,0.0728],[29.5,0.0609],[30.5,0.0507],[31.5,0.0421],[32.5,0.0349],[33.5,0.0288],[34.5,0.0237],[35.5,0.0195]],"l10":15.2},"reb":{"proj":5.0,"fair_line":4.5,"p_over":0.543,"fair_over":-119,"fair_under":119,"ladder":[[0.5,0.9859],[1.5,0.9352],[2.5,0.8367],[3.5,0.6987],[4.5,0.5435],[5.5,0.395],[6.5,0.2699],[7.5,0.1747],[8.5,0.1078],[9.5,0.0639],[10.5,0.0365],[11.5,0.0202]],"l10":5.3},"ast":{"proj":3.4,"fair_line":3.5,"p_over":0.426,"fair_over":135,"fair_under":-135,"ladder":[[0.5,0.9485],[1.5,0.8136],[2.5,0.622],[3.5,0.4258],[4.5,0.2642],[5.5,0.1503],[6.5,0.0793],[7.5,0.0392],[8.5,0.0183]],"l10":4.0},"fg3m":{"proj":2.6,"fair_line":2.5,"p_over":0.459,"fair_over":118,"fair_under":-118,"ladder":[[0.5,0.8956],[1.5,0.6887],[2.5,0.4591],[3.5,0.2713],[4.5,0.1451],[5.5,0.0714],[6.5,0.0328]],"l10":2.2},"pra":{"proj":23.4,"fair_line":23.5,"p_over":0.48,"fair_over":108,"fair_under":-108,"ladder":[[0.5,1.0],[1.5,0.9999],[2.5,0.9995],[3.5,0.9987],[4.5,0.9969],[5.5,0.9939],[6.5,0.989],[7.5,0.9818],[8.5,0.9718],[9.5,0.9585],[10.5,0.9419],[11.5,0.9215],[12.5,0.8976],[13.5,0.87],[14.5,0.8391],[15.5,0.8052],[16.5,0.7686],[17.5,0.7299],[18.5,0.6895],[19.5,0.6479],[20.5,0.6057],[21.5,0.5633],[22.5,0.5212],[23.5,0.4799],[24.5,0.4397],[25.5,0.4009],[26.5,0.3639],[27.5,0.3288],[28.5,0.2957],[29.5,0.2649],[30.5,0.2363],[31.5,0.2099],[32.5,0.1858],[33.5,0.1638],[34.5,0.1439],[35.5,0.126],[36.5,0.11],[37.5,0.0957],[38.5,0.083],[39.5,0.0717],[40.5,0.0618],[41.5,0.0532],[42.5,0.0456],[43.5,0.039],[44.5,0.0333],[45.5,0.0283],[46.5,0.024],[47.5,0.0204],[48.5,0.0172],[49.5,0.0145],[50.5,0.0122],[51.5,0.0103],[52.5,0.0086]],"l10":24.5}},"prof":{"fga":0.4613,"fta":0.0968},"name":"Paul George","usg_rank":2,"sim":{"pts":{"mean":15.86,"q":[8.0,11.0,15.0,20.0,25.0],"ladder":[[0.5,0.9967],[1.5,0.9961],[2.5,0.9897],[3.5,0.9823],[4.5,0.9697],[5.5,0.9518],[6.5,0.9298],[7.5,0.902],[8.5,0.8683],[9.5,0.8262],[10.5,0.7803],[11.5,0.7302],[12.5,0.6729],[13.5,0.6159],[14.5,0.557],[15.5,0.4945],[16.5,0.4395],[17.5,0.3841],[18.5,0.3312],[19.5,0.283],[20.5,0.2369],[21.5,0.196],[22.5,0.1578],[23.5,0.1267],[24.5,0.1001],[25.5,0.0801],[26.5,0.0635],[27.5,0.0504],[28.5,0.0389],[29.5,0.0302],[30.5,0.0227],[31.5,0.0163],[32.5,0.0118],[33.5,0.0087]]},"reb":{"mean":5.09,"q":[2.0,3.0,5.0,7.0,8.0],"ladder":[[0.5,0.9904],[1.5,0.9513],[2.5,0.8686],[3.5,0.7351],[4.5,0.5705],[5.5,0.4047],[6.5,0.26],[7.5,0.1535],[8.5,0.0824],[9.5,0.0404],[10.5,0.0199],[11.5,0.0087]]},"ast":{"mean":3.12,"q":[1.0,2.0,3.0,4.0,6.0],"ladder":[[0.5,0.9495],[1.5,0.8108],[2.5,0.6022],[3.5,0.3839],[4.5,0.2087],[5.5,0.1011],[6.5,0.0427],[7.5,0.0169],[8.5,0.0053]]},"fg3m":{"mean":2.67,"q":[1.0,1.0,2.0,4.0,5.0],"ladder":[[0.5,0.9223],[1.5,0.7348],[2.5,0.4976],[3.5,0.2848],[4.5,0.1398],[5.5,0.0588],[6.5,0.0211],[7.5,0.0069]]},"pra":{"mean":24.08,"q":[14.0,19.0,24.0,29.0,34.0],"ladder":[[0.5,1.0],[1.5,0.9997],[2.5,0.9994],[3.5,0.9986],[4.5,0.9977],[5.5,0.9952],[6.5,0.9928],[7.5,0.9895],[8.5,0.9852],[9.5,0.9776],[10.5,0.9682],[11.5,0.9554],[12.5,0.9397],[13.5,0.9204],[14.5,0.8968],[15.5,0.8691],[16.5,0.8359],[17.5,0.7996],[18.5,0.7575],[19.5,0.7117],[20.5,0.6643],[21.5,0.6166],[22.5,0.5675],[23.5,0.5133],[24.5,0.4614],[25.5,0.4124],[26.5,0.3655],[27.5,0.3206],[28.5,0.2766],[29.5,0.2356],[30.5,0.1996],[31.5,0.1688],[32.5,0.1399],[33.5,0.1133],[34.5,0.0911],[35.5,0.0744],[36.5,0.0597],[37.5,0.0467],[38.5,0.0373],[39.5,0.0285],[40.5,0.0228],[41.5,0.0175],[42.5,0.0137],[43.5,0.0103],[44.5,0.0074]]},"min":{"mean":26.37,"q":[20.743369264070093,23.50166978621147,26.565623054888093,29.521249108299187,32.076848695219226],"ladder":[]}}},"1641775":{"min":12.5,"stats":{"pts":{"proj":4.3,"fair_line":3.5,"p_over":0.508,"fair_over":-103,"fair_under":103,"ladder":[[0.5,0.8862],[1.5,0.7532],[2.5,0.6243],[3.5,0.5082],[4.5,0.4081],[5.5,0.3242],[6.5,0.2552],[7.5,0.1994],[8.5,0.1548],[9.5,0.1196],[10.5,0.092]],"l10":5.8},"reb":{"proj":2.3,"fair_line":2.5,"p_over":0.389,"fair_over":157,"fair_under":-157,"ladder":[[0.5,0.8563],[1.5,0.6185],[2.5,0.3892],[3.5,0.2207],[4.5,0.1159],[5.5,0.0575]],"l10":2.2},"ast":{"proj":0.5,"fair_line":0.5,"p_over":0.361,"fair_over":177,"fair_under":-177,"ladder":[[0.5,0.3611],[1.5,0.1063],[2.5,0.0283],[3.5,0.0071],[4.5,0.0017]],"l10":0.1},"fg3m":{"proj":0.7,"fair_line":0.5,"p_over":0.472,"fair_over":112,"fair_under":-112,"ladder":[[0.5,0.4724],[1.5,0.1757],[2.5,0.0577],[3.5,0.0175],[4.5,0.0051]],"l10":0.9},"pra":{"proj":7.6,"fair_line":6.5,"p_over":0.527,"fair_over":-112,"fair_under":112,"ladder":[[0.5,0.973],[1.5,0.9217],[2.5,0.8532],[3.5,0.7742],[4.5,0.6908],[5.5,0.6074],[6.5,0.5274],[7.5,0.4527],[8.5,0.3848],[9.5,0.3242],[10.5,0.271],[11.5,0.2249],[12.5,0.1855],[13.5,0.1521],[14.5,0.1241],[15.5,0.1008],[16.5,0.0816],[17.5,0.0657]],"l10":8.1}},"prof":{"fga":0.3282,"fta":0.0458},"name":"Jordan Walsh","usg_rank":9,"sim":{"pts":{"mean":4.32,"q":[0.0,2.0,4.0,6.0,9.0],"ladder":[[0.5,0.8247],[1.5,0.8138],[2.5,0.6489],[3.5,0.5268],[4.5,0.4358],[5.5,0.315],[6.5,0.2351],[7.5,0.1717],[8.5,0.1167],[9.5,0.0814],[10.5,0.0532],[11.5,0.0352],[12.5,0.0228],[13.5,0.0149],[14.5,0.0092]]},"reb":{"mean":2.35,"q":[0.0,1.0,2.0,3.0,5.0],"ladder":[[0.5,0.8885],[1.5,0.6603],[2.5,0.4148],[3.5,0.2193],[4.5,0.1035],[5.5,0.0418],[6.5,0.0158],[7.5,0.0054]]},"ast":{"mean":0.46,"q":[0.0,0.0,0.0,1.0,1.0],"ladder":[[0.5,0.3643],[1.5,0.078],[2.5,0.0134],[3.5,0.0016],[4.5,0.0001]]},"fg3m":{"mean":0.73,"q":[0.0,0.0,1.0,1.0,2.0],"ladder":[[0.5,0.5075],[1.5,0.1713],[2.5,0.0428],[3.5,0.0089],[4.5,0.0016]]},"pra":{"mean":7.13,"q":[2.0,4.0,7.0,10.0,13.0],"ladder":[[0.5,0.983],[1.5,0.9463],[2.5,0.8877],[3.5,0.8071],[4.5,0.7187],[5.5,0.6177],[6.5,0.5179],[7.5,0.4179],[8.5,0.3301],[9.5,0.2545],[10.5,0.1885],[11.5,0.1408],[12.5,0.1015],[13.5,0.0689],[14.5,0.0497],[15.5,0.0358],[16.5,0.0225],[17.5,0.0146],[18.5,0.0096]]},"min":{"mean":13.17,"q":[9.310546258755473,11.147352569171675,13.13678852663108,15.120694762071706,17.12697703088456],"ladder":[]}}},"1630573":{"min":16.2,"stats":{"pts":{"proj":6.0,"fair_line":5.5,"p_over":0.483,"fair_over":107,"fair_under":-107,"ladder":[[0.5,0.9489],[1.5,0.8675],[2.5,0.7712],[3.5,0.6708],[4.5,0.5732],[5.5,0.4825],[6.5,0.4011],[7.5,0.3298],[8.5,0.2687],[9.5,0.2171],[10.5,0.1741],[11.5,0.1388],[12.5,0.11],[13.5,0.0868],[14.5,0.0681]],"l10":6.6},"reb":{"proj":2.3,"fair_line":2.5,"p_over":0.407,"fair_over":146,"fair_under":-146,"ladder":[[0.5,0.8656],[1.5,0.6356],[2.5,0.4071],[3.5,0.2348],[4.5,0.1253],[5.5,0.063],[6.5,0.0303]],"l10":2.7},"ast":{"proj":1.0,"fair_line":0.5,"p_over":0.589,"fair_over":-144,"fair_under":144,"ladder":[[0.5,0.5893],[1.5,0.2653],[2.5,0.1016],[3.5,0.0349],[4.5,0.0111]],"l10":1.2},"fg3m":{"proj":1.6,"fair_line":1.5,"p_over":0.443,"fair_over":126,"fair_under":-126,"ladder":[[0.5,0.7478],[1.5,0.443],[2.5,0.2226],[3.5,0.0992],[4.5,0.0404]],"l10":1.9},"pra":{"proj":8.9,"fair_line":8.5,"p_over":0.484,"fair_over":107,"fair_under":-107,"ladder":[[0.5,0.9856],[1.5,0.9536],[2.5,0.9055],[3.5,0.8448],[4.5,0.7757],[5.5,0.7021],[6.5,0.6272],[7.5,0.5538],[8.5,0.4838],[9.5,0.4187],[10.5,0.3591],[11.5,0.3056],[12.5,0.2582],[13.5,0.2167],[14.5,0.1808],[15.5,0.15],[16.5,0.1238],[17.5,0.1018],[18.5,0.0833],[19.5,0.0679],[20.5,0.0552]],"l10":10.5}},"prof":{"fga":0.322,"fta":0.0098},"name":"Sam Hauser","usg_rank":8,"sim":{"pts":{"mean":6.03,"q":[0.0,3.0,6.0,9.0,12.0],"ladder":[[0.5,0.8764],[1.5,0.8733],[2.5,0.8105],[3.5,0.6307],[4.5,0.6086],[5.5,0.5113],[6.5,0.3755],[7.5,0.3425],[8.5,0.2653],[9.5,0.1871],[10.5,0.159],[11.5,0.1148],[12.5,0.0771],[13.5,0.0624],[14.5,0.0429],[15.5,0.0284],[16.5,0.0213],[17.5,0.0135],[18.5,0.0087]]},"reb":{"mean":2.39,"q":[1.0,1.0,2.0,3.0,5.0],"ladder":[[0.5,0.9002],[1.5,0.6782],[2.5,0.4218],[3.5,0.2258],[4.5,0.104],[5.5,0.0411],[6.5,0.0145],[7.5,0.0048]]},"ast":{"mean":0.94,"q":[0.0,0.0,1.0,1.0,2.0],"ladder":[[0.5,0.6014],[1.5,0.2409],[2.5,0.0715],[3.5,0.0176],[4.5,0.004]]},"fg3m":{"mean":1.61,"q":[0.0,1.0,1.0,2.0,3.0],"ladder":[[0.5,0.785],[1.5,0.4668],[2.5,0.2243],[3.5,0.0888],[4.5,0.0295],[5.5,0.0077]]},"pra":{"mean":9.36,"q":[3.0,6.0,9.0,12.0,16.0],"ladder":[[0.5,0.9919],[1.5,0.9718],[2.5,0.9426],[3.5,0.8985],[4.5,0.8398],[5.5,0.7701],[6.5,0.6921],[7.5,0.6092],[8.5,0.5243],[9.5,0.4426],[10.5,0.3692],[11.5,0.3026],[12.5,0.2421],[13.5,0.19],[14.5,0.1479],[15.5,0.1145],[16.5,0.0869],[17.5,0.0655],[18.5,0.0471],[19.5,0.0332],[20.5,0.0228],[21.5,0.0162],[22.5,0.0109],[23.5,0.0076]]},"min":{"mean":17.0,"q":[12.524944808584115,14.672109003800385,16.916813863518346,19.342860019640394,21.685446238080303],"ladder":[]}}},"1631248":{"min":16.7,"stats":{"pts":{"proj":6.1,"fair_line":5.5,"p_over":0.491,"fair_over":104,"fair_under":-104,"ladder":[[0.5,0.951],[1.5,0.8719],[2.5,0.7774],[3.5,0.6782],[4.5,0.5811],[5.5,0.4905],[6.5,0.4088],[7.5,0.337],[8.5,0.2752],[9.5,0.2228],[10.5,0.1791],[11.5,0.143],[12.5,0.1136],[13.5,0.0898],[14.5,0.0706]],"l10":5.5},"reb":{"proj":3.0,"fair_line":2.5,"p_over":0.557,"fair_over":-126,"fair_under":126,"ladder":[[0.5,0.9257],[1.5,0.7615],[2.5,0.5567],[3.5,0.367],[4.5,0.2224],[5.5,0.1259],[6.5,0.0676],[7.5,0.0347]],"l10":3.3},"ast":{"proj":1.4,"fair_line":1.5,"p_over":0.39,"fair_over":156,"fair_under":-156,"ladder":[[0.5,0.708],[1.5,0.3899],[2.5,0.1809],[3.5,0.0742],[4.5,0.0278]],"l10":1.3},"fg3m":{"proj":1.2,"fair_line":0.5,"p_over":0.644,"fair_over":-181,"fair_under":181,"ladder":[[0.5,0.6439],[1.5,0.3211],[2.5,0.1366],[3.5,0.0521],[4.5,0.0184]],"l10":0.9},"pra":{"proj":10.3,"fair_line":9.5,"p_over":0.509,"fair_over":-104,"fair_under":104,"ladder":[[0.5,0.9923],[1.5,0.9725],[2.5,0.9396],[3.5,0.8945],[4.5,0.8396],[5.5,0.7776],[6.5,0.7112],[7.5,0.6429],[8.5,0.5751],[9.5,0.5092],[10.5,0.4469],[11.5,0.3888],[12.5,0.3357],[13.5,0.2877],[14.5,0.245],[15.5,0.2074],[16.5,0.1745],[17.5,0.1461],[18.5,0.1217],[19.5,0.101],[20.5,0.0834],[21.5,0.0687],[22.5,0.0563],[23.5,0.046]],"l10":10.1}},"prof":{"fga":0.3174,"fta":0.0599},"name":"Baylor Scheierman","usg_rank":7,"sim":{"pts":{"mean":6.0,"q":[1.0,3.0,5.0,8.0,12.0],"ladder":[[0.5,0.9031],[1.5,0.8963],[2.5,0.7927],[3.5,0.6793],[4.5,0.6095],[5.5,0.4867],[6.5,0.3973],[7.5,0.3231],[8.5,0.2447],[9.5,0.1895],[10.5,0.1423],[11.5,0.1022],[12.5,0.0731],[13.5,0.0517],[14.5,0.0348],[15.5,0.0248],[16.5,0.0165],[17.5,0.0108],[18.5,0.0075]]},"reb":{"mean":3.11,"q":[1.0,2.0,3.0,4.0,6.0],"ladder":[[0.5,0.9448],[1.5,0.7978],[2.5,0.589],[3.5,0.3774],[4.5,0.2128],[5.5,0.1062],[6.5,0.0481],[7.5,0.0194],[8.5,0.0076]]},"ast":{"mean":1.31,"q":[0.0,0.0,1.0,2.0,3.0],"ladder":[[0.5,0.7264],[1.5,0.369],[2.5,0.1462],[3.5,0.0481],[4.5,0.0117],[5.5,0.0032]]},"fg3m":{"mean":1.18,"q":[0.0,0.0,1.0,2.0,3.0],"ladder":[[0.5,0.6845],[1.5,0.3278],[2.5,0.1192],[3.5,0.0356],[4.5,0.0088]]},"pra":{"mean":10.41,"q":[4.0,7.0,10.0,13.0,17.0],"ladder":[[0.5,0.9967],[1.5,0.9862],[2.5,0.97],[3.5,0.9413],[4.5,0.8994],[5.5,0.8449],[6.5,0.7779],[7.5,0.6994],[8.5,0.6152],[9.5,0.5355],[10.5,0.453],[11.5,0.3772],[12.5,0.3083],[13.5,0.2489],[14.5,0.1952],[15.5,0.1509],[16.5,0.1131],[17.5,0.0859],[18.5,0.063],[19.5,0.0449],[20.5,0.0326],[21.5,0.0232],[22.5,0.0158],[23.5,0.0103],[24.5,0.007]]},"min":{"mean":17.54,"q":[13.101303413379027,15.206702150020492,17.477508530655925,19.89831237077545,22.28650544527868],"ladder":[]}}},"1629674":{"min":21.9,"stats":{"pts":{"proj":9.8,"fair_line":9.5,"p_over":0.485,"fair_over":106,"fair_under":-106,"ladder":[[0.5,0.9919],[1.5,0.971],[2.5,0.936],[3.5,0.8881],[4.5,0.8298],[5.5,0.7642],[6.5,0.6943],[7.5,0.623],[8.5,0.5526],[9.5,0.4849],[10.5,0.4213],[11.5,0.3628],[12.5,0.3097],[13.5,0.2624],[14.5,0.2207],[15.5,0.1844],[16.5,0.1531],[17.5,0.1264],[18.5,0.1039],[19.5,0.0849],[20.5,0.0691],[21.5,0.056],[22.5,0.0453]],"l10":12.4},"reb":{"proj":7.0,"fair_line":6.5,"p_over":0.537,"fair_over":-116,"fair_under":116,"ladder":[[0.5,0.9973],[1.5,0.984],[2.5,0.9488],[3.5,0.8834],[4.5,0.787],[5.5,0.6672],[6.5,0.5372],[7.5,0.4112],[8.5,0.2999],[9.5,0.2092],[10.5,0.1402],[11.5,0.0906],[12.5,0.0566],[13.5,0.0343],[14.5,0.0203],[15.5,0.0117],[16.5,0.0066]],"l10":8.1},"ast":{"proj":1.7,"fair_line":1.5,"p_over":0.483,"fair_over":107,"fair_under":-107,"ladder":[[0.5,0.7782],[1.5,0.4829],[2.5,0.2529],[3.5,0.1166],[4.5,0.0487]],"l10":2.0},"fg3m":{"proj":0.4,"fair_line":0.5,"p_over":0.272,"fair_over":268,"fair_under":-268,"ladder":[[0.5,0.2718],[1.5,0.0682],[2.5,0.0165],[3.5,0.0039],[4.5,0.0009]],"l10":0.3},"pra":{"proj":18.5,"fair_line":18.5,"p_over":0.477,"fair_over":109,"fair_under":-109,"ladder":[[0.5,0.9998],[1.5,0.999],[2.5,0.9968],[3.5,0.9924],[4.5,0.9849],[5.5,0.9733],[6.5,0.9572],[7.5,0.9361],[8.5,0.9099],[9.5,0.8788],[10.5,0.8433],[11.5,0.8037],[12.5,0.7609],[13.5,0.7155],[14.5,0.6684],[15.5,0.6203],[16.5,0.572],[17.5,0.5242],[18.5,0.4775],[19.5,0.4324],[20.5,0.3894],[21.5,0.3487],[22.5,0.3107],[23.5,0.2754],[24.5,0.2429],[25.5,0.2133],[26.5,0.1864],[27.5,0.1623],[28.5,0.1407],[29.5,0.1215],[30.5,0.1046],[31.5,0.0897],[32.5,0.0766],[33.5,0.0653],[34.5,0.0554],[35.5,0.0469],[36.5,0.0396],[37.5,0.0334],[38.5,0.028],[39.5,0.0235],[40.5,0.0197],[41.5,0.0164]],"l10":22.5}},"prof":{"fga":0.3035,"fta":0.1089},"name":"Neemias Queta","usg_rank":6,"sim":{"pts":{"mean":9.86,"q":[4.0,6.0,10.0,13.0,16.0],"ladder":[[0.5,0.9899],[1.5,0.985],[2.5,0.9497],[3.5,0.9304],[4.5,0.8652],[5.5,0.8217],[6.5,0.7317],[7.5,0.6723],[8.5,0.5787],[9.5,0.508],[10.5,0.4178],[11.5,0.3481],[12.5,0.2717],[13.5,0.2159],[14.5,0.1598],[15.5,0.1213],[16.5,0.0895],[17.5,0.0637],[18.5,0.0453],[19.5,0.0315],[20.5,0.0219],[21.5,0.0149],[22.5,0.0102],[23.5,0.0072]]},"reb":{"mean":7.21,"q":[4.0,5.0,7.0,9.0,11.0],"ladder":[[0.5,0.9979],[1.5,0.9882],[2.5,0.9628],[3.5,0.9089],[4.5,0.8265],[5.5,0.7058],[6.5,0.5704],[7.5,0.4347],[8.5,0.313],[9.5,0.2082],[10.5,0.1295],[11.5,0.0764],[12.5,0.0425],[13.5,0.0217],[14.5,0.0109],[15.5,0.0057]]},"ast":{"mean":1.6,"q":[0.0,1.0,1.0,2.0,3.0],"ladder":[[0.5,0.7922],[1.5,0.4733],[2.5,0.2215],[3.5,0.0829],[4.5,0.0261],[5.5,0.0066]]},"fg3m":{"mean":0.36,"q":[0.0,0.0,0.0,1.0,1.0],"ladder":[[0.5,0.3008],[1.5,0.0531],[2.5,0.0063],[3.5,0.0008],[4.5,0.0]]},"pra":{"mean":18.68,"q":[11.0,14.0,18.0,23.0,27.0],"ladder":[[0.5,0.9999],[1.5,0.9997],[2.5,0.9992],[3.5,0.9979],[4.5,0.9954],[5.5,0.9908],[6.5,0.9847],[7.5,0.9744],[8.5,0.9603],[9.5,0.9402],[10.5,0.9125],[11.5,0.8807],[12.5,0.8399],[13.5,0.7933],[14.5,0.7387],[15.5,0.681],[16.5,0.6218],[17.5,0.5579],[18.5,0.4937],[19.5,0.4281],[20.5,0.3672],[21.5,0.3088],[22.5,0.2566],[23.5,0.2109],[24.5,0.1715],[25.5,0.136],[26.5,0.1068],[27.5,0.0838],[28.5,0.0655],[29.5,0.0508],[30.5,0.0375],[31.5,0.0272],[32.5,0.0192],[33.5,0.0134],[34.5,0.0095]]},"min":{"mean":20.85,"q":[16.046304828925482,18.340874815587494,20.95253387108893,23.448525615424273,25.779184447144644],"ladder":[]}}}}},"scenario_names":{"1628369":"Jayson Tatum","202331":"Paul George"},"matchup":{"opp":"SAS","games":25,"n":30,"drtg":{"v":106.8,"rank":27},"pace":{"v":100.4,"rank":18},"pts":{"v":106.8,"rank":26},"reb":{"v":43.9,"rank":17},"oreb":{"v":11.5,"rank":22},"ast":{"v":25.6,"rank":21},"fg3m":{"v":12.7,"rank":21}}}},"sim":{"base":{"n":20000,"p_home":0.52955,"p_ot":0.0238,"mean_home":110.3969,"mean_away":108.8309,"total_q":[195.0,206.0,219.0,232.0,243.0],"margin_q":[-19.0,-10.0,2.0,13.0,23.0]},"SAS:1642844":{"n":10000,"p_home":0.502,"p_ot":0.0235,"mean_home":110.0544,"mean_away":109.7129,"total_q":[196.0,207.0,219.0,232.0,244.0],"margin_q":[-20.0,-11.0,1.0,11.0,22.0]},"SAS:1641705":{"n":10000,"p_home":0.6323,"p_ot":0.0223,"mean_home":110.5033,"mean_away":104.6868,"total_q":[192.0,202.0,215.0,227.0,239.0],"margin_q":[-16.0,-6.0,6.0,17.0,28.0]},"SAS:1642264":{"n":10000,"p_home":0.5021,"p_ot":0.0267,"mean_home":110.2821,"mean_away":110.1486,"total_q":[197.0,208.0,220.0,233.0,244.0],"margin_q":[-21.0,-11.0,1.0,11.0,21.0]},"BOS:1628369":{"n":10000,"p_home":0.4851,"p_ot":0.0269,"mean_home":108.809,"mean_away":109.3445,"total_q":[195.0,205.0,218.0,231.0,243.0],"margin_q":[-22.0,-12.0,-1.0,11.0,21.0]},"BOS:202331":{"n":10000,"p_home":0.5541,"p_ot":0.0237,"mean_home":111.2463,"mean_away":108.692,"total_q":[197.0,207.0,220.0,232.0,244.0],"margin_q":[-19.0,-9.0,3.0,14.0,24.0]}},"tip_utc":"2026-12-12T01:00:00Z","updated_at":"2026-12-11T23:43:56Z"}],"logs":{"201144":{"opp":["HOU","CHI","HOU","CHA","MIL","SAC","GSW","SAS","DAL","CHA"],"date":["04/10","10/26","11/02","11/06","11/08","11/21","11/22","11/29","11/30","12/02"],"min":[24,7,4,11,10,18,16,7,11,5],"pts":[9,6,3,0,3,19,6,6,5,3],"reb":[1,0,0,0,3,4,2,1,0,1],"ast":[4,0,0,1,1,2,4,0,5,1],"fg3m":[3,2,1,0,1,4,2,2,1,1],"pra":[14,6,3,1,7,25,12,7,10,5]},"202331":{"opp":["DAL","ORL","DEN","SAC","WAS","ATL","SAS","CHA","DET","ATL"],"date":["11/15","11/16","11/18","11/21","11/24","11/27","11/29","12/02","12/05","12/08"],"min":[25,36,23,37,33,29,26,33,34,34],"pts":[7,22,10,19,28,8,12,21,16,9],"reb":[7,8,4,8,4,3,3,1,10,5],"ast":[6,3,1,5,9,1,4,5,3,3],"fg3m":[1,5,1,2,6,2,1,3,0,1],"pra":[20,33,15,32,41,12,19,27,29,17]},"203084":{"opp":["DET","LAC","NOP","SAC","POR","LAL","BOS","MIL","TOR","MEM"],"date":["11/17","11/19","11/21","11/23","11/25","11/27","11/29","11/30","12/02","12/08"],"min":[10,16,21,26,15,3,5,12,13,11],"pts":[0,9,3,9,5,0,6,4,4,0],"reb":[3,2,5,2,0,0,0,3,0,2],"ast":[4,1,2,2,1,0,1,1,1,3],"fg3m":[0,1,0,1,1,0,2,1,0,0],"pra":[7,12,10,13,6,0,7,8,5,5]},"1628368":{"opp":["GSW","DET","LAC","NOP","LAL","BOS","MIL","TOR","DAL","MEM"],"date":["11/13","11/17","11/19","11/21","11/27","11/29","11/30","12/02","12/04","12/08"],"min":[17,34,32,26,30,26,34,33,34,32],"pts":[7,6,10,5,12,2,17,19,19,13],"reb":[5,2,2,2,5,0,4,3,10,4],"ast":[1,2,5,10,2,3,5,5,13,7],"fg3m":[0,0,0,0,0,0,1,2,1,2],"pra":[13,10,17,17,19,5,26,27,42,24]},"1628369":{"opp":["ORL","DEN","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/16","11/18","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[36,37,38,37,38,31,33,38,37,37],"pts":[24,24,27,41,20,23,22,17,27,33],"reb":[12,8,10,6,9,7,7,11,6,10],"ast":[4,3,6,8,5,7,10,7,6,3],"fg3m":[3,3,4,6,1,1,2,0,4,7],"pra":[40,35,43,55,34,37,39,35,39,46]},"1628401":{"opp":["ORL","DEN","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/16","11/18","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[32,35,32,30,31,27,28,28,34,32],"pts":[9,12,14,6,13,14,12,18,12,16],"reb":[3,3,3,7,3,5,1,2,6,1],"ast":[2,8,5,5,0,5,8,4,8,5],"fg3m":[1,0,2,2,2,2,2,4,2,2],"pra":[14,23,22,18,16,24,21,24,26,22]},"1629011":{"opp":["MIL","PHI","TOR","DAL","ORL","DEN","DAL","CHA","DET","ATL"],"date":["11/08","11/10","11/11","11/15","11/16","11/18","11/30","12/02","12/05","12/08"],"min":[18,17,11,15,18,16,20,18,22,21],"pts":[12,2,2,0,4,6,5,2,4,7],"reb":[7,6,2,7,5,4,8,5,5,15],"ast":[2,2,0,1,2,1,0,1,0,0],"fg3m":[0,0,0,0,0,0,0,0,0,0],"pra":[21,10,4,8,11,11,13,8,9,22]},"1629162":{"opp":["GSW","UTA","LAC","NOP","SAC","POR","BOS","MIL","TOR","MEM"],"date":["11/13","11/15","11/19","11/21","11/23","11/25","11/29","11/30","12/02","12/08"],"min":[14,19,11,18,14,15,5,8,12,11],"pts":[4,10,0,0,6,4,0,0,4,8],"reb":[6,1,1,3,2,2,1,1,0,1],"ast":[2,2,5,2,0,0,2,0,1,0],"fg3m":[0,2,0,0,0,0,0,0,0,2],"pra":[12,13,6,5,8,6,3,1,5,9]},"1629674":{"opp":["DEN","SAC","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/18","11/21","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[27,30,30,25,33,21,21,24,19,27],"pts":[17,15,6,21,11,12,12,12,10,8],"reb":[10,7,10,5,22,6,4,5,6,6],"ast":[3,1,4,2,3,0,2,0,2,3],"fg3m":[0,1,0,0,0,0,0,0,1,1],"pra":[30,23,20,28,36,18,18,17,18,17]},"1630170":{"opp":["LAC","NOP","SAC","POR","LAL","BOS","MIL","TOR","DAL","MEM"],"date":["11/19","11/21","11/23","11/25","11/27","11/29","11/30","12/02","12/04","12/08"],"min":[32,26,34,38,35,23,36,32,32,35],"pts":[15,10,16,18,5,8,17,17,7,16],"reb":[4,4,6,3,5,2,4,3,2,3],"ast":[4,2,2,1,3,3,9,3,2,5],"fg3m":[1,2,4,3,1,2,5,2,1,3],"pra":[23,16,24,22,13,13,30,23,11,24]},"1630202":{"opp":["DEN","SAC","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/18","11/21","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[30,34,28,28,35,27,27,26,33,33],"pts":[15,9,5,14,10,9,17,16,23,20],"reb":[1,6,1,4,3,2,1,3,1,2],"ast":[2,8,4,2,4,9,2,5,5,5],"fg3m":[3,0,1,4,2,3,4,2,1,2],"pra":[18,23,10,20,17,20,20,24,29,27]},"1630568":{"opp":["ORL","DEN","SAC","GSW","WAS","ATL","SAS","DAL","CHA","DET"],"date":["11/16","11/18","11/21","11/22","11/24","11/27","11/29","11/30","12/02","12/05"],"min":[18,5,17,17,18,15,15,7,6,4],"pts":[3,0,5,10,7,4,6,2,0,2],"reb":[0,1,5,5,4,2,0,1,0,0],"ast":[4,1,1,0,0,0,0,0,0,0],"fg3m":[1,0,0,0,1,0,2,0,0,0],"pra":[7,2,11,15,11,6,6,3,0,2]},"1630573":{"opp":["DEN","SAC","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/18","11/21","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[17,31,22,22,25,27,14,19,15,13],"pts":[9,14,3,4,8,8,6,9,2,3],"reb":[2,6,1,3,2,5,3,1,2,2],"ast":[2,2,2,1,0,1,2,1,0,1],"fg3m":[3,4,1,1,2,2,2,3,0,1],"pra":[13,22,6,8,10,14,11,11,4,6]},"1630577":{"opp":["LAC","NOP","SAC","POR","LAL","BOS","MIL","TOR","DAL","MEM"],"date":["11/19","11/21","11/23","11/25","11/27","11/29","11/30","12/02","12/04","12/08"],"min":[29,25,30,37,31,30,35,28,21,32],"pts":[20,9,22,11,7,14,27,0,6,6],"reb":[4,3,7,4,4,10,5,5,2,7],"ast":[1,3,3,1,3,0,4,2,2,2],"fg3m":[4,3,6,1,1,2,7,0,2,2],"pra":[25,15,32,16,14,24,36,7,10,15]},"1631199":{"opp":["MIL","PHI","DAL","SAC","GSW","WAS","ATL","SAS","DAL","DET"],"date":["11/08","11/10","11/15","11/21","11/22","11/24","11/27","11/29","11/30","12/05"],"min":[4,4,12,13,6,8,6,12,11,1],"pts":[2,0,10,3,5,2,0,5,2,0],"reb":[0,1,1,0,1,0,1,1,0,0],"ast":[0,0,0,1,0,0,0,0,0,0],"fg3m":[0,0,2,1,1,0,0,0,0,0],"pra":[2,1,11,4,6,2,1,6,2,0]},"1631248":{"opp":["DEN","SAC","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/18","11/21","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[13,18,15,19,12,18,21,16,16,19],"pts":[0,4,3,8,3,10,19,2,4,2],"reb":[1,3,4,4,3,2,6,3,5,2],"ast":[1,1,1,1,0,1,3,0,3,2],"fg3m":[0,0,1,2,1,2,3,0,0,0],"pra":[2,8,8,13,6,13,28,5,12,6]},"1641705":{"opp":["UTA","DET","LAC","NOP","POR","LAL","BOS","TOR","DAL","MEM"],"date":["11/15","11/17","11/19","11/21","11/25","11/27","11/29","12/02","12/04","12/08"],"min":[35,34,33,32,35,35,31,35,36,35],"pts":[26,25,32,50,44,25,40,34,40,35],"reb":[10,18,11,18,16,16,10,11,6,14],"ast":[6,4,3,1,3,2,3,5,2,1],"fg3m":[4,1,2,5,3,2,1,3,3,4],"pra":[42,47,46,69,63,43,53,50,48,50]},"1641759":{"opp":["HOU"],"date":["11/02"],"min":[2],"pts":[0],"reb":[0],"ast":[0],"fg3m":[0],"pra":[0]},"1641775":{"opp":["DAL","ORL","DEN","SAC","GSW","WAS","DAL","CHA","DET","ATL"],"date":["11/15","11/16","11/18","11/21","11/22","11/24","11/30","12/02","12/05","12/08"],"min":[21,17,4,8,9,5,17,18,19,13],"pts":[11,6,0,1,2,0,17,2,17,2],"reb":[1,2,0,4,0,2,3,5,5,0],"ast":[0,0,0,0,0,1,0,0,0,0],"fg3m":[2,2,0,0,0,0,2,0,3,0],"pra":[12,8,0,5,2,3,20,7,22,2]},"1642264":{"opp":["DET","LAC","NOP","SAC","POR","LAL","BOS","MIL","DAL","MEM"],"date":["11/17","11/19","11/21","11/23","11/25","11/27","11/29","11/30","12/04","12/08"],"min":[31,33,29,37,34,36,31,36,34,32],"pts":[10,21,19,28,20,26,17,27,14,20],"reb":[2,6,3,8,6,4,4,11,9,4],"ast":[7,12,6,11,9,9,9,8,4,4],"fg3m":[2,2,5,4,2,4,3,5,3,2],"pra":[19,39,28,47,35,39,30,46,27,28]},"1642269":{"opp":["ATL","BKN","TOR","NOP","LAC","GSW","GSW","POR","DAL","SAC"],"date":["03/28","03/29","04/01","04/03","04/05","04/07","04/10","04/12","11/15","11/21"],"min":[18,29,23,32,36,21,35,34,12,4],"pts":[2,20,13,9,21,6,29,8,0,0],"reb":[2,8,5,6,5,3,9,6,2,2],"ast":[1,5,3,3,5,5,4,8,1,0],"fg3m":[0,3,1,2,0,0,6,0,0,0],"pra":[5,33,21,18,31,14,42,22,3,2]},"1642357":{"opp":["ORL","CLE","LAL","OKC","SAC","PHX","CHI","NOP","SAC","MEM"],"date":["12/03","12/05","01/07","10/20","11/06","11/09","11/11","11/21","11/23","12/08"],"min":[5,10,1,1,3,8,2,4,2,1],"pts":[0,9,0,2,0,2,0,0,2,0],"reb":[1,0,1,0,0,0,0,1,0,2],"ast":[1,4,0,0,0,0,0,0,0,0],"fg3m":[0,2,0,0,0,0,0,0,0,0],"pra":[2,13,1,2,0,2,0,1,2,2]},"1642844":{"opp":["PHX","CHI","GSW","UTA","DET","LAL","BOS","TOR","DAL","MEM"],"date":["11/09","11/11","11/13","11/15","11/17","11/27","11/29","12/02","12/04","12/08"],"min":[26,36,25,34,35,24,27,30,36,8],"pts":[17,18,9,31,20,14,21,31,31,5],"reb":[5,6,3,9,4,4,5,4,3,1],"ast":[4,10,4,4,2,3,6,4,4,0],"fg3m":[0,2,1,2,0,0,3,0,2,0],"pra":[26,34,16,44,26,21,32,39,38,6]},"1642864":{"opp":["DEN","SAC","GSW","WAS","ATL","SAS","DAL","CHA","DET","ATL"],"date":["11/18","11/21","11/22","11/24","11/27","11/29","11/30","12/02","12/05","12/08"],"min":[16,17,22,9,16,17,30,10,7,12],"pts":[2,5,6,0,9,0,6,3,0,11],"reb":[6,4,2,5,3,0,7,1,0,1],"ast":[0,1,0,0,1,1,4,2,0,0],"fg3m":[0,1,2,0,1,0,1,1,0,2],"pra":[8,10,8,5,13,1,17,6,0,12]},"1642868":{"opp":["LAC","NOP","SAC","POR","LAL","BOS","MIL","TOR","DAL","MEM"],"date":["11/19","11/21","11/23","11/25","11/27","11/29","11/30","12/02","12/04","12/08"],"min":[13,20,12,14,14,25,23,26,14,17],"pts":[3,8,0,2,3,9,12,5,0,0],"reb":[1,3,3,6,3,8,4,7,0,2],"ast":[0,0,2,1,0,3,1,2,0,1],"fg3m":[1,2,0,0,1,3,3,1,0,0],"pra":[4,11,5,9,6,20,17,14,0,3]},"1642873":{"opp":["MIL","NYK","LAL","MIL","DAL","SAS","WAS","CHA","ATL","ORL"],"date":["02/01","02/08","02/22","03/02","03/06","03/10","03/14","03/29","03/30","04/12"],"min":[4,5,1,2,3,1,2,2,13,9],"pts":[0,0,0,0,0,0,2,0,4,2],"reb":[1,2,1,0,0,0,1,1,7,1],"ast":[0,0,0,1,0,1,0,0,1,1],"fg3m":[0,0,0,0,0,0,0,0,0,0],"pra":[1,2,1,1,0,1,3,1,12,4]},"1643416":{"opp":["CHI","CHI","HOU","DAL","ORL","DEN","SAC","GSW","WAS","SAS"],"date":["10/26","10/30","11/02","11/15","11/16","11/18","11/21","11/22","11/24","11/29"],"min":[5,2,2,7,12,17,12,5,6,12],"pts":[3,3,2,6,4,6,2,0,0,0],"reb":[1,2,0,3,2,6,3,2,2,5],"ast":[0,0,0,0,1,0,0,0,1,2],"fg3m":[1,0,0,0,0,1,0,0,0,0],"pra":[4,5,2,9,7,12,5,2,3,7]},"1643542":{"opp":["SAC","POR","PHX","CHI","GSW","NOP","SAC","BOS","MIL","MEM"],"date":["11/06","11/07","11/09","11/11","11/13","11/21","11/23","11/29","11/30","12/08"],"min":[3,9,9,2,11,6,15,6,9,11],"pts":[0,2,4,0,2,0,7,0,0,0],"reb":[1,3,3,0,4,4,7,1,3,6],"ast":[0,1,1,0,1,0,1,0,0,0],"fg3m":[0,0,0,0,0,0,0,0,0,0],"pra":[1,6,8,0,7,4,15,1,3,6]},"1643551":{"opp":["OKC","DAL","SAC","POR","MIL"],"date":["10/20","10/24","11/23","11/25","11/30"],"min":[1,3,15,7,3],"pts":[2,3,3,0,0],"reb":[0,0,2,1,0],"ast":[0,0,4,0,0],"fg3m":[0,1,1,0,0],"pra":[2,3,9,1,0]},"1643576":{"opp":["OKC","SAC"],"date":["10/20","11/23"],"min":[1,1],"pts":[0,0],"reb":[0,0],"ast":[1,0],"fg3m":[0,0],"pra":[1,0]}},"sim_meta":{"n":20000,"mode":"anchored","draws":2000},"data_through":"2026-12-10","roster_source":"nba.com","built_at":"2026-12-11T23:43:56Z","trained":"2016-17 to 2026-27","extra_base":"../data/2026-12-11/"}, DEMO=false;
+/* Published site: each game's what-if scenarios and sim draws live in their own file, fetched on first use. */
+const _extra={};
+function ensureGame(game){
+  if(!SLATE.extra_base||game._full)return Promise.resolve(game);
+  return _extra[game.game_id]||(_extra[game.game_id]=fetch(SLATE.extra_base+"g_"+game.game_id+".json").then(r=>r.json()).then(x=>{
+    for(const[ab,sc]of Object.entries(x.scenarios||{}))Object.assign(game.teams[ab].scenarios,sc);
+    if(x.draws)game.draws=x.draws;game._full=true;return game}).catch(e=>{delete _extra[game.game_id];console.warn("load failed",e);return game}));
+}
+try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);const m=k&&k.match(/^nbaprops:(\d{4}-\d{2}-\d{2})$/);
+  if(m&&(Date.parse(SLATE.date)-Date.parse(m[1]))>14*864e5)localStorage.removeItem(k)}}catch(e){}
+const STATS=["pts","reb","ast","fg3m","pra"], SHORT={pts:"PTS",reb:"REB",ast:"AST",fg3m:"3PM",pra:"PRA"};
+const S={stat:"pts",game:"all",scen:{},sort:"proj",onlyEdge:false,open:new Set()};
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const store=(()=>{const k="nbaprops:"+SLATE.date;let o={};try{o=JSON.parse(localStorage.getItem(k)||"{}")}catch(e){}
+  let t;return{get:i=>o[i]||{},set:(i,v)=>{o[i]=v;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}
+    clearTimeout(t);t=setTimeout(()=>typeof renderBest==="function"&&renderBest(),400)}}})();
+
+// ---------- odds math ----------
+const fmt=o=>o>0?"+"+o:""+o;
+const dec=o=>o>0?1+o/100:1+100/(-o);
+const implied=o=>o>0?100/(o+100):-o/(-o+100);
+function american(p){p=Math.min(Math.max(p,1e-4),1-1e-4);return p>=.5?Math.round(-100*p/(1-p)):Math.round(100*(1-p)/p)}
+function ladderMax(lad){return lad[lad.length-1][0]}
+// P(stat > L) from the half-point ladder; null when the line is beyond what the model priced
+function pOver(lad,L){const k=Math.floor(L)+.5;if(k>ladderMax(lad)+1e-6)return null;
+  for(const[l,p]of lad)if(Math.abs(l-k)<1e-6)return p;return k<lad[0][0]?1:null}
+function probs(lad,L){ // over / under / push for any line
+  const po=pOver(lad,L);if(po==null)return null;
+  if(Number.isInteger(L)){const pge=pOver(lad,L-.5)??po;return{over:po,under:1-pge,push:pge-po}}
+  return{over:po,under:1-po,push:0}}
+function ev(p,push,odds){return p*dec(odds)+push-1} // push refunds the stake
+function validOdds(v){const n=parseInt(v,10);return !isNaN(n)&&Math.abs(n)>=100?n:null}
+const SUFFIX=/^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
+const lastName=n=>{const t=n.split(" ").filter(Boolean);while(t.length>1&&SUFFIX.test(t[t.length-1]))t.pop();return t[t.length-1]};
+
+// ---------- tiny DOM helper ----------
+function h(t,a={},...c){const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==="class")e.className=v;
+  else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}
+  for(const x of c)if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x));return e}
+function delta(now,was,dp=1,min=.3){if(was==null)return null;const d=now-was;if(Math.abs(d)<min)return null;
+  return h("span",{class:"d "+(d>0?"up":"dn")},(d>0?"+":"")+d.toFixed(dp))}
+const key=pid=>SLATE.date+":"+pid+":"+S.stat;
+
+// best edge for a player at his saved price (used by sort, filter and the row)
+function evaluate(s,saved){
+  const typed=parseFloat(saved.line),L=isNaN(typed)?s.fair_line:typed,pr=probs(s.ladder,L);
+  const out={L,typed:!isNaN(typed),pr,best:null,O:validOdds(saved.o),U:validOdds(saved.u),bad:false};
+  if((saved.o&&out.O==null)||(saved.u&&out.U==null))out.bad=true;
+  if(!pr)return out;
+  const c=[];if(out.O!=null)c.push({side:"Over",e:ev(pr.over,pr.push,out.O),us:pr.over,book:implied(out.O)});
+  if(out.U!=null)c.push({side:"Under",e:ev(pr.under,pr.push,out.U),us:pr.under,book:implied(out.U)});
+  if(c.length)out.best=c.sort((a,b)=>b.e-a.e)[0];return out}
+
+// ---------- controls (updated in place, never rebuilt) ----------
+function segButtons(el,items,cur,onPick){el.innerHTML="";for(const[v,label,short]of items){
+  const b=h("button",{class:"btn",type:"button","aria-pressed":String(v===cur),"data-v":v,onclick:()=>onPick(v)},
+    short?h("span",{class:"full"},label):label,short?h("span",{class:"short"},short):null);el.append(b)}}
+function syncSeg(el,cur){el.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cur)))}
+const elStats=document.getElementById("stats"),elSort=document.getElementById("sort"),elTheme=document.getElementById("theme"),elOnly=document.getElementById("onlyedge");
+segButtons(elStats,STATS.map(t=>[t,SLATE.labels[t],SHORT[t]]),S.stat,v=>{S.stat=v;syncSeg(elStats,v);renderGames();window.NBASimUI&&NBASimUI.refreshSummary();announce(SLATE.labels[v]+" selected")});
+segButtons(elSort,[["proj","Proj"],["edge","Edge"]],S.sort,v=>{S.sort=v;syncSeg(elSort,v);renderGames(true)});
+elOnly.addEventListener("click",()=>{S.onlyEdge=!S.onlyEdge;elOnly.setAttribute("aria-pressed",String(S.onlyEdge));renderGames()});
+function curTheme(){return document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+segButtons(elTheme,[["light","Light"],["dark","Dark"]],curTheme(),v=>{document.documentElement.dataset.theme=v;syncSeg(elTheme,v);try{localStorage.setItem("nbaprops:theme",v)}catch(e){}});
+function announce(t){const l=document.getElementById("live");l.textContent="";setTimeout(()=>l.textContent=t,30)}
+
+function strip(){const s=document.getElementById("strip");s.innerHTML="";
+  const pick=v=>{S.game=v;s.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===v)));renderGames()};
+  s.append(h("button",{class:"btn chip",type:"button","data-v":"all","aria-pressed":String(S.game==="all"),onclick:()=>pick("all")},"All games"));
+  for(const g of SLATE.games)s.append(h("button",{class:"btn chip",type:"button","data-v":g.game_id,"aria-pressed":String(S.game===g.game_id),onclick:()=>pick(g.game_id)},
+    h("span",{class:"n"},g.away+" at "+g.home)))}
+
+// ---------- one player row ----------
+function playerRow(pid,c,base,team){
+  const s=c.stats[S.stat],b=base?base.stats[S.stat]:null,k=key(pid),log=SLATE.logs[pid];
+  const row=h("div",{class:"row"+(S.open.has(pid)?" open":""),"data-pid":pid});
+  const nameBtn=h("button",{class:"btn name",type:"button","aria-expanded":String(S.open.has(pid)),
+    onclick:()=>{if(!matchMedia("(max-width:980px)").matches)return;const o=row.classList.toggle("open");o?S.open.add(pid):S.open.delete(pid);nameBtn.setAttribute("aria-expanded",String(o))}},
+    c.name,c.new_team!==undefined?h("span",{class:"moved",title:c.new_team?"Recent games were for "+c.new_team+". Projection leans on those, so it is less reliable.":"No games for this team yet this season. Projection is a rough guess."},c.new_team?"new team (was "+c.new_team+")":"no games this team"):null,
+    h("span",{class:"chev","aria-hidden":"true"}));
+  const res=h("span",{class:"res"});
+  row.append(h("div",{class:"who"},nameBtn,h("div",{class:"meta"},
+    h("span",{},c.min.toFixed(0)+" min ",delta(c.min,base?.min,0,1)),h("span",{},"L10 "+s.l10.toFixed(1)),DEMO&&c.actual?res:null)));
+  row.append(h("div",{class:"proj"},h("div",{class:"big n"},s.proj.toFixed(1)),
+    h("div",{class:"sub"},delta(s.proj,b?.proj)||h("span",{},"fair ",h("b",{},String(s.fair_line))))));
+  const saved=store.get(k);
+  const line=h("input",{inputmode:"decimal",placeholder:String(s.fair_line),value:saved.line??"","aria-label":c.name+" "+SLATE.labels[S.stat]+" book line"});
+  const oo=h("input",{inputmode:"numeric",placeholder:"odds",value:saved.o??"","aria-label":c.name+" over odds"});
+  const uo=h("input",{inputmode:"numeric",placeholder:"odds",value:saved.u??"","aria-label":c.name+" under odds"});
+  // ladder
+  const lad=h("div",{class:"ladder",role:"group","aria-label":c.name+": our fair over odds at each line"});
+  const lines=[];for(let i=-3;i<=3;i++){const L=s.fair_line+i;if(L>0)lines.push(L)}
+  while(lines.length<7)lines.push(lines[lines.length-1]+1);
+  const cells=lines.map(L=>{const p=pOver(s.ladder,L);const pp=p==null?0:p;
+    const cell=h("button",{type:"button",class:"btn cell"+(L===s.fair_line?" fair":""),"data-l":L,
+      title:`Over ${L}: ${Math.round(pp*100)}% (fair ${fmt(american(pp))})`,"aria-label":`Over ${L}, ${Math.round(pp*100)} percent, fair odds ${fmt(american(pp))}`,
+      onclick:()=>{line.value=L;upd(true);oo.focus({preventScroll:true})}},
+      h("span",{class:"l"},String(L)),h("span",{class:"o"},fmt(american(pp))));
+    const w=Math.abs(pp-.5)*2;if(pp>=.5)cell.style.background=`color-mix(in srgb,var(--cobalt) ${Math.round(w*20)}%,var(--sheet-2))`;
+    return cell});
+  lad.append(...cells);row.append(lad);
+  // last 10
+  const bars=h("div",{class:"bars","aria-hidden":"true"}),lineat=h("div",{class:"lineat"});
+  const vals=log?log[S.stat]:[];const mx=Math.max(1,...vals,s.fair_line+1);
+  const barEls=vals.map((v,i)=>{const e=h("div",{class:"bar",title:log.date[i]+" vs "+log.opp[i]+": "+v});e.style.height=Math.max(4,v/mx*100)+"%";return e});
+  bars.append(...barEls,lineat);const cap=h("div",{class:"cap"});row.append(h("div",{class:"log"},bars,cap));
+  // price + edge
+  const fairline=h("div",{class:"fairline"});
+  row.append(h("div",{class:"price"},h("label",{},"Line",line),h("label",{},"Over",oo),h("label",{},"Under",uo),fairline));
+  const edge=h("div",{class:"edge idle"});row.append(edge);
+  function upd(user){
+    const sv={line:line.value,o:oo.value,u:uo.value};store.set(k,sv);
+    const r=evaluate(s,sv),L=r.L;
+    cells.forEach(cl=>cl.classList.toggle("sel",r.typed&&+cl.dataset.l===L));
+    let hit=0;barEls.forEach((e,i)=>{const o=vals[i]>L;e.classList.toggle("over",o);if(o)hit++});
+    lineat.style.bottom=Math.min(100,L/mx*100)+"%";
+    cap.textContent=vals.length?`${hit}/${vals.length} over ${L}`:"No recent games";
+    if(DEMO&&c.actual){const a=c.actual[S.stat];res.textContent=`Result ${a} (${a>L?"over":"under"})`;res.className="res "+(a>L?"hit":"miss")}
+    // fair price at this line
+    if(r.pr){fairline.textContent=`Fair: over ${fmt(american(r.pr.over))}, under ${fmt(american(r.pr.under))}`+(r.pr.push>0.001?`, push ${Math.round(r.pr.push*100)}%`:"");
+      if(c.sim&&c.sim[S.stat]){const k=Math.floor(L)+.5,hit=c.sim[S.stat].ladder.find(([l])=>Math.abs(l-k)<1e-6);if(hit)fairline.textContent+=` · Sim over ${Math.round(hit[1]*100)}%`}}
+    else fairline.textContent=`${L} is outside what the model priced`;
+    // edge column
+    edge.innerHTML="";let cls="idle";row.dataset.pos="";
+    if(!r.pr){cls="warn";edge.append(h("span",{class:"v"},"Out of range"))}
+    else if(r.bad){cls="warn";edge.append(h("span",{class:"v"},"Odds like -110"),h("span",{class:"s"},"American odds, 100 or more"))}
+    else if(r.best){const e=r.best.e;
+      if(e>0){cls="pos";row.dataset.pos="1";edge.append(h("span",{class:"v n"},"+"+(e*100).toFixed(1)+"%"),h("span",{class:"s"},`${r.best.side} ${Math.round(r.best.us*100)}% vs ${Math.round(r.best.book*100)}%`))}
+      else{cls="neg";edge.append(h("span",{class:"v n"},"No edge"),h("span",{class:"s"},`Best: ${r.best.side} ${(e*100).toFixed(1)}%`))}
+      if(user)announce(`${c.name}: ${e>0?r.best.side+" edge "+(e*100).toFixed(1)+" percent":"no edge"}`)}
+    else edge.append(h("span",{class:"v"},"Add odds"));
+    edge.className="edge "+cls;
+    row.classList.toggle("hidden",S.onlyEdge&&row.dataset.pos!=="1");
+    if(user&&S.onlyEdge)refreshEmpty(team);
+  }
+  for(const i of[line,oo,uo])i.addEventListener("input",()=>upd(true));
+  upd(false);return row;
+}
+
+// ---------- team block: re-rendered alone, rows FLIP to new positions ----------
+function sortIds(players){const ids=Object.keys(players);
+  if(S.sort==="edge"){const sc=pid=>{const r=evaluate(players[pid].stats[S.stat],store.get(key(pid)));return r.best?r.best.e:-9};
+    return ids.sort((a,b)=>sc(b)-sc(a)||players[b].stats[S.stat].proj-players[a].stats[S.stat].proj)}
+  return ids.sort((a,b)=>players[b].stats[S.stat].proj-players[a].stats[S.stat].proj)}
+const MU_ITEMS=[["drtg","Defense","Defensive rating, points allowed per 100 possessions"],["pace","Pace","Possessions per game"],
+  ["pts","Pts","Points allowed"],["reb","Reb","Rebounds allowed"],["oreb","O-reb","Offensive rebounds allowed"],
+  ["ast","Ast","Assists allowed"],["fg3m","3PM","Threes allowed"]];
+function matchupLine(m){ // rank 1 = gives up the most; low rank = good spot for this team's players
+  const el=h("div",{class:"mu"},h("span",{class:"lbl"},"Faces "+m.opp+":"));
+  for(const[k,lab,tip]of MU_ITEMS){const x=m[k];if(!x)continue;
+    const cls=x.rank<=8?"p good":x.rank>m.n-8?"p bad":"p";
+    el.append(h("span",{class:cls,title:`${tip}: ${x.v} (rank ${x.rank} of ${m.n}, 1 = gives up most)`},lab,h("b",{},"#"+x.rank)))}
+  el.append(h("span",{class:"key"},"#1 = gives up the most · green = good spot, red = tough"+(m.games<8?` · only ${m.games} games, blended with last season`:"")));
+  return el}
+const TR_LAB={pts:"points",reb:"rebounds",ast:"assists",fg3m:"threes"};
+function withoutLines(m){ // what the opponent allows in games a player who is out tonight has missed
+  return m.without.map(w=>{const el=h("div",{class:"mu trend"},h("span",{class:"lbl"},m.opp+" without "+w.name+":"));
+    for(const x of w.moves){const up=x.pct>0;
+      el.append(h("span",{class:up?"p good":"p bad",title:`${x.without} a game in the ${w.games_without} games he missed, ${x.with} in the ${w.games_with} he played`},
+        (up?"\u25B2 ":"\u25BC ")+TR_LAB[x.stat]+" allowed",h("b",{},(up?"+":"")+x.pct+"%")))}
+    el.append(h("span",{class:"key"},w.games_without+" games without him, "+w.games_with+" with \u00B7 out tonight \u00B7 context only, not added to the projection"));
+    return el})}
+function renderTeam(box,game,team,animate){
+  const before=new Map();box.querySelectorAll(".row[data-pid]").forEach(r=>before.set(r.dataset.pid,r.getBoundingClientRect().top));
+  const k=game.game_id+team.abbr,cur=S.scen[k]||"base",players=team.scenarios[cur],base=team.scenarios.base;
+  box.innerHTML="";
+  const wi=h("div",{class:"whatif",role:"group","aria-label":team.abbr+" what if"},h("span",{class:"lbl"},"What if"));
+  for(const[pid,nm]of Object.entries(team.scenario_names))
+    wi.append(h("button",{class:"btn chip",type:"button","data-f":k+":"+pid,"aria-pressed":String(cur===pid),
+      onclick:async()=>{await ensureGame(game);S.scen[k]=cur===pid?"base":pid;renderTeam(box,game,team,true);
+        box.querySelector(`[data-f="${k}:${pid}"]`)?.focus({preventScroll:true});
+        announce(S.scen[k]==="base"?team.abbr+" back to normal":`${team.abbr} re-projected with ${nm} out`)}},lastName(nm)+" sits"));
+  box.append(h("div",{class:"thead"},h("h3",{},team.abbr),wi));
+  if(team.out.length)box.append(h("div",{class:"already"},"Already out: "+team.out.join(", ")));
+  if(team.questionable&&team.questionable.length)box.append(h("div",{class:"qst"},h("b",{},"Questionable: "),team.questionable.join(", ")+" (projected as playing)"));
+  if(team.matchup)box.append(matchupLine(team.matchup));
+  if(team.matchup&&team.matchup.without)box.append(...withoutLines(team.matchup));
+  if(cur!=="base")box.append(h("div",{class:"scen-note"},"Re-projected with "+team.scenario_names[cur]+" out"));
+  const rows=h("div",{class:"rows"},h("div",{class:"row colhead","aria-hidden":"true"},h("span",{},"Player"),h("span",{class:"r"},"Proj"),
+    h("span",{},"Line and our fair over odds"),h("span",{},"Last 10"),h("span",{},"Book price"),h("span",{class:"r"},"Edge")));
+  for(const pid of sortIds(players))rows.append(playerRow(pid,players[pid],cur==="base"?null:base[pid],box));
+  box.append(rows);refreshEmpty(box);
+  if(!animate)return;
+  if(RM.matches){rows.classList.add("fade-in");return}
+  rows.querySelectorAll(".row[data-pid]").forEach(r=>{const was=before.get(r.dataset.pid);if(was==null){r.classList.add("fade-in");return}
+    const dy=was-r.getBoundingClientRect().top;if(Math.abs(dy)<1)return;
+    r.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:340,easing:"cubic-bezier(.2,.8,.25,1)"})})}
+function refreshEmpty(box){if(!box||!box.classList)return;const rows=box.querySelectorAll(".row[data-pid]");
+  const vis=[...rows].some(r=>!r.classList.contains("hidden"));box.hidden=S.onlyEdge&&!vis;
+  const game=box.closest(".game");if(game)game.hidden=S.onlyEdge&&![...game.querySelectorAll(".team")].some(t=>!t.hidden);
+  boardEmpty()}
+function boardEmpty(){const g=document.getElementById("games"),msg=document.getElementById("emptymsg");
+  const any=[...g.querySelectorAll(".game")].some(x=>!x.hidden);
+  if(!any&&!msg){g.append(h("div",{class:"empty",id:"emptymsg"},
+    S.onlyEdge?"No plus-EV props yet. Tap a line on any player and enter the book's odds; plays with an edge show up here.":"No games on this date.",
+    S.onlyEdge?h("div",{},h("button",{class:"btn",type:"button",onclick:()=>elOnly.click()},"Show all props")):null))}
+  else if(any&&msg)msg.remove()}
+
+function renderFresh(){
+  const el=document.getElementById("fresh");if(!el||DEMO)return;el.innerHTML="";
+  if(SLATE.stale)el.append(h("div",{class:"stale",role:"alert"},h("b",{},"Data may be out of date. "),SLATE.stale+". Treat these projections with caution."));
+  if(SLATE.data_through)el.append(h("p",{class:"asof"},"Box scores through "+SLATE.data_through+" · rosters from "+(SLATE.roster_source||"nba.com")));
+}
+function renderBest(){
+  const el=document.getElementById("best");el.innerHTML="";
+  const games=SLATE.games.filter(x=>S.game==="all"||x.game_id===S.game),boosts=[],edges=[];
+  for(const game of games)for(const team of Object.values(game.teams))for(const[pid,c]of Object.entries(team.scenarios.base||{})){
+    const s=c.stats[S.stat];if(!s)continue;
+    if(c.min>=20&&s.l10!=null)boosts.push({game,team,pid,c,s,d:s.proj-s.l10});
+    const r=evaluate(s,store.get(SLATE.date+":"+pid+":"+S.stat));if(r.best&&r.best.e>0)edges.push({game,team,pid,c,r});}
+  const go=(game)=>{S.game=game.game_id;document.querySelectorAll(".chip[data-v]").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===S.game)));renderGames();window.scrollTo({top:document.getElementById("games").offsetTop-80,behavior:"smooth"})};
+  const item=(x,label,val,cls,meta)=>h("li",{},h("button",{type:"button",onclick:()=>go(x.game),title:"Show "+x.game.away+" at "+x.game.home},label),h("span",{class:"meta"},meta),h("span",{class:"v "+(cls||"")},val));
+  if(edges.length){edges.sort((a,b)=>b.r.best.e-a.r.best.e);
+    el.append(h("div",{class:"bcard"},h("h3",{},"Your best edges"),h("div",{class:"sub"},"From the odds you typed in"),
+      h("ol",{},...edges.slice(0,6).map(x=>item(x,x.c.name+" · "+x.team.abbr,(x.r.best.e>0?"+":"")+(100*x.r.best.e).toFixed(1)+"%","pos",x.r.best.side+" "+x.r.L)))))}
+  boosts.sort((a,b)=>b.d-a.d);const up=boosts.filter(x=>x.d>0).slice(0,6);
+  if(up.length)el.append(h("div",{class:"bcard"},h("h3",{},"Projected above recent form"),h("div",{class:"sub"},SLATE.labels[S.stat]+": tonight's projection vs his last-10 average (role, matchup, teammates out)"),
+    h("ol",{},...up.map(x=>item(x,x.c.name+" · "+x.team.abbr,"+"+x.d.toFixed(1),"pos",x.s.proj+" vs "+x.s.l10)))));
+}
+function renderGames(animate){
+  renderFresh();renderBest();
+  const g=document.getElementById("games");const focusKey=document.activeElement?.dataset?.f;g.innerHTML="";
+  const games=SLATE.games.filter(x=>S.game==="all"||x.game_id===S.game);
+  for(const game of games){const simBtn=h("button",{class:"btn simbtn",type:"button","aria-haspopup":"dialog",onclick:async e=>{const b=e.currentTarget;b.setAttribute("aria-busy","true");await ensureGame(game);b.removeAttribute("aria-busy");window.NBASimUI&&NBASimUI.open(game,b)}},"Simulate game");
+    const t=s=>s?new Date(s).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+    const gtime=(game.tip_utc||game.updated_at)?h("span",{class:"gtime"},game.tip_utc?h("b",{},"Tip "+t(game.tip_utc)):"",
+      game.tip_utc&&game.updated_at?h("br"):"",game.updated_at?"Updated "+t(game.updated_at):""):"";
+    const sec=h("article",{class:"game"},h("div",{class:"ghead"},h("h2",{},game.away+" ",h("span",{},"at")," "+game.home),simBtn,gtime));
+    g.append(sec);for(const ab of Object.keys(game.teams)){const box=h("section",{class:"team"});sec.append(box);renderTeam(box,game,game.teams[ab],false)}}
+  boardEmpty();if(focusKey)g.querySelector(`[data-f="${focusKey}"]`)?.focus({preventScroll:true})}
+try{const t=localStorage.getItem("nbaprops:theme");if(t){document.documentElement.dataset.theme=t;syncSeg(elTheme,t)}}catch(e){}
+strip();renderGames();
+</script>
+<script>/* NBA possession-by-possession game simulator.
+ *
+ * Inputs come straight from the board's slate: each player's projected minutes, points,
+ * rebounds, assists and 3PM (the model's numbers, for the chosen "what if" scenario) plus his
+ * per-minute shot profile (FGA, FTA). The engine plays a full game possession by possession:
+ * rotations from projected minutes, shooter chosen by usage among the five on the floor,
+ * 2s / 3s / free throws, offensive rebounds, assists, turnovers, late-game blowout benching,
+ * overtime. A short calibration loop nudges each player's usage, 3-point share, rebound and
+ * assist weights until the simulated averages match the model's projections, so the sim never
+ * contradicts the board; what it adds is the game flow, the spread of outcomes and how
+ * teammates' numbers move together.
+ */
+(function (root) {
+  "use strict";
+
+  function rng(seed) { // mulberry32
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pick(R, items, w) {
+    let s = 0; for (let i = 0; i < items.length; i++) s += w(items[i]);
+    let r = R() * s;
+    for (let i = 0; i < items.length; i++) { r -= w(items[i]); if (r <= 0) return items[i]; }
+    return items[items.length - 1];
+  }
+  function gauss(R) { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  const FT_PCT = 0.78, P3 = 0.36, TOV = 0.125, OREB = 0.25, AST_P = 0.6, AND1 = 0.035;
+
+  // ---------- team model from slate players ----------
+  function makeTeam(abbr, players) {
+    const ps = Object.entries(players).map(([pid, c]) => ({
+      pid, name: c.name, short: shortName(c.name),
+      tgtMin: Math.max(1, c.min),
+      tPts: c.stats.pts.proj, tReb: c.stats.reb.proj, tAst: c.stats.ast.proj, tF3: c.stats.fg3m.proj,
+      fga: Math.max(0.05, (c.prof && c.prof.fga) || 0.35), fta: Math.max(0.0, (c.prof && c.prof.fta) || 0.1),
+    })).filter(p => p.tgtMin >= 4);
+    // minutes add to 240: scale down if the projections overshoot, otherwise the leftover goes
+    // to an unnamed end-of-bench slot so rotation players keep their projected minutes
+    const tot = ps.reduce((s, p) => s + p.tgtMin, 0);
+    if (tot > 240) ps.forEach(p => { p.tgtMin = clamp(p.tgtMin * 240 / tot, 2, 44); });
+    else if (tot < 236) {
+      const m = 240 - tot;
+      ps.push({ pid: "bench-" + abbr, name: "Bench", short: "Bench", bench: true, tgtMin: m,
+        tPts: 0.38 * m, tReb: 0.17 * m, tAst: 0.08 * m, tF3: 0.04 * m, fga: 0.33, fta: 0.08 });
+    }
+    ps.forEach(p => {
+      p.use = p.fga + 0.44 * p.fta;                          // per-minute usage
+      p.ftShare = clamp(0.44 * p.fta / p.use, 0, 0.45);      // share of shooting chances that are FT trips
+      const att3 = p.tF3 / P3, fgaGame = p.fga * p.tgtMin;
+      p.share3 = clamp(att3 / Math.max(fgaGame, 0.5), 0.0, 0.8);
+      p.rw = Math.max(0.02, p.tReb / p.tgtMin);
+      p.aw = Math.max(0.01, p.tAst / p.tgtMin);
+    });
+    ps.sort((a, b) => b.tgtMin - a.tgtMin);
+    return { abbr, ps, eff2: 1.0, astP: AST_P, rebKeep: 1.0, tPts: ps.reduce((s, p) => s + p.tPts, 0) };
+  }
+  function shortName(n) {
+    const t = n.split(" ").filter(Boolean);
+    while (t.length > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(t[t.length - 1])) t.pop();
+    return t[t.length - 1];
+  }
+
+  // ---------- one game ----------
+  // opts: {pace, record, seed}
+  function simGame(teams, opts) {
+    const R = rng(opts.seed || 1);
+    const pace = opts.pace || 99;
+    const meanPoss = 2880 / (2 * pace) * 0.985;              // seconds per possession (teams alternate)
+    const box = teams.map(t => Object.fromEntries(t.ps.map(p => [p.pid, { pts: 0, reb: 0, ast: 0, fg3m: 0, fga: 0, fgm: 0, fg3a: 0, fta: 0, ftm: 0, tov: 0, sec: 0 }])));
+    const score = [0, 0];
+    const poss = opts.record ? [] : null;
+    const onCourt = [lineupStart(teams[0]), lineupStart(teams[1])];
+    let lastSub = [0, 0];
+    let off = R() < 0.5 ? 0 : 1;
+    let t = 0, period = 1, end = 720;
+
+    function lineupStart(team) { return team.ps.slice(0, 5); }
+    function rotate(ti, now, final) {
+      const team = teams[ti], cur = new Set(onCourt[ti]);
+      const margin = score[ti] - score[1 - ti];
+      const blowout = final && Math.abs(margin) >= 18 && period >= 4 && (end - now) <= 300;
+      let cand = team.ps.slice();
+      let scored;
+      if (blowout) { // starters sit, deep bench plays
+        scored = cand.map(p => ({ p, v: -p.tgtMin + (cur.has(p) ? 0.5 : 0) }));
+      } else {
+        const elapsed = now + 60; // look one minute ahead
+        scored = cand.map(p => {
+          const want = p.tgtMin * 60 * (elapsed / 2880);
+          const need = want - box[ti][p.pid].sec;
+          return { p, v: need + (cur.has(p) ? 45 : 0) + (period >= 4 && end - now < 360 ? p.tgtMin * 4 : 0) };
+        });
+      }
+      scored.sort((a, b) => b.v - a.v);
+      const next = scored.slice(0, 5).map(s => s.p);
+      const subs = next.filter(p => !cur.has(p));
+      onCourt[ti] = next; lastSub[ti] = now;
+      return subs;
+    }
+
+    while (true) {
+      // period boundaries
+      if (t >= end) {
+        if (period >= 4 && score[0] !== score[1]) break;
+        period += 1; end += period <= 4 ? 720 : 300; t = end - (period <= 4 ? 720 : 300);
+        off = period % 2 === 0 ? 1 : 0; // alternate quarter possession
+        for (const ti of [0, 1]) rotate(ti, t, true);
+      }
+      // substitutions on dead balls about every two minutes of game time
+      for (const ti of [0, 1]) if (t - lastSub[ti] >= 110 + R() * 60) rotate(ti, t, period >= 4);
+      const dur = clamp(meanPoss + gauss(R) * 4.5, 4, 24);
+      const start = t, stop = Math.min(end, t + dur);
+      const P = poss ? { s: start, e: stop, q: period, off, five: [onCourt[0].map(p => p.pid), onCourt[1].map(p => p.pid)], ev: [] } : null;
+      const team = teams[off], five = onCourt[off], dfive = onCourt[1 - off], B = box[off];
+      let clockAt = start + (stop - start) * 0.82;
+      if (R() < TOV) {
+        const who = pick(R, five, p => p.use + 0.05); B[who.pid].tov++;
+        if (P) P.ev.push({ t: clockAt, k: "tov", p: who.pid, d: pick(R, dfive, () => 1).pid });
+      } else {
+        let shots = 0;
+        while (shots < 4) {
+          shots++;
+          const sh = pick(R, five, p => p.use);
+          if (R() < sh.ftShare) { // free throw trip
+            let made = 0; for (let i = 0; i < 2; i++) { B[sh.pid].fta++; if (R() < FT_PCT) { made++; B[sh.pid].ftm++; } }
+            B[sh.pid].pts += made; score[off] += made;
+            if (P) P.ev.push({ t: clockAt, k: "ft", p: sh.pid, made, sc: score.slice() });
+            break;
+          }
+          const three = R() < sh.share3;
+          const pMake = three ? P3 * (sh.eff3 || 1) : 0.535 * team.eff2 * (sh.eff2 || 1);
+          const made = R() < clamp(pMake, 0.15, 0.8);
+          B[sh.pid].fga++; if (three) B[sh.pid].fg3a++;
+          let ast = null;
+          if (made) {
+            const pts = three ? 3 : 2; B[sh.pid].fgm++; if (three) B[sh.pid].fg3m++;
+            B[sh.pid].pts += pts; score[off] += pts;
+            if (R() < team.astP * (three ? 1.25 : 0.9)) { const others = five.filter(p => p !== sh); ast = pick(R, others, p => p.aw); B[ast.pid].ast++; }
+            let and1 = false, and1Made = false;
+            if (!three && R() < AND1) { and1 = true; B[sh.pid].fta++; if (R() < FT_PCT) { and1Made = true; B[sh.pid].ftm++; B[sh.pid].pts++; score[off]++; } }
+            if (P) P.ev.push({ t: clockAt, k: "shot", p: sh.pid, a: ast && ast.pid, made: true, three, and1, and1Made, loc: shotLoc(R, three), sc: score.slice() });
+            break;
+          }
+          const loc = shotLoc(R, three);
+          if (P) P.ev.push({ t: clockAt, k: "shot", p: sh.pid, made: false, three, loc, sc: score.slice() });
+          if (R() < OREB) {
+            const rb = pick(R, five, p => p.rw); if (R() < team.rebKeep) B[rb.pid].reb++;
+            if (P) P.ev.push({ t: Math.min(stop, clockAt + 1.2), k: "reb", p: rb.pid, o: true });
+            clockAt = Math.min(stop - 0.5, clockAt + 3 + R() * 3);
+            continue;
+          }
+          const rb = pick(R, dfive, p => p.rw); if (R() < teams[1 - off].rebKeep) box[1 - off][rb.pid].reb++;
+          if (P) P.ev.push({ t: Math.min(stop, clockAt + 1.2), k: "reb", p: rb.pid, o: false });
+          break;
+        }
+      }
+      const el = stop - start;
+      for (const ti of [0, 1]) for (const p of onCourt[ti]) box[ti][p.pid].sec += el;
+      if (P) { P.sc = score.slice(); poss.push(P); }
+      t = stop; off = 1 - off;
+    }
+    return { score, box, poss, periods: period };
+  }
+
+  function shotLoc(R, three) { // feet from the basket, x toward half court, y across
+    if (three) {
+      const corner = R() < 0.28;
+      if (corner) return { x: 1 + R() * 6, y: (R() < 0.5 ? -1 : 1) * (22 + R() * 1.5) };
+      const a = (R() * 2 - 1) * 1.25, r = 24 + R() * 3;
+      return { x: Math.cos(a) * r, y: Math.sin(a) * r };
+    }
+    const rim = R() < 0.62, a = (R() * 2 - 1) * 1.4, r = rim ? 1 + R() * 4 : 8 + R() * 12;
+    return { x: Math.max(0.5, Math.cos(a) * r), y: Math.sin(a) * r };
+  }
+
+  // ---------- calibration: make sim averages match the model ----------
+  function calibrate(teams, pace, iters, n) {
+    iters = iters || 5; n = n || 120;
+    for (let it = 0; it < iters; it++) {
+      const acc = teams.map(t => Object.fromEntries(t.ps.map(p => [p.pid, { pts: 0, reb: 0, ast: 0, fg3m: 0 }])));
+      for (let s = 0; s < n; s++) {
+        const g = simGame(teams, { pace, seed: 1000 + it * 7919 + s });
+        g.box.forEach((b, ti) => { for (const pid in b) { const a = acc[ti][pid]; a.pts += b[pid].pts; a.reb += b[pid].reb; a.ast += b[pid].ast; a.fg3m += b[pid].fg3m; } });
+      }
+      teams.forEach((team, ti) => {
+        let tm = 0;
+        team.ps.forEach(p => {
+          const a = acc[ti][p.pid]; const m = { pts: a.pts / n, reb: a.reb / n, ast: a.ast / n, fg3m: a.fg3m / n };
+          tm += m.pts;
+          const r = (t, x) => Math.pow((t + 0.3) / (x + 0.3), 0.8);
+          p.use = clamp(p.use * r(p.tPts, m.pts), 0.02, 2.5);
+          p.share3 = clamp(p.share3 * r(p.tF3, m.fg3m), 0, 0.85);
+          p.rw = clamp(p.rw * r(p.tReb, m.reb), 0.005, 3);
+          p.aw = clamp(p.aw * r(p.tAst, m.ast), 0.003, 3);
+        });
+        team.eff2 = clamp(team.eff2 * Math.pow(team.tPts / Math.max(tm, 1), 0.9), 0.7, 1.35);
+        const tA = team.ps.reduce((s, p) => s + p.tAst, 0), mA = team.ps.reduce((s, p) => s + acc[ti][p.pid].ast / n, 0);
+        team.astP = clamp(team.astP * Math.pow(tA / Math.max(mA, 0.5), 0.9), 0.3, 0.95);
+        const tR = team.ps.reduce((s, p) => s + p.tReb, 0), mR = team.ps.reduce((s, p) => s + acc[ti][p.pid].reb / n, 0);
+        team.rebKeep = clamp(team.rebKeep * Math.pow(tR / Math.max(mR, 1), 0.9), 0.5, 1); // the rest are team rebounds
+      });
+    }
+    return teams;
+  }
+
+  // ---------- many games: distributions for the summary ----------
+  function monteCarlo(teams, pace, n, seed) {
+    const stats = ["pts", "reb", "ast", "fg3m", "pra", "min"];
+    const res = teams.map(t => Object.fromEntries(t.ps.map(p => [p.pid, Object.fromEntries(stats.map(s => [s, new Float32Array(n)]))])));
+    const scores = [new Float32Array(n), new Float32Array(n)];
+    let ot = 0;
+    for (let i = 0; i < n; i++) {
+      const g = simGame(teams, { pace, seed: (seed || 7) * 100003 + i });
+      scores[0][i] = g.score[0]; scores[1][i] = g.score[1]; if (g.periods > 4) ot++;
+      g.box.forEach((b, ti) => { for (const pid in b) { const r = res[ti][pid], x = b[pid];
+        r.pts[i] = x.pts; r.reb[i] = x.reb; r.ast[i] = x.ast; r.fg3m[i] = x.fg3m; r.pra[i] = x.pts + x.reb + x.ast; r.min[i] = x.sec / 60; } });
+    }
+    return { res, scores, n, ot: ot / n };
+  }
+
+  const api = { makeTeam, simGame, calibrate, monteCarlo, rng, shortName };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.NBASim = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* Game sim sheet for the board: animated replay of one simulated game + 1,000-game summary.
+ * Depends on the board script (SLATE, S, h, lastName) and NBASim (sim_engine.js).
+ *
+ * The replay is a pure function of game time T: positions, ball, score, feed and box score are
+ * all derived from T, so play, pause, speed changes and scrubbing the game-flow chart are all
+ * interruptible at any instant and never drift out of sync.
+ */
+(function () {
+  "use strict";
+  const SIM = window.NBASim;
+  const COURT_W = 94, COURT_H = 50, RIM_X = 5.25;
+  const SPEEDS = [["1", 4, "1x"], ["2", 8, "2x"], ["4", 16, "4x"], ["8", 40, "8x"]]; // game seconds per real second
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  let sheet, scrim, ui = {}, st = null, lastFocus = null;
+
+  // ---------------- sheet shell ----------------
+  function ensureSheet() {
+    if (sheet) return;
+    scrim = h("div", { class: "sim-scrim", onclick: close });
+    sheet = h("section", { class: "sim-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "sim-title", tabindex: "-1" });
+    ui.title = h("h2", { id: "sim-title" });
+    ui.sub = h("div", { class: "sim-sub" });
+    ui.closeBtn = h("button", { class: "btn sim-close", type: "button", "aria-label": "Close simulation", onclick: close }, "Close");
+    ui.score = h("div", { class: "sim-score n", "aria-live": "off" });
+    ui.canvas = h("canvas", { class: "sim-court", role: "img", "aria-label": "Animated court replay" });
+    ui.play = h("button", { class: "btn sim-ctl primary", type: "button", onclick: togglePlay }, "Pause");
+    ui.restart = h("button", { class: "btn sim-ctl", type: "button", onclick: () => seek(0, true) }, "Restart");
+    ui.speed = h("div", { class: "seg small", role: "group", "aria-label": "Replay speed" });
+    ui.newSim = h("button", { class: "btn sim-ctl", type: "button", onclick: () => newReplay(false) }, "New sim");
+    ui.typical = h("button", { class: "btn sim-ctl", type: "button", onclick: () => newReplay(true) }, "Typical game");
+    ui.worm = h("div", { class: "sim-worm", role: "slider", tabindex: "0", "aria-label": "Game timeline" });
+    ui.kind = h("span", { class: "sim-kind" });
+    ui.camSeg = h("div", { class: "seg small", role: "group", "aria-label": "Camera" }); ui.camSeg.hidden = true;
+    for (const [v, label] of [["broad", "Broadcast"], ["over", "Overhead"]]) ui.camSeg.append(h("button", { class: "btn", type: "button", "data-v": v, onclick: () => setCam(v) }, label));
+    ui.tabs = h("div", { class: "seg small sim-tabs", role: "tablist" });
+    ui.panel = h("div", { class: "sim-panel" });
+    ui.feed = h("ol", { class: "sim-feed" });
+    ui.box = h("div", { class: "sim-box" });
+    ui.sum = h("div", { class: "sim-sum" });
+    ui.parlay = h("div", { class: "sim-parlay" });
+    for (const [v, label] of SPEEDS.map(s => [s[0], s[2]])) ui.speed.append(h("button", { class: "btn", type: "button", "data-v": v, onclick: () => setSpeed(v) }, label));
+    for (const [v, label] of [["feed", "Play by play"], ["box", "Box score"], ["sum", "Sim results"], ["parlay", "Parlay"]])
+      ui.tabs.append(h("button", { class: "btn", type: "button", role: "tab", "data-v": v, onclick: () => setTab(v) }, label));
+    sheet.append(
+      h("header", { class: "sim-head" }, h("div", {}, ui.title, ui.sub), ui.closeBtn),
+      h("div", { class: "sim-grid" },
+        h("div", { class: "sim-stage" }, ui.score, (ui.wrap = h("div", { class: "sim-court-wrap" }, ui.canvas, (ui.playChip = h("div", { class: "sim-play", "aria-live": "off" })))),
+          h("div", { class: "sim-ctls" }, ui.play, ui.restart, ui.speed, ui.camSeg, h("span", { class: "sp" }), ui.kind, ui.typical, ui.newSim),
+          ui.worm),
+        h("div", { class: "sim-side" }, ui.tabs, ui.panel)));
+    document.body.append(scrim, sheet);
+    sheet.addEventListener("keydown", e => {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === " " && e.target === sheet) { e.preventDefault(); togglePlay(); }
+    });
+    new ResizeObserver(() => st && st.replay && draw(0)).observe(ui.canvas);
+    wormEvents();
+    load3D(ui.wrap);
+  }
+
+  function open(game, trigger) {
+    ensureSheet(); lastFocus = trigger || document.activeElement;
+    const ab = Object.keys(game.teams);
+    const scenNote = ab.map(a => { const k = game.game_id + a, cur = S.scen[k] || "base"; return cur === "base" ? null : `${a} without ${game.teams[a].scenario_names[cur]}`; }).filter(Boolean);
+    ui.title.textContent = `${game.away} at ${game.home}`;
+    ui.sub.textContent = (scenNote.length ? "What if: " + scenNote.join(", ") + ". " : "") + "Simulated from our projections, possession by possession.";
+    ui.score.innerHTML = ""; ui.score.append(h("span", { class: "sim-skel" }, "Calibrating the sim to our projections"));
+    ui.feed.innerHTML = ""; ui.box.innerHTML = ""; ui.sum.innerHTML = ""; ui.parlay.innerHTML = "";
+    document.documentElement.classList.add("sim-open");
+    scrim.classList.add("on"); sheet.classList.add("on");
+    setTimeout(() => sheet.focus({ preventScroll: true }), 30);
+    // build the sim after the sheet starts moving so opening feels instant
+    setTimeout(() => {
+      const teams = ab.map(a => { const k = game.game_id + a, cur = S.scen[k] || "base"; return SIM.makeTeam(a, game.teams[a].scenarios[cur]); });
+      SIM.calibrate(teams, game.pace);
+      const mc = SIM.monteCarlo(teams, game.pace, 1000, 11);
+      st = { game, teams, mc, speed: "2", cam: st ? st.cam : "broad", playing: !RM.matches ? true : false, T: 0, tab: st ? st.tab : "feed", seedN: 0 };
+      newReplay(true);
+      setSpeed(st.speed); setTab(st.tab); setCam(st.cam);
+      renderSummary();
+      if (RM.matches) st.playing = true;
+      loop();
+    }, 60);
+  }
+  function close() {
+    if (!sheet || !sheet.classList.contains("on")) return;
+    sheet.classList.remove("on"); scrim.classList.remove("on");
+    document.documentElement.classList.remove("sim-open");
+    if (st) st.playing = false;
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+
+  // ---------------- replay data ----------------
+  function newReplay(typical) {
+    const { teams, game, mc } = st;
+    let seed;
+    if (typical) { // the sim closest to the median margin and total of the 1,000
+      const margins = [], totals = [];
+      for (let i = 0; i < mc.n; i++) { margins.push(mc.scores[1][i] - mc.scores[0][i]); totals.push(mc.scores[1][i] + mc.scores[0][i]); }
+      const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+      const mm = med(margins), mt = med(totals);
+      let best = 1, bd = 1e9;
+      for (let s = 1; s <= 80; s++) { const g = SIM.simGame(teams, { pace: game.pace, seed: 5000 + s }); const d = Math.abs(g.score[1] - g.score[0] - mm) * 2 + Math.abs(g.score[0] + g.score[1] - mt); if (d < bd) { bd = d; best = 5000 + s; } }
+      seed = best; ui.kind.textContent = "Showing a typical game";
+    } else { st.seedN++; seed = 90000 + Math.floor(Math.random() * 1e6); ui.kind.textContent = "Showing random game " + st.seedN; }
+    const g = SIM.simGame(teams, { pace: game.pace, seed, record: true });
+    const names = {}; teams.forEach((t, ti) => t.ps.forEach(p => { names[p.pid + ":" + ti] = p; }));
+    const evs = [];
+    g.poss.forEach((p, pi) => p.ev.forEach(e => evs.push(Object.assign({ pi, off: p.off, q: p.q }, e))));
+    evs.sort((a, b) => a.t - b.t);
+    // running box score per event (index i = state after event i)
+    st.replay = { g, evs, names, end: g.poss[g.poss.length - 1].e, frames: new Map() };
+    st.T = 0; st.evIdx = -2;
+    buildWorm(); seek(0, false); st.playing = true; ui.play.textContent = "Pause";
+  }
+
+  const playerOf = (pid, ti) => st.replay.names[pid + ":" + ti];
+  function teamOfPid(pid, p) { return p.five[0].includes(pid) ? 0 : 1; }
+  function periodEnd(q) { return q <= 4 ? q * 720 : 2880 + (q - 4) * 300; }
+  function clockStr(t, q) { const left = Math.max(0, periodEnd(q) - t); const m = Math.floor(left / 60), s = Math.floor(left % 60); return `${m}:${String(s).padStart(2, "0")}`; }
+  const qLabel = q => q <= 4 ? "Q" + q : (q === 5 ? "OT" : "OT" + (q - 4));
+
+  // ---------------- court geometry ----------------
+  // court feet: x 0..94 (baseline to baseline), y 0..50; z = height. Team 0 (away) attacks the right basket in the first half.
+  function attacksRight(off, q) { const firstHalf = q <= 2 || (q > 4 && q % 2 === 1); return (off === 0) === firstHalf; }
+  function toCourt(right, bx, by) { return right ? { x: COURT_W - RIM_X - bx, y: COURT_H / 2 + by } : { x: RIM_X + bx, y: COURT_H / 2 - by }; }
+  const SLOTS = [{ x: 25, y: 0 }, { x: 19, y: -15 }, { x: 19, y: 15 }, { x: 2.5, y: -21.5 }, { x: 7, y: 11 }];
+  function hash(a, b) { let x = (a * 374761393 + b * 668265263) >>> 0; x = (x ^ (x >>> 13)) * 1274126177 >>> 0; return (x >>> 0) / 4294967296; }
+  // ---------------- play library ----------------
+  // Each possession runs a real set chosen to fit what the sim says happened (who shot, from
+  // where, who assisted): pick and roll, pick and pop, pin-down, drive and kick, isolation,
+  // post-up, dribble handoff or a fast break, out of a varied formation. Every offensive player
+  // gets timed waypoints; defenders track their man a beat late, fight over screens, help on
+  // drives and close out, so all ten are always moving with purpose.
+  const FORMS = {
+    "5-out": [[27, 0], [21, -16], [21, 16], [2.5, -21.5], [2.5, 21.5]],
+    "4-out": [[27, 0], [21, -15], [2.5, -21.5], [21, 15], [5, 8]],
+    "Horns": [[29, 0], [15.5, -6], [15.5, 6], [2.5, -21.5], [2.5, 21.5]],
+    "Spread": [[27, 0], [22, -17], [2.5, -21.5], [2.5, 21.5], [20, 7]],
+  };
+  const PLAY_NAMES = { pnr: "pick and roll", pull: "pick and roll", pop: "pick and pop", pin: "pin-down screen", kick: "drive and kick",
+    iso: "isolation", post: "post-up", dho: "dribble handoff", fast: "fast break", put: "putback" };
+  function rwOf(pid, ti) { return playerOf(pid, ti)?.rw || 0; }
+  function awOf(pid, ti) { return playerOf(pid, ti)?.aw || 0; }
+  function choosePlay(p, pi) {
+    const ti = p.off, five = p.five[ti], R = k => hash(pi, 40 + k);
+    const first = p.ev.find(e => e.k === "shot" || e.k === "ft" || e.k === "tov");
+    const byPass = five.slice().sort((a, b) => awOf(b, ti) - awOf(a, ti));
+    let H = byPass[0];
+    const bigOf = (excl) => five.filter(x => !excl.includes(x)).sort((a, b) => rwOf(b, ti) - rwOf(a, ti))[0];
+    const pickOne = (opts) => opts[Math.floor(R(1) * opts.length)];
+    if (!first) return { kind: "iso", H, B: bigOf([H]), S: H, first: null };
+    if (first.t - p.s < 6.5 && (p.e - p.s) < 10 && first.k === "shot") return { kind: "fast", H: first.a || H, B: bigOf([first.p]), S: first.p, first };
+    if (first.k === "tov") { const kind = pickOne(["pnr", "iso", "kick"]); return { kind, H: first.p, B: bigOf([first.p]), S: first.p, first }; }
+    if (first.k === "ft") return { kind: pickOne(["iso", "pull"]), H: first.p, B: bigOf([first.p]), S: first.p, first };
+    const S = first.p, dist = Math.hypot(first.loc.x, first.loc.y);
+    const sIsBig = S === bigOf([]) || rwOf(S, ti) >= rwOf(bigOf([S]) || S, ti);
+    if (first.a) {
+      H = first.a;
+      if (sIsBig) return { kind: first.three ? "pop" : (dist < 8 ? "pnr" : pickOne(["pnr", "pop"])), H, B: S, S, first };
+      return { kind: first.three ? pickOne(["kick", "pin", "kick"]) : pickOne(["pin", "kick", "dho"]), H, B: bigOf([H, S]), S, first };
+    }
+    if (sIsBig && !first.three) return { kind: "post", H: H === S ? byPass[1] : H, B: S, S, first };
+    if (sIsBig) return { kind: "pop", H: H === S ? byPass[1] : H, B: S, S, first };
+    if (S === H || R(2) < 0.55) return { kind: pickOne(["iso", "pull", "pull"]), H: S, B: bigOf([S]), S, first };
+    return { kind: "dho", H, B: bigOf([H, S]), S, first };
+  }
+  function buildPlay(p, pi) {
+    const ti = p.off, five = p.five[ti], def = p.five[1 - ti];
+    const right = attacksRight(p.off, p.q), rim = toCourt(right, 0, 0);
+    const pl = choosePlay(p, pi), { H, B, S, first } = pl;
+    const side = hash(pi, 51) < 0.5 ? -1 : 1, te = first ? first.t : p.e - 0.5;
+    const tr = Math.min(4.2, (p.e - p.s) * 0.4), setupEnd = p.s + tr;
+    const span = Math.max(1.5, te - setupEnd); // time the set has to develop
+    const at = k => te - Math.min(k, span); // an action k seconds before the shot, never before the set is in place
+    const formName = { pnr: hash(pi, 52) < .5 ? "Spread" : "Horns", pull: hash(pi, 52) < .5 ? "Spread" : "Horns", pop: "Horns", pin: "4-out",
+      kick: "5-out", iso: "5-out", post: "4-out", dho: "Horns", fast: "5-out" }[pl.kind];
+    const form = FORMS[formName].map(([x, y]) => [x, y * side]);
+    const bigSpot = formName === "Horns" ? 1 : (formName === "5-out" ? 3 : 4);
+    const order = [...new Set([H, B].filter(x => x != null && five.includes(x)).concat(five))];
+    const spots = {}; const free = form.map((_, i) => i).filter(i => i !== 0 && i !== bigSpot);
+    order.forEach((pid, i) => { spots[pid] = i === 0 ? form[0] : (pid === B ? form[bigSpot] : form[free.shift()]); });
+    const jit = (pid, k) => (hash(pi, k + pid.length * 7 + pid.charCodeAt(0)) - .5) * 3;
+    const paths = {};
+    for (const pid of five) { const s = spots[pid]; paths[pid] = [[setupEnd, s[0] + jit(pid, 1), s[1] + jit(pid, 2)]]; }
+    const add = (pid, t, x, y) => { if (pid != null && paths[pid]) paths[pid].push([Math.max(setupEnd, t), x, y]); };
+    const shotXY = first && first.loc ? [first.loc.x, first.loc.y] : [4, 0];
+    const ballHolds = []; // extra passes the set needs before the shot
+    const defMods = []; // {pid, t0, t1, kind}
+    const hDef = def[order.indexOf(H)], sDef = def[order.indexOf(S)];
+    switch (pl.kind) {
+      case "pnr": case "pull": case "pop": {
+        const sx = form[0][0] - 2.5, sy = form[0][1] + side * 3.5; // screen on the handler's man
+        add(B, at(4.6), sx, sy); add(B, at(3.2), sx, sy);
+        add(H, at(3.4), form[0][0] + 1, form[0][1] - side * 2); // set up the screen
+        add(H, at(2.2), 20, side * 9); add(H, at(1.2), 16.5, side * 12);
+        if (pl.kind === "pnr") { add(B, at(1.6), 9, side * 3); add(B, te - 0.3, shotXY[0], shotXY[1]); }
+        else if (pl.kind === "pop") { add(B, at(1.6), shotXY[0] + 2, shotXY[1] * 0.8); add(B, te - 0.3, shotXY[0], shotXY[1]); }
+        else { add(B, at(1.5), 8, side * 2.5); add(H, te - 0.3, shotXY[0], shotXY[1]); } // pull-up: big rolls as a decoy
+        defMods.push({ pid: hDef, t0: at(3.3), t1: at(2.0), kind: "over", side });
+        break; }
+      case "pin": {
+        add(S, at(4.8), 5, side * 7.5); add(B, at(4.0), 9.5, side * 11);
+        add(S, at(2.2), 11, side * 13); add(S, te - 0.35, shotXY[0], shotXY[1]);
+        add(H, at(1.4), 25, side * 4);
+        break; }
+      case "kick": {
+        add(H, at(3.2), form[0][0], form[0][1]); add(H, at(1.6), 9, -side * 3); add(H, te - 0.6, 7, -side * 2);
+        add(S, at(2.0), shotXY[0] * 0.85 + 1, shotXY[1] * 0.92); add(S, te - 0.3, shotXY[0], shotXY[1]);
+        defMods.push({ pid: sDef, t0: at(1.8), t1: te - 0.8, kind: "help" });
+        break; }
+      case "iso": {
+        for (const pid of five) if (pid !== H) { const s = spots[pid]; add(pid, at(3.6), s[0] * 1.04, s[1] * 1.08); }
+        add(H, at(3.4), 28, side * 2); add(H, at(2.3), 25, side * 7); add(H, at(1.4), 24, -side * 3);
+        add(H, te - 0.3, shotXY[0], shotXY[1]);
+        break; }
+      case "post": {
+        add(B, at(4.4), 7, side * 8.5); add(B, at(2.0), 5.5, side * 6.5); add(B, te - 0.3, shotXY[0], shotXY[1]);
+        add(H, at(3.4), 22, side * 13);
+        ballHolds.push({ t: at(3.0), pid: H }, { t: at(2.6), pid: B, pass: true });
+        break; }
+      case "dho": {
+        add(B, at(4.2), 21, side * 9); add(S, at(3.0), 24, side * 15); add(S, at(2.4), 21.5, side * 10);
+        add(S, te - 0.3, shotXY[0], shotXY[1]); add(B, at(1.6), 10, side * 4);
+        ballHolds.push({ t: at(3.6), pid: B, pass: true }, { t: at(2.4), pid: S, pass: true });
+        break; }
+      case "fast": {
+        for (const pid of five) paths[pid] = [[p.s + 0.4, 34 + jit(pid, 3) * 2, jit(pid, 4) * 5]];
+        add(S, te - 0.3, shotXY[0], shotXY[1]);
+        five.filter(x => x !== S).forEach((pid, i) => add(pid, te - 0.2, [18, 22, 26, 30][i] || 24, [-14, 14, -6, 6][i] || 0));
+        break; }
+    }
+    for (const pid in paths) paths[pid].sort((a, b) => a[0] - b[0]);
+    const laneY = [-19, -9.5, 0, 9.5, 19], lanes = {};
+    five.slice().sort((a, b) => paths[a][0][2] - paths[b][0][2]).forEach((pid, i) => { lanes[pid] = laneY[i]; });
+    const guard = {}; order.forEach((pid, i) => { if (def[i] != null) guard[def[i]] = pid; });
+    return { kind: pl.kind, name: PLAY_NAMES[pl.kind], form: formName, right, rim, paths, lanes, guard, handler: H, ballHolds, defMods, fast: pl.kind === "fast" };
+  }
+  function framesFor(pi) {
+    let f = st.replay.frames.get(pi); if (f) return f;
+    const p = st.replay.g.poss[pi], sl = buildPlay(p, pi), rim = sl.rim, ftSpot = toCourt(sl.right, 15, 0);
+    const ball = [{ t: p.s, pid: sl.handler }].concat(sl.ballHolds), moves = [], jumps = [];
+    let shotN = 0;
+    for (const e of p.ev) {
+      if (e.k === "shot") {
+        shotN++;
+        const atp = toCourt(sl.right, e.loc.x, e.loc.y);
+        if (shotN > 1) moves.push({ pid: e.p, t0: e.t - 1.6, t1: e.t - 0.3, to: atp }); // putback / second chance
+        if (e.a && shotN === 1) { ball.push({ t: e.t - 1.25, pid: e.a }); ball.push({ t: e.t - 0.75, pid: e.p, pass: true }); }
+        else if (e.a) ball.push({ t: e.t - 0.75, pid: e.p, pass: true });
+        else ball.push({ t: e.t - 0.75, pid: e.p, pass: true });
+        jumps.push({ pid: e.p, t: e.t, three: e.three });
+        ball.push({ t: e.t, pid: e.p, hand: true });
+        ball.push({ t: e.t + (e.three ? 1.05 : 0.85), at: rim, shot: e, z: 10 });
+        if (e.made) ball.push({ t: e.t + (e.three ? 1.45 : 1.25), at: rim, z: 0.4, drop: true });
+        else ball.push({ t: e.t + (e.three ? 1.4 : 1.2), at: { x: rim.x + (sl.right ? -3 : 3) * (0.5 + hash(pi, 8)), y: rim.y + (hash(pi, 7) - .5) * 6 }, z: 7, carom: true });
+      } else if (e.k === "ft") {
+        moves.push({ pid: e.p, t0: e.t - 3.2, t1: e.t - 2.0, to: ftSpot });
+        ball.push({ t: e.t - 2.0, pid: e.p, pass: true }); ball.push({ t: e.t - 1.7, pid: e.p, hand: true }); ball.push({ t: e.t - 0.9, at: rim, shot: e, ft: 1, z: 10 });
+        ball.push({ t: e.t - 0.45, pid: e.p, pass: true }); ball.push({ t: e.t - 0.25, pid: e.p, hand: true }); ball.push({ t: e.t + 0.55, at: rim, shot: e, ft: 2, z: 10 });
+        if (e.made >= 1) ball.push({ t: e.t + 0.85, at: rim, z: 0.4, drop: true });
+      } else if (e.k === "reb") {
+        moves.push({ pid: e.p, t0: e.t - 1.3, t1: e.t, to: toCourt(sl.right, 4 + hash(pi, 3) * 4, (hash(pi, 4) - .5) * 10) });
+        ball.push({ t: e.t, pid: e.p, pass: true });
+        jumps.push({ pid: e.p, t: e.t - 0.1, reb: true });
+      } else if (e.k === "tov") {
+        ball.push({ t: e.t, pid: e.d, pass: true, tov: true });
+      }
+    }
+    ball.sort((a, b) => a.t - b.t);
+    f = { p, sl, ball, moves, jumps, rim }; st.replay.frames.set(pi, f); return f;
+  }
+  const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u); // smoothstep: no overshoot, soft both ends
+  function wander(pid, T, amp) {
+    const a = hash(pid.length * 31 + pid.charCodeAt(pid.length - 1), 2) * 6.283, b = hash(pid.charCodeAt(0), pid.length) * 6.283;
+    return { x: (Math.sin(T * 0.55 + a) + 0.5 * Math.sin(T * 1.3 + b)) * amp, y: (Math.cos(T * 0.42 + b) + 0.5 * Math.sin(T * 1.1 + a)) * amp };
+  }
+  function pathAt(path, T) { // smooth through timed waypoints (basket coords)
+    if (T <= path[0][0]) return { x: path[0][1], y: path[0][2] };
+    for (let i = 0; i + 1 < path.length; i++) { const a = path[i], b = path[i + 1];
+      if (T <= b[0]) { const k = ease((T - a[0]) / Math.max(0.05, b[0] - a[0])); return { x: a[1] + (b[1] - a[1]) * k, y: a[2] + (b[2] - a[2]) * k }; } }
+    const l = path[path.length - 1]; return { x: l[1], y: l[2] };
+  }
+  function offTarget(pid, pi, T, noTr) {
+    const f = framesFor(pi), p = f.p, path = f.sl.paths[pid]; if (!path) return null;
+    const b = pathAt(path, T), c = toCourt(f.sl.right, b.x, b.y);
+    const w = wander(pid, T, 0.7); let pos = { x: c.x + w.x, y: c.y + w.y };
+    const tr = f.sl.fast ? 1.2 : Math.min(4.6, (p.e - p.s) * 0.42), u = (T - p.s) / tr;
+    if (!noTr && u < 1 && pi > 0) { // run the floor in lanes, then flow into the set
+      const prev = endPos(pid, pi - 1);
+      if (prev) {
+        const lane = toCourt(f.sl.right, 34, f.sl.lanes[pid] || 0);
+        if (f.sl.fast || u >= 0.55) { const k = ease(f.sl.fast ? u : (u - 0.55) / 0.45), from = f.sl.fast ? prev : lane; pos = { x: from.x + (pos.x - from.x) * k, y: from.y + (pos.y - from.y) * k }; }
+        else { const k = ease(u / 0.55); pos = { x: prev.x + (lane.x - prev.x) * k, y: prev.y + (lane.y - prev.y) * k }; }
+      }
+    }
+    for (const m of f.moves) if (m.pid === pid && T > m.t0) { const k = ease((T - m.t0) / (m.t1 - m.t0)); pos = { x: pos.x + (m.to.x - pos.x) * k, y: pos.y + (m.to.y - pos.y) * k }; }
+    return pos;
+  }
+  function target(pid, pi, T, noTr) {
+    const f = framesFor(pi), man = f.sl.guard[pid];
+    if (man != null) { // defender: a beat behind his man, between him and the rim
+      const o = offTarget(man, pi, T - 0.35, noTr); if (!o) return null;
+      const dx = f.rim.x - o.x, dy = f.rim.y - o.y, L = Math.hypot(dx, dy) || 1, k = Math.min(4.6, L * 0.55);
+      const mid = { x: COURT_W / 2, y: COURT_H / 2 }, side = (o.y - mid.y) > 0 ? -1 : 1; // shade toward the middle of the floor
+      let d = { x: o.x + dx / L * k, y: o.y + dy / L * k + 1.4 * side };
+      for (const m of f.sl.defMods) if (m.pid === pid && T > m.t0 - 0.4 && T < m.t1 + 0.6) {
+        const u = Math.sin(Math.PI * Math.max(0, Math.min(1, (T - m.t0 + 0.4) / (m.t1 - m.t0 + 1.0))));
+        if (m.kind === "over") { d.x += (-dy / L) * 2.8 * m.side * u; d.y += (dx / L) * 2.8 * m.side * u; } // fight over the screen
+        if (m.kind === "help") { const lane = toCourt(f.sl.right, 9, 0); d.x += (lane.x - d.x) * 0.75 * u; d.y += (lane.y - d.y) * 0.75 * u; } // help, then close out
+      }
+      for (const m of f.moves) if (m.pid === pid && T > m.t0) { const q = ease((T - m.t0) / (m.t1 - m.t0)); d.x += (m.to.x - d.x) * q; d.y += (m.to.y - d.y) * q; }
+      return d;
+    }
+    return offTarget(pid, pi, T, noTr);
+  }
+  function endPos(pid, pi) { const f = framesFor(pi), p = f.p; return target(pid, pi, p.e - 0.01, true) || null; }
+  function jumpZ(pid, pi, T) {
+    for (const j of framesFor(pi).jumps) if (j.pid === pid) { const u = (T - (j.t - 0.35)) / 0.7; if (u > 0 && u < 1) return Math.sin(Math.PI * u) * (j.reb ? 2.6 : j.three ? 1.8 : 2.4); }
+    return 0;
+  }
+  // ball: held (dribbling), passed (low arc), shot (high arc to a 10 ft rim), caroms and drops
+  function ballAt(pi, T, disp, realT) {
+    const f = framesFor(pi), b = f.ball;
+    const where = k => { if (k.pid != null) { const q = disp[k.pid] || target(k.pid, pi, T) || f.rim; return { x: q.x, y: q.y, z: null }; } return { x: k.at.x, y: k.at.y, z: k.z }; };
+    let i = 0; while (i + 1 < b.length && b[i + 1].t <= T) i++;
+    const a = b[i], n = b[i + 1], pa = where(a);
+    const heldZ = pid => 4.2 + jumpZ(pid, pi, T) * 1.2;
+    if (!n) { const z = pa.z != null ? pa.z : dribble(realT); return { x: pa.x, y: pa.y, z }; }
+    const pn = where(n), u = Math.max(0, Math.min(1, (T - a.t) / Math.max(0.05, n.t - a.t)));
+    if (n.shot) { // release from the hand, arc to the rim
+      const z0 = heldZ(a.pid), apex = n.ft ? 4 : (n.shot.three ? 8 : 6.5);
+      return { x: pa.x + (pn.x - pa.x) * u, y: pa.y + (pn.y - pa.y) * u, z: z0 + (10 - z0) * u + Math.sin(Math.PI * u) * apex, flight: true };
+    }
+    if (n.drop) return { x: pn.x, y: pn.y, z: 10 - 9.6 * u * u };
+    if (n.carom) return { x: pa.x + (pn.x - pa.x) * u, y: pa.y + (pn.y - pa.y) * u, z: 10 + Math.sin(Math.PI * u) * 2.5 - 3 * u };
+    if (n.pass) { // pass or loose ball to a player: quick, low arc
+      const z0 = pa.z != null ? pa.z : 4, z1 = 4;
+      if (u <= 0 || T < a.t) return { x: pa.x, y: pa.y, z: z0 };
+      const lead = Math.min(1, (n.t - a.t) > 1.2 ? (T - (n.t - 0.6)) / 0.6 : u); // hold, then throw over the last 0.6s
+      if (lead <= 0) return { x: pa.x, y: pa.y, z: pa.z != null ? pa.z : dribble(realT) };
+      return { x: pa.x + (pn.x - pa.x) * lead, y: pa.y + (pn.y - pa.y) * lead, z: z0 + (z1 - z0) * lead + Math.sin(Math.PI * lead) * 1.8 };
+    }
+    if (n.hand) return { x: pn.x, y: pn.y, z: heldZ(n.pid) };
+    return { x: pa.x, y: pa.y, z: pa.z != null ? pa.z : dribble(realT) };
+  }
+  function dribble(realT) { return 0.4 + Math.abs(Math.sin(realT * 7.5)) * 2.8; }
+
+  // ---------------- scene: one frame of state for any renderer ----------------
+  function buildScene(dtReal) {
+    const T = st.T, pi = possAt(T), f = framesFor(pi), p = f.p, realT = performance.now() / 1000;
+    const disp = st.disp || (st.disp = {});
+    const snap = st.snap || RM.matches; st.snap = false;
+    const speed = SPEEDS.find(s => s[0] === st.speed)[1];
+    // critically damped spring per player: smooth, no overshoot, carries velocity, can be re-targeted at any instant
+    const omega = 9 * Math.max(1, Math.sqrt(speed / 8));
+    const seen = new Set(), players = [];
+    for (const ti of [0, 1]) for (const pid of p.five[ti]) {
+      const tg = target(pid, pi, T); if (!tg) continue; seen.add(pid);
+      let d = disp[pid];
+      if (!d || snap) d = disp[pid] = { x: tg.x, y: tg.y, vx: 0, vy: 0 };
+      else {
+        const h = Math.min(dtReal, 0.05);
+        for (const ax of ["x", "y"]) { const v = ax === "x" ? "vx" : "vy"; const acc = -2 * omega * d[v] - omega * omega * (d[ax] - tg[ax]); d[v] += acc * h; d[ax] += d[v] * h; }
+      }
+      const pl = playerOf(pid, ti);
+      players.push({ pid, ti, x: d.x, y: d.y, z: jumpZ(pid, pi, T), short: pl ? pl.short : "Bench", vx: d.vx, vy: d.vy });
+    }
+    for (const k of Object.keys(disp)) if (!seen.has(k)) delete disp[k]; // subbed out
+    const ball = ballAt(pi, T, disp, realT);
+    // made-shot moment for net / ripple
+    let made = null, shotTxt = null;
+    for (const k of f.ball) {
+      if (k.shot && (k.ft ? k.shot.made >= k.ft : k.shot.made) && T >= k.t && T < k.t + 0.8) made = { x: f.rim.x, y: f.rim.y, u: (T - k.t) / 0.8 };
+      if (k.shot && !k.ft && T >= k.t - 1 && T < k.t + 1.3) shotTxt = { txt: k.shot.made ? `+${k.shot.three ? 3 : 2}` : "Miss", made: k.shot.made, x: f.rim.x + (f.sl.right ? -7 : 7), y: f.rim.y - 7 };
+    }
+    return { players, ball, made, shotTxt, right: f.sl.right, rim: f.rim, offense: p.off, play: f.sl.name, form: f.sl.form, pi };
+  }
+
+  // ---------------- playback ----------------
+  let loopToken = 0;
+  function loop() {
+    const my = ++loopToken; let last = performance.now();
+    const step = now => {
+      if (my !== loopToken || !st || !sheet.classList.contains("on")) return;
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (st.playing) {
+        st.T = Math.min(st.replay.end, st.T + dt * SPEEDS.find(s => s[0] === st.speed)[1]);
+        if (st.T >= st.replay.end) { st.playing = false; ui.play.textContent = "Replay"; }
+      }
+      draw(dt); syncText(); requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function togglePlay() { if (!st) return; if (st.T >= st.replay.end) seek(0, false); st.playing = !st.playing; ui.play.textContent = st.playing ? "Pause" : "Play"; }
+  function setCam(v) { st.cam = v; ui.camSeg.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); }
+  function setSpeed(v) { st.speed = v; ui.speed.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); }
+  function setTab(v) { st.tab = v; ui.tabs.querySelectorAll("[data-v]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.v === v)); b.setAttribute("aria-selected", String(b.dataset.v === v)); });
+    ui.panel.innerHTML = ""; ui.panel.append(v === "feed" ? ui.feed : v === "box" ? ui.box : v === "sum" ? ui.sum : ui.parlay); if (v === "parlay") renderParlay(); st.evIdx = -2; syncText(); }
+  function seek(T) { st.T = Math.max(0, Math.min(st.replay.end, T)); st.snap = true; st.evIdx = -2; draw(0); syncText(); }
+
+  // ---------------- drawing: 3D (three.js) when available, flat canvas otherwise ----------------
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function draw(dt) {
+    if (!st || !st.replay) return;
+    const scene = buildScene(dt || 0);
+    if (ui._playPi !== scene.pi) { ui._playPi = scene.pi; const ab = scene.offense === 0 ? st.game.away : st.game.home;
+      ui.playChip.textContent = `${ab} ball: ${scene.play}, ${scene.form} set`; ui.playChip.className = "sim-play " + (scene.offense === 1 ? "home" : "away"); }
+    if (ui.r3 && ui.r3.ok) { ui.canvas.hidden = true; ui.r3.render(scene, dt || 0, st.cam); }
+    else { ui.canvas.hidden = false; draw2D(scene); }
+  }
+  function courtLines(c, ink, rule, lw) { // shared by the 2D view and the 3D floor texture
+    c.strokeStyle = rule; c.lineWidth = lw;
+    c.strokeRect(lw / 2, lw / 2, COURT_W - lw, COURT_H - lw);
+    c.beginPath(); c.moveTo(COURT_W / 2, 0); c.lineTo(COURT_W / 2, COURT_H); c.stroke();
+    c.beginPath(); c.arc(COURT_W / 2, COURT_H / 2, 6, 0, Math.PI * 2); c.stroke();
+    for (const right of [false, true]) {
+      const bx = right ? COURT_W - RIM_X : RIM_X, dir = right ? -1 : 1, base = right ? COURT_W : 0;
+      c.strokeRect(right ? COURT_W - 19 : 0, COURT_H / 2 - 8, 19, 16);
+      c.beginPath(); c.arc(base + dir * 19, COURT_H / 2, 6, -Math.PI / 2, Math.PI / 2, right); c.stroke();
+      c.beginPath(); c.moveTo(base, 3); c.lineTo(base + dir * 14.2, 3); c.moveTo(base, COURT_H - 3); c.lineTo(base + dir * 14.2, COURT_H - 3); c.stroke();
+      const a = Math.asin(22 / 23.75);
+      c.beginPath(); if (right) c.arc(bx, COURT_H / 2, 23.75, Math.PI - a, Math.PI + a); else c.arc(bx, COURT_H / 2, 23.75, -a, a); c.stroke();
+    }
+  }
+  function draw2D(sc) {
+    const cv = ui.canvas, W = cv.clientWidth; if (!W) return;
+    const H = W * COURT_H / COURT_W, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px"; }
+    const c = cv.getContext("2d"), s = W / COURT_W;
+    c.setTransform(dpr * s, 0, 0, dpr * s, 0, 0);
+    const ink = css("--ink"), floor = css("--sheet-2"), cob = css("--cobalt"), paper = css("--paper"), rule = css("--rule-2");
+    c.fillStyle = floor; c.fillRect(0, 0, COURT_W, COURT_H);
+    courtLines(c, ink, rule, 0.18);
+    for (const right of [false, true]) { const bx = right ? COURT_W - RIM_X : RIM_X; c.beginPath(); c.arc(bx, COURT_H / 2, 0.75, 0, Math.PI * 2); c.strokeStyle = ink; c.lineWidth = 0.22; c.stroke(); }
+    if (sc.made) { const u = sc.made.u; c.beginPath(); c.arc(sc.made.x, sc.made.y, 0.9 + u * 3.5, 0, Math.PI * 2); c.strokeStyle = cob; c.globalAlpha = 1 - u; c.lineWidth = 0.35; c.stroke(); c.globalAlpha = 1; }
+    const label = W >= 560;
+    for (const p of sc.players) {
+      const r = 1.45 * (1 + p.z * 0.05);
+      c.beginPath(); c.arc(p.x, p.y, r, 0, Math.PI * 2); c.fillStyle = p.ti === 1 ? cob : ink; c.fill(); c.lineWidth = 0.25; c.strokeStyle = floor; c.stroke();
+      c.fillStyle = p.ti === 1 ? css("--cobalt-ink") : paper; c.font = `700 1.35px ${css("--num") || "sans-serif"}`; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(p.short.slice(0, 2).toUpperCase(), p.x, p.y + 0.05);
+      if (label) { c.fillStyle = ink; c.globalAlpha = 0.75; c.font = `600 1.25px ${css("--text") || "sans-serif"}`; c.fillText(p.short, p.x, p.y + 2.55); c.globalAlpha = 1; }
+    }
+    const b = sc.ball, hz = Math.max(0, b.z - 4) / 10;
+    c.beginPath(); c.ellipse(b.x + 0.3, b.y + 0.3, 0.55, 0.32, 0, 0, Math.PI * 2); c.fillStyle = ink; c.globalAlpha = 0.18; c.fill(); c.globalAlpha = 1;
+    c.beginPath(); c.arc(b.x, b.y - hz * 2, 0.72 * (1 + hz * 0.9), 0, Math.PI * 2); c.fillStyle = "#E0782F"; c.fill(); c.lineWidth = 0.22; c.strokeStyle = ink; c.stroke();
+    if (sc.shotTxt) { c.font = `700 2.4px ${css("--num")}`; c.textAlign = "center"; c.fillStyle = sc.shotTxt.made ? cob : css("--ink-3"); c.fillText(sc.shotTxt.txt, sc.shotTxt.x, sc.shotTxt.y); }
+  }
+  function possAt(T) { const P = st.replay.g.poss; let lo = 0, hi = P.length - 1; if (T < P[0].s) return 0;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (P[m].s <= T) lo = m; else hi = m - 1; } return lo; }
+
+  // ---------------- three.js renderer ----------------
+  const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js";
+  function load3D(wrap) {
+    if (ui.r3 || RM.matches) return; // reduced motion keeps the calm flat view
+    ui.r3 = { ok: false };
+    import(THREE_URL).then(THREE => { try { ui.r3 = make3D(THREE, wrap); ui.camSeg.hidden = false; } catch (e) { console.warn("3D view unavailable", e); ui.r3 = { ok: false }; } })
+      .catch(() => { ui.r3 = { ok: false }; });
+  }
+  function make3D(THREE, wrap) {
+    const X = x => x - COURT_W / 2, Z = y => y - COURT_H / 2; // court feet -> world (Y up)
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.domElement.className = "sim-3d"; renderer.domElement.setAttribute("role", "img"); renderer.domElement.setAttribute("aria-label", "3D court replay");
+    wrap.append(renderer.domElement);
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(34, 16 / 9, 1, 600);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.15); scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-20, 70, 30); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 1024); Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 35, bottom: -35, near: 10, far: 160 }); sun.shadow.bias = -0.0005; sun.shadow.radius = 4;
+    scene.add(sun);
+
+    // floor: maple planks + court lines drawn into a texture with the same code as the 2D view
+    const tex = document.createElement("canvas"); tex.width = 2048; tex.height = Math.round(2048 * COURT_H / COURT_W);
+    const floorTex = new THREE.CanvasTexture(tex); floorTex.colorSpace = THREE.SRGBColorSpace; floorTex.anisotropy = 8;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(COURT_W, COURT_H), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.55, metalness: 0 }));
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    const apron = new THREE.Mesh(new THREE.PlaneGeometry(COURT_W + 40, COURT_H + 40), new THREE.MeshStandardMaterial({ roughness: 0.9 }));
+    apron.rotation.x = -Math.PI / 2; apron.position.y = -0.02; apron.receiveShadow = true; scene.add(apron);
+
+    // hoops
+    const hoopMat = new THREE.MeshStandardMaterial({ color: 0xd9542b, roughness: 0.4, metalness: 0.3, emissive: 0x000000 });
+    const boardMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.1 });
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.6 });
+    const netMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.75 });
+    const hoops = [false, true].map(right => {
+      const g = new THREE.Group(), dir = right ? -1 : 1, rx = X(right ? COURT_W - RIM_X : RIM_X);
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.5, 6), boardMat); board.position.set(X(right ? COURT_W - 4 : 4), 11.5, 0); g.add(board);
+      const pole = new THREE.Mesh(new THREE.BoxGeometry(0.6, 13, 0.6), poleMat); pole.position.set(X(right ? COURT_W + 2.5 : -2.5), 6.5, 0); pole.castShadow = true; g.add(pole);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.4, 0.4), poleMat); arm.position.set(X(right ? COURT_W - 0.75 : 0.75), 12.6, 0); g.add(arm);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.06, 8, 32), hoopMat.clone()); rim.rotation.x = Math.PI / 2; rim.position.set(rx, 10, 0); g.add(rim);
+      const net = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.45, 1.5, 12, 3, true), netMat); net.position.set(rx, 9.25, 0); g.add(net);
+      scene.add(g); return { rim, net, rx, dir };
+    });
+
+    // players: capsule body + head, team colour, name tag sprite
+    const bodyGeo = new THREE.CapsuleGeometry(0.95, 3.1, 6, 14), headGeo = new THREE.SphereGeometry(0.55, 18, 14);
+    const mats = [0, 1].map(() => ({ body: new THREE.MeshStandardMaterial({ roughness: 0.55 }), head: new THREE.MeshStandardMaterial({ roughness: 0.6 }) }));
+    const pool = new Map();
+    function tagTexture(text, ti) {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 64; const g = c.getContext("2d");
+      g.font = "700 34px " + (css("--num") || "sans-serif"); const w = Math.min(240, g.measureText(text).width + 28);
+      g.fillStyle = ti === 1 ? css("--cobalt") : css("--ink"); roundRect(g, (256 - w) / 2, 8, w, 48, 10); g.fill();
+      g.fillStyle = ti === 1 ? css("--cobalt-ink") : css("--paper"); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 128, 33);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    function figure(p) {
+      const key = p.pid + ":" + p.ti; let f = pool.get(key); if (f) return f;
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(bodyGeo, mats[p.ti].body); body.position.y = 2.5; body.castShadow = true; g.add(body);
+      const head = new THREE.Mesh(headGeo, mats[p.ti].head); head.position.y = 5.15; head.castShadow = true; g.add(head);
+      const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTexture(p.short, p.ti), depthTest: false, transparent: true })); tag.scale.set(6, 1.5, 1); tag.position.y = 7.1; tag.renderOrder = 10; g.add(tag);
+      scene.add(g); f = { g, body, tag, seen: 0 }; pool.set(key, f); return f;
+    }
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 18), new THREE.MeshStandardMaterial({ color: 0xe0702c, roughness: 0.6, emissive: 0x3a1500 }));
+    ball.castShadow = true; scene.add(ball);
+    const trail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 24 }, () => new THREE.Vector3())), new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 }));
+    scene.add(trail); const trailPts = [];
+
+    let themeKey = "";
+    function applyTheme() {
+      const k = css("--paper") + css("--cobalt") + css("--ink"); if (k === themeKey) return; themeKey = k;
+      const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+      scene.background = new THREE.Color(css("--paper"));
+      scene.fog = new THREE.Fog(new THREE.Color(css("--paper")), 140, 260);
+      apron.material.color = new THREE.Color(dark ? "#1b1f25" : "#d9dcd8");
+      mats[0].body.color = new THREE.Color(css("--ink")); mats[0].head.color = new THREE.Color(dark ? "#d4d7dc" : "#3a4048");
+      mats[1].body.color = new THREE.Color(css("--cobalt")); mats[1].head.color = new THREE.Color(dark ? "#c9d4ff" : "#2a4fb8");
+      trail.material.color = new THREE.Color(css("--cobalt"));
+      hemi.intensity = dark ? 0.8 : 1.15;
+      // floor texture
+      const g = tex.getContext("2d"), s = tex.width / COURT_W; g.setTransform(1, 0, 0, 1, 0, 0);
+      const base = dark ? [128, 98, 70] : [222, 190, 146];
+      for (let i = 0; i < tex.height; i += 7) { const v = (hash(i, 3) - .5) * 22; g.fillStyle = `rgb(${base[0] + v},${base[1] + v * .8},${base[2] + v * .6})`; g.fillRect(0, i, tex.width, 7); }
+      g.setTransform(s, 0, 0, s, 0, 0);
+      g.fillStyle = dark ? "rgba(40,70,160,.35)" : "rgba(30,79,214,.16)"; g.fillRect(0, COURT_H / 2 - 8, 19, 16); g.fillRect(COURT_W - 19, COURT_H / 2 - 8, 19, 16);
+      courtLines(g, "#fff", dark ? "rgba(255,255,255,.75)" : "rgba(255,255,255,.95)", 0.22);
+      floorTex.needsUpdate = true;
+      for (const f of pool.values()) { scene.remove(f.g); } pool.clear(); // re-tag in new colours
+    }
+
+    const camPos = new THREE.Vector3(0, 38, 62), camLook = new THREE.Vector3(0, 2, 0);
+    function resize() { const w = wrap.clientWidth, h = Math.round(w * 9 / 16); renderer.setSize(w, h, false); renderer.domElement.style.width = "100%"; renderer.domElement.style.height = h + "px"; cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    new ResizeObserver(resize).observe(wrap); resize();
+
+    let frame = 0;
+    function render(sc, dt, mode) {
+      applyTheme(); frame++;
+      for (const f of pool.values()) f.seen = 0;
+      for (const p of sc.players) {
+        const f = figure(p); f.seen = 1;
+        f.g.position.set(X(p.x), p.z, Z(p.y));
+        const sp = Math.hypot(p.vx, p.vy); // lean into the run, face where he is going
+        if (sp > 0.6) f.g.rotation.y = Math.atan2(-p.vx, -p.vy);
+        f.body.rotation.x = Math.min(0.08, sp * 0.006);
+        f.g.visible = true;
+      }
+      for (const [k, f] of pool) if (!f.seen) { f.g.visible = false; }
+      const b = sc.ball; ball.position.set(X(b.x), Math.max(0.62, b.z), Z(b.y));
+      ball.rotation.x += dt * 8; ball.rotation.z += dt * 5;
+      trailPts.push(ball.position.clone()); if (trailPts.length > 24) trailPts.shift();
+      trail.visible = !!b.flight;
+      if (b.flight) trail.geometry.setFromPoints(trailPts.length > 1 ? trailPts : [ball.position, ball.position]);
+      // made shot: rim glows, net snaps
+      for (const hp of hoops) { hp.rim.material.emissive.setHex(0x000000); hp.net.scale.set(1, 1, 1); }
+      if (sc.made) {
+        const hp = hoops[sc.made.x > COURT_W / 2 ? 1 : 0], u = sc.made.u;
+        hp.rim.material.emissive = new THREE.Color(css("--cobalt")).multiplyScalar(1 - u);
+        const k = 1 + Math.sin(u * Math.PI * 3) * 0.18 * (1 - u); hp.net.scale.set(1 / k, k * 1.15, 1 / k);
+      }
+      // camera: broadcast follows the ball along the sideline; overhead shows the whole floor
+      if (mode === "over") { camPos.lerp(new THREE.Vector3(0, 104, 10), 0.08); camLook.lerp(new THREE.Vector3(0, 0, 0), 0.08); }
+      else {
+        const fx = Math.max(-24, Math.min(24, X(b.x) * 0.72));
+        const want = new THREE.Vector3(fx * 0.9, 28, 66), look = new THREE.Vector3(fx, 2, Z(b.y) * 0.2 - 2);
+        const k = 1 - Math.pow(0.0025, Math.min(dt, 0.05)); camPos.lerp(want, k); camLook.lerp(look, k);
+      }
+      cam.position.copy(camPos); cam.lookAt(camLook);
+      renderer.render(scene, cam);
+    }
+    return { ok: true, render };
+  }
+
+  // ---------------- text: scoreboard, feed, box ----------------
+  function evIndexAt(T) { const E = st.replay.evs; let lo = -1, hi = E.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (E[m].t <= T) lo = m; else hi = m - 1; } return lo; }
+  function syncText() {
+    if (!st || !st.replay) return;
+    const idx = evIndexAt(st.T), pi = possAt(st.T), P = st.replay.g.poss[pi];
+    const sc = idx >= 0 ? scoreAfter(idx) : [0, 0], q = P ? P.q : 1;
+    const clock = `${qLabel(q)} ${clockStr(st.T, q)}`;
+    if (ui._clock !== clock || idx !== st.evIdx) {
+      ui.score.innerHTML = "";
+      ui.score.append(h("div", { class: "t" }, h("span", { class: "ab" }, st.game.away), h("span", { class: "pts" }, String(sc[0]))),
+        h("div", { class: "clk" }, clock), h("div", { class: "t home" }, h("span", { class: "pts" }, String(sc[1])), h("span", { class: "ab" }, st.game.home)));
+      ui._clock = clock;
+      wormHead();
+    }
+    if (idx === st.evIdx) return;
+    st.evIdx = idx;
+    if (st.tab === "feed") renderFeed(idx); else if (st.tab === "box") renderBox(idx);
+  }
+  function scoreAfter(idx) { const E = st.replay.evs; for (let i = idx; i >= 0; i--) if (E[i].sc) return E[i].sc; return [0, 0]; }
+  function nm(pid, ti) { const p = playerOf(pid, ti); return p ? p.short : "Bench"; }
+  function describe(e) {
+    const ti = e.off, d = 1 - e.off;
+    const fr = framesFor(e.pi), firstShot = fr.p.ev.find(x => x.k === "shot"), via = firstShot === undefined || firstShot.t !== e.t || fr.sl.kind === "fast" ? (fr.sl.kind === "fast" && firstShot && firstShot.t === e.t ? " on the break" : "") : ` off the ${fr.sl.name}`;
+    if (e.k === "shot") return `${nm(e.p, ti)} ${e.made ? "makes" : "misses"} ${e.three ? "a 3" : (Math.hypot(e.loc.x, e.loc.y) < 6 ? "at the rim" : "a jumper")}` + via + (e.a ? ` (${nm(e.a, ti)} assist)` : "") + (e.and1 ? ", and one" : "");
+    if (e.k === "ft") return `${nm(e.p, ti)} ${e.made}/2 at the line`;
+    if (e.k === "reb") return `${nm(e.p, e.o ? ti : d)} ${e.o ? "offensive" : "defensive"} rebound`;
+    if (e.k === "tov") return `${nm(e.p, ti)} turnover, ${nm(e.d, d)} steal`;
+    return "";
+  }
+  function renderFeed(idx) {
+    const E = st.replay.evs, rows = [];
+    for (let i = idx; i >= 0 && rows.length < 80; i--) {
+      const e = E[i], scored = (e.k === "shot" && e.made) || (e.k === "ft" && e.made > 0);
+      const actor = e.k === "reb" && !e.o ? 1 - e.off : e.off; // defensive rebounds belong to the defense
+      rows.push(h("li", { class: (scored ? "scored " : "") + (actor === 1 ? "home" : "away") },
+        h("span", { class: "c n" }, `${qLabel(e.q)} ${clockStr(e.t, e.q)}`),
+        h("span", { class: "tm" }, actor === 0 ? st.game.away : st.game.home), h("span", { class: "d" }, describe(e)),
+        scored ? h("span", { class: "s n" }, `${e.sc[0]}-${e.sc[1]}`) : h("span", { class: "s" })));
+    }
+    ui.feed.replaceChildren(...(rows.length ? rows : [h("li", { class: "empty-li" }, "Tip-off. Plays appear here as the game runs.")]));
+  }
+  function renderBox(idx) {
+    const E = st.replay.evs, box = [{}, {}];
+    const get = (ti, pid) => box[ti][pid] || (box[ti][pid] = { pts: 0, reb: 0, ast: 0, fg3m: 0 });
+    for (let i = 0; i <= idx; i++) { const e = E[i], ti = e.off, d = 1 - ti;
+      if (e.k === "shot" && e.made) { get(ti, e.p).pts += e.three ? 3 : 2; if (e.three) get(ti, e.p).fg3m++; if (e.a) get(ti, e.a).ast++; if (e.and1Made) get(ti, e.p).pts += 1; }
+      if (e.k === "ft") get(ti, e.p).pts += e.made;
+      if (e.k === "reb") get(e.o ? ti : d, e.p).reb++; }
+    const wrap = [];
+    st.teams.forEach((team, ti) => {
+      const rows = team.ps.filter(p => !p.bench).map(p => { const b = box[ti][p.pid] || { pts: 0, reb: 0, ast: 0, fg3m: 0 };
+        return h("tr", {}, h("td", {}, p.short), ...["pts", "reb", "ast", "fg3m"].map(k => h("td", { class: "n" }, String(b[k]))), h("td", { class: "n strong" }, String(b.pts + b.reb + b.ast))); });
+      wrap.push(h("table", { class: "sim-tbl" }, h("caption", {}, ti === 0 ? st.game.away : st.game.home),
+        h("thead", {}, h("tr", {}, h("th", {}, "Player"), ...["PTS", "REB", "AST", "3PM", "PRA"].map(x => h("th", {}, x)))), h("tbody", {}, ...rows)));
+    });
+    ui.box.replaceChildren(...wrap, h("p", { class: "note" }, "Live through the current play. Bench minutes outside the projected rotation are pooled and not shown."));
+  }
+
+  // ---------------- 1,000-game summary ----------------
+  function scenKey(game) { // which precomputed sim matches the what-ifs that are on
+    const on = Object.keys(game.teams).map(a => [a, S.scen[game.game_id + a] || "base"]).filter(([, v]) => v !== "base");
+    if (!on.length) return "base";
+    if (on.length === 1) return `${on[0][0]}:${on[0][1]}`;
+    return null; // two what-ifs at once: not precomputed
+  }
+  function pOverLadder(lad, L) { const k = Math.floor(L) + .5; for (const [l, p] of lad) if (Math.abs(l - k) < 1e-6) return p; return k < lad[0][0] ? 1 : 0; }
+  function renderSummary() {
+    const game = st.game, key = scenKey(game), big = game.sim && key && game.sim[key];
+    if (big) return renderBigSummary(game, big, key);
+    const { mc, teams } = st, n = mc.n;
+    let w1 = 0, tot = 0, mar = 0; for (let i = 0; i < n; i++) { if (mc.scores[1][i] > mc.scores[0][i]) w1++; tot += mc.scores[0][i] + mc.scores[1][i]; mar += mc.scores[1][i] - mc.scores[0][i]; }
+    const avgA = mc.scores[0].reduce((s, x) => s + x, 0) / n, avgH = mc.scores[1].reduce((s, x) => s + x, 0) / n;
+    const stat = S.stat, label = SLATE.labels[stat];
+    const head = h("div", { class: "sum-head" },
+      h("div", {}, h("span", { class: "k" }, "Win chance"), h("span", { class: "v n" }, `${game.away} ${Math.round((1 - w1 / n) * 100)}%  ·  ${game.home} ${Math.round(w1 / n * 100)}%`)),
+      h("div", {}, h("span", { class: "k" }, "Average score"), h("span", { class: "v n" }, `${avgA.toFixed(0)} to ${avgH.toFixed(0)}`)),
+      h("div", {}, h("span", { class: "k" }, "Overtime"), h("span", { class: "v n" }, `${(mc.ot * 100).toFixed(1)}%`)));
+    const tables = teams.map((team, ti) => {
+      const abbr = ti === 0 ? game.away : game.home, cur = S.scen[game.game_id + abbr] || "base", cards = game.teams[abbr].scenarios[cur];
+      const rows = team.ps.filter(p => !p.bench).map(p => {
+        const arr = Array.from(mc.res[ti][p.pid][stat]).sort((a, b) => a - b), mean = arr.reduce((s, x) => s + x, 0) / n;
+        const card = cards[p.pid], fl = card ? card.stats[stat].fair_line : null;
+        const pOver = fl != null ? arr.filter(x => x > fl).length / n : null;
+        return h("tr", {}, h("td", {}, p.short), h("td", { class: "n" }, mean.toFixed(1)),
+          h("td", { class: "n dim" }, `${arr[Math.floor(n * .1)]} to ${arr[Math.floor(n * .9)]}`),
+          h("td", { class: "n" }, fl != null ? String(fl) : ""), h("td", { class: "n strong" }, pOver != null ? Math.round(pOver * 100) + "%" : ""),
+          h("td", { class: "n dim" }, card ? Math.round(card.stats[stat].p_over * 100) + "%" : ""));
+      });
+      return h("table", { class: "sim-tbl" }, h("caption", {}, abbr),
+        h("thead", {}, h("tr", {}, ...["Player", "Avg", "Most games", "Fair line", "Sim over", "Model over"].map(x => h("th", {}, x)))), h("tbody", {}, ...rows));
+    });
+    ui.sum.replaceChildren(head, h("p", { class: "note" }, `${label}. "Most games" is the middle 80% of 1,000 simulated games. The sim is tuned to our projections, so its averages match the board; what it adds is the spread and the game script.`), ...tables);
+  }
+
+  function renderBigSummary(game, g, key) {
+    const stat = S.stat, label = SLATE.labels[stat], n = g.n;
+    const fmtN = x => x.toLocaleString("en-US");
+    const head = h("div", { class: "sum-head" },
+      h("div", {}, h("span", { class: "k" }, "Win chance"), h("span", { class: "v n" }, `${game.away} ${Math.round((1 - g.p_home) * 100)}%  ·  ${game.home} ${Math.round(g.p_home * 100)}%`)),
+      h("div", {}, h("span", { class: "k" }, "Average score"), h("span", { class: "v n" }, `${g.mean_away.toFixed(1)} to ${g.mean_home.toFixed(1)}`)),
+      h("div", {}, h("span", { class: "k" }, "Total, middle 80%"), h("span", { class: "v n" }, `${g.total_q[0]} to ${g.total_q[4]} (median ${g.total_q[2]})`)),
+      h("div", {}, h("span", { class: "k" }, `${game.home} margin, middle 80%`), h("span", { class: "v n" }, `${g.margin_q[0] > 0 ? "+" : ""}${g.margin_q[0]} to ${g.margin_q[4] > 0 ? "+" : ""}${g.margin_q[4]}`)),
+      h("div", {}, h("span", { class: "k" }, "Overtime"), h("span", { class: "v n" }, `${(g.p_ot * 100).toFixed(1)}%`)));
+    const tables = Object.keys(game.teams).map(abbr => {
+      const cur = S.scen[game.game_id + abbr] || "base", cards = game.teams[abbr].scenarios[cur];
+      const ids = Object.keys(cards).filter(pid => cards[pid].sim).sort((a, b) => cards[b].sim[stat].mean - cards[a].sim[stat].mean);
+      const rows = ids.map(pid => { const c = cards[pid], sm = c.sim[stat], fl = c.stats[stat].fair_line;
+        return h("tr", {}, h("td", {}, c.name.split(" ").slice(-1)[0]), h("td", { class: "n" }, sm.mean.toFixed(1)),
+          h("td", { class: "n dim" }, `${sm.q[0]} to ${sm.q[4]}`), h("td", { class: "n" }, String(fl)),
+          h("td", { class: "n strong" }, Math.round(pOverLadder(sm.ladder, fl) * 100) + "%"), h("td", { class: "n dim" }, Math.round(c.stats[stat].p_over * 100) + "%")); });
+      return h("table", { class: "sim-tbl" }, h("caption", {}, abbr),
+        h("thead", {}, h("tr", {}, ...["Player", "Avg", "Most games", "Fair line", "Sim over", "Model over"].map(x => h("th", {}, x)))), h("tbody", {}, ...rows));
+    });
+    ui.sum.replaceChildren(head, h("p", { class: "note" }, `${label}, from ${fmtN(n)} simulated games${key !== "base" ? " with this what-if" : ""}. "Most games" is the middle 80%. The replay on the left is one of them.`), ...tables);
+  }
+
+  // ---------------- parlay builder: joint probability from the simulated games ----------------
+  const PL = { legs: [] };
+  function decodeDraws(game) {
+    if (game._draws) return game._draws;
+    const d = game.draws; if (!d) return null;
+    const dec = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+    const out = { k: d.k, players: {} };
+    for (const pid in d.players) { out.players[pid] = {}; for (const s in d.players[pid]) out.players[pid][s] = dec(d.players[pid][s]); }
+    return (game._draws = out);
+  }
+  function renderParlay() {
+    const game = st.game, D = decodeDraws(game);
+    if (!D) { ui.parlay.replaceChildren(h("p", { class: "note" }, "This board was built without the game sim, so there are no simulated games to price a parlay from.")); return; }
+    if (PL.gid !== game.game_id) { PL.gid = game.game_id; PL.legs = []; }
+    const cards = {}; for (const ab of Object.keys(game.teams)) Object.assign(cards, game.teams[ab].scenarios.base);
+    const ids = Object.keys(cards).filter(pid => D.players[pid]).sort((a, b) => cards[a].name.localeCompare(cards[b].name));
+    const selP = h("select", { "aria-label": "Player" }, ...ids.map(pid => h("option", { value: pid }, cards[pid].name)));
+    const selS = h("select", { "aria-label": "Stat" }, ...["pts", "reb", "ast", "fg3m", "pra"].map(s => h("option", { value: s }, SLATE.labels[s])));
+    const selSide = h("select", { "aria-label": "Over or under" }, h("option", { value: "o" }, "Over"), h("option", { value: "u" }, "Under"));
+    const line = h("input", { inputmode: "decimal", placeholder: "line", "aria-label": "Line (whole number = that many or more, e.g. 20 = 20+)", title: "24.5 = over/under 24.5 · 20 = 20 or more (alt markets)" });
+    const sync = () => { const c = cards[selP.value]; if (c && !line.value) line.placeholder = String(c.stats[selS.value].fair_line); };
+    selP.addEventListener("change", () => { line.value = ""; sync(); }); selS.addEventListener("change", () => { line.value = ""; sync(); }); sync();
+    const add = h("button", { class: "btn sim-ctl primary", type: "button", onclick: () => {
+      const L = parseFloat(line.value || line.placeholder); if (isNaN(L)) return;
+      PL.legs.push({ pid: selP.value, stat: selS.value, side: selSide.value, line: L }); renderParlay(); } }, "Add leg");
+    const odds = h("input", { inputmode: "numeric", placeholder: "+450", "aria-label": "Book parlay odds", value: PL.odds || "" });
+    odds.addEventListener("change", () => { PL.odds = odds.value; renderParlay(); });   // on blur/enter, not every keystroke
+    odds.addEventListener("keydown", e => { if (e.key === "Enter") odds.blur(); });
+    // evaluate
+    const k = D.k; let joint = 0; const singles = PL.legs.map(() => 0);
+    for (let i = 0; i < k; i++) { let all = true;
+      PL.legs.forEach((g, j) => { const v = D.players[g.pid][g.stat][i];
+        // whole-number line: over means "X or more" (alt markets like 20+); under X means X-1 or fewer
+        const hit = Number.isInteger(g.line) ? (g.side === "o" ? v >= g.line : v < g.line) : (g.side === "o" ? v > g.line : v < g.line);
+        if (hit) singles[j]++; else all = false; });
+      if (all && PL.legs.length) joint++; }
+    const pj = joint / k, pind = singles.reduce((p, x) => p * (x / k), 1);
+    const fmtO = p => p <= 0 ? "n/a" : (p >= .5 ? Math.round(-100 * p / (1 - p)) : "+" + Math.round(100 * (1 - p) / p));
+    const legRows = PL.legs.map((g, j) => h("tr", {}, h("td", {}, `${cards[g.pid].name.split(" ").slice(-1)[0]} ${Number.isInteger(g.line) ? (g.side === "o" ? g.line + "+" : "under " + g.line) : (g.side === "o" ? "over " : "under ") + g.line} ${SLATE.labels[g.stat]}`),
+      h("td", { class: "n" }, Math.round(singles[j] / k * 100) + "%"),
+      h("td", {}, h("button", { class: "btn sim-ctl", type: "button", "aria-label": "Remove leg", onclick: () => { PL.legs.splice(j, 1); renderParlay(); } }, "Remove"))));
+    let verdict = null; const O = parseInt(PL.odds, 10);
+    if (PL.legs.length && !isNaN(O) && Math.abs(O) >= 100) { const dec = O > 0 ? 1 + O / 100 : 1 + 100 / -O, ev = pj * dec - 1;
+      verdict = h("p", { class: "pl-ev " + (ev > 0 ? "pos" : "neg") }, `${ev > 0 ? "+" : ""}${(ev * 100).toFixed(1)}% expected return at ${O > 0 ? "+" + O : O}`); }
+    ui.parlay.replaceChildren(
+      h("p", { class: "note" }, `Prices legs together using ${k.toLocaleString("en-US")} simulated games of this matchup, so legs that move together (a fast game lifts everyone; teammates share shots) are counted properly instead of multiplied.`),
+      h("div", { class: "pl-add" }, selP, selS, selSide, line, add),
+      PL.legs.length ? h("table", { class: "sim-tbl" }, h("thead", {}, h("tr", {}, h("th", {}, "Leg"), h("th", {}, "Sim hit"), h("th", {}, ""))), h("tbody", {}, ...legRows)) : h("p", { class: "note" }, "Add two or more legs from this game."),
+      PL.legs.length ? h("div", { class: "sum-head" },
+        h("div", {}, h("span", { class: "k" }, "Sim: all legs hit"), h("span", { class: "v n" }, `${(pj * 100).toFixed(1)}%  (fair ${fmtO(pj)})`)),
+        h("div", {}, h("span", { class: "k" }, "If the legs were independent"), h("span", { class: "v n" }, `${(pind * 100).toFixed(1)}%  (fair ${fmtO(pind)})`)),
+        h("div", {}, h("span", { class: "k" }, "Book's parlay odds"), odds)) : null,
+      verdict,
+      h("p", { class: "note" }, "Uses the normal lineups for this game (no What-ifs). Legs from one game only."));
+  }
+
+  // ---------------- game-flow chart / scrubber ----------------
+  function buildWorm() {
+    const { evs, end } = st.replay, W = 1000, H = 120, mid = H / 2;
+    let maxM = 10; const pts = [[0, 0]];
+    for (const e of evs) if (e.sc) { const m = e.sc[1] - e.sc[0]; maxM = Math.max(maxM, Math.abs(m)); pts.push([e.t, m]); }
+    const X = t => t / end * W, Y = m => mid - m / (maxM * 1.15) * (H / 2 - 6);
+    let d = `M0 ${mid}`; for (const [t, m] of pts) d += ` L${X(t).toFixed(1)} ${Y(m).toFixed(1)}`;
+    const q = []; for (let k = 1; k * 720 < end && k < 4; k++) q.push(k * 720); if (end > 2880) q.push(2880);
+    ui.worm.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="${W}" height="${mid}" class="wh"/><rect x="0" y="${mid}" width="${W}" height="${mid}" class="wa"/>
+      ${q.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${H}" class="wq"/>`).join("")}
+      <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" class="wz"/>
+      <path d="${d}" class="wl" vector-effect="non-scaling-stroke"/><line class="wp" x1="0" x2="0" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/></svg>
+      <div class="wlab"><span>${st.game.home} ahead</span><span>${st.game.away} ahead</span></div>`;
+    ui.wormHead = ui.worm.querySelector(".wp"); ui.wormW = W;
+  }
+  function wormHead() { if (!ui.wormHead) return; const x = st.T / st.replay.end * ui.wormW; ui.wormHead.setAttribute("x1", x); ui.wormHead.setAttribute("x2", x);
+    ui.worm.setAttribute("aria-valuemin", "0"); ui.worm.setAttribute("aria-valuemax", String(Math.round(st.replay.end))); ui.worm.setAttribute("aria-valuenow", String(Math.round(st.T))); ui.worm.setAttribute("aria-valuetext", ui._clock || ""); }
+  function wormEvents() {
+    let dragging = false, wasPlaying = false;
+    const at = ev => { const r = ui.worm.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * st.replay.end; };
+    ui.worm.addEventListener("pointerdown", ev => { if (!st) return; dragging = true; wasPlaying = st.playing; st.playing = false; ui.worm.setPointerCapture(ev.pointerId); seek(at(ev), false); });
+    ui.worm.addEventListener("pointermove", ev => { if (dragging) seek(at(ev), false); });
+    const up = () => { if (!dragging) return; dragging = false; st.playing = wasPlaying; ui.play.textContent = st.playing ? "Pause" : "Play"; };
+    ui.worm.addEventListener("pointerup", up); ui.worm.addEventListener("pointercancel", up);
+    ui.worm.addEventListener("keydown", e => { if (!st) return; const step = e.shiftKey ? 180 : 30;
+      if (e.key === "ArrowRight") { e.preventDefault(); seek(st.T + step); } else if (e.key === "ArrowLeft") { e.preventDefault(); seek(st.T - step); }
+      else if (e.key === "Home") { e.preventDefault(); seek(0); } else if (e.key === "End") { e.preventDefault(); seek(st.replay.end); } });
+  }
+
+  window.NBASimUI = { open, close, refreshSummary: () => st && sheet.classList.contains("on") && renderSummary() };
+})();
+</script><script>
+/* usage events: sent only when the published site loads an analytics provider (see scripts/publish_site.py) */
+window.lsTrack=function(name,props){try{props=props||{};
+  if(window.posthog&&posthog.capture)posthog.capture(name,props);
+  if(window.plausible)plausible(name,{props:props});
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"event/"+name,title:JSON.stringify(props),event:true});
+}catch(e){}};
+(function(){const txt=b=>(b.textContent||"").trim().slice(0,60);
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;
+  if(b.classList.contains("simbtn"))return lsTrack("simulate_game",{game:(b.closest(".game")?.querySelector("h2")?.textContent||"").trim()});
+  if(b.closest(".whatif"))return lsTrack("what_if",{player:txt(b).replace(/ sits$/,""),on:b.getAttribute("aria-pressed")!=="true"});
+  if(b.classList.contains("cell"))return lsTrack("ladder_line",{line:b.dataset.l});
+  if(b.id==="onlyedge")return lsTrack("plus_ev_only",{on:b.getAttribute("aria-pressed")!=="true"});
+  if(b.closest("#stats"))return lsTrack("stat_tab",{stat:txt(b)});
+  if(b.closest("#sort"))return lsTrack("sort",{by:txt(b)});
+  if(b.closest("#games, .gamepick"))return lsTrack("game_filter",{game:txt(b)});
+  if(b.closest(".ls-nav"))return lsTrack("nav",{to:txt(b)});
+  lsTrack("click",{label:txt(b)});
+},true);
+const typed=new WeakSet();
+document.addEventListener("change",e=>{const i=e.target;if(i.tagName!=="INPUT"||typed.has(i))return;typed.add(i);
+  lsTrack("odds_entered",{field:i.getAttribute("aria-label")||i.placeholder||i.name||"input"})},true);
+document.addEventListener("mouseover",e=>{const p=e.target.closest(".mu .p");if(!p||p.dataset.t)return;p.dataset.t=1;
+  lsTrack("matchup_hover",{stat:txt(p).replace(/#\d+/,"").trim()})});
+})();
+</script></body></html>
